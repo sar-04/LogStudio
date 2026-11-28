@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log Studio — 5 Logo Innovations & Newsroom Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cyan: #06a9ed;
+        --blue: #0077b6;
+        --navy: #004e7c;
+        --ink: #0f1419;
+        --muted: #475467;
+        --surface: #f4f6f8;
+        --border: #d0d5dd;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 28px 64px;
+      }
+
+      .top-bar {
+        background: var(--ink);
+        color: var(--white);
+        border-bottom: 4px solid var(--cyan);
+        padding: 22px 0;
+        margin-bottom: 32px;
+      }
+
+      .top-bar-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .top-bar h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .top-bar p {
+        margin: 4px 0 0;
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+
+      .badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--cyan);
+        border: 1px solid #2b3645;
+        padding: 7px 12px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      @media (max-width: 960px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .concept-card {
+        border: 1px solid var(--border);
+        background: var(--white);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .concept-card.full {
+        grid-column: 1 / -1;
+      }
+
+      .card-head {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-head h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--blue);
+      }
+
+      .card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .stage-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      @media (max-width: 640px) {
+        .stage-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .stage {
+        border: 1px solid var(--border);
+        padding: 20px;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .stage.light {
+        background: var(--white);
+      }
+
+      .stage.dark {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .stage img {
+        max-width: 100%;
+        height: 92px;
+        width: auto;
+        display: block;
+      }
+
+      .stage-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .stage.dark .stage-label {
+        color: #94a3b8;
+      }
+
+      /* Live Urdu RTL Header Mockups */
+      .urdu-header {
+        direction: rtl;
+        font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--blue);
+        background: var(--white);
+        padding: 10px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .urdu-header.dark-nav {
+        background: var(--ink);
+        border-color: #242d3a;
+        border-top: 3px solid var(--cyan);
+        color: var(--white);
+      }
+
+      .urdu-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .urdu-brand img {
+        height: 44px;
+        width: auto;
+        display: block;
+      }
+
+      .urdu-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .urdu-nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .urdu-nav .about-pill {
+        background: var(--blue);
+        color: var(--white);
+        padding: 5px 11px;
+        font-size: 13px;
+      }
+
+      .urdu-header.dark-nav .urdu-nav .about-pill {
+        background: var(--cyan);
+        color: var(--ink);
+      }
+
+      /* Melt Test Row for Concept 3 */
+      .melt-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 24px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .melt-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .melt-item span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div>
+          <h1>Log Studio — 5 Logo Innovations</h1>
+          <p>Built from the authentic 66-curve لوگ vector (zero AI raster slop, 100% crisp SVG)</p>
+        </div>
+        <div class="badge">LOG BLUE #06A9ED · #0077B6 · #0F1419</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid-2">
+        <!-- Concept 1 -->
+        <section class="concept-card">
+          <div class="card-head">
+            <h2>01 · The Signal Slash</h2>
+            <span class="card-num">PRIMARY HEADER PICK</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Turns the upper diagonal stroke (<em>markaz</em>) of <strong>گ</strong> into a bright cyan broadcast signal spark, and anchors crisp <code>LOG STUDIO</code> typography inside the negative-space pocket.
+            </p>
+            <div class="stage-row">
+              <div class="stage light">
+                <img src="/brand/concepts/concept-1-signal-slash.svg" alt="Concept 1 Light" />
+                <span class="stage-label">Light Newsprint</span>
+              </div>
+              <div class="stage dark">
+                <img src="/brand/concepts/concept-1-signal-slash-dark.svg" alt="Concept 1 Dark" />
+                <span class="stage-label">Dark Studio Band</span>
+              </div>
+            </div>
+            <div class="urdu-header">
+              <div class="urdu-brand">
+                <img src="/brand/concepts/concept-1-signal-slash.svg" alt="لوگ" />
+              </div>
+              <nav class="urdu-nav">
+                <a href="#">پاکستان</a>
+                <a href="#">معیشت</a>
+                <a href="#">دنیا</a>
+                <a href="#">رائے</a>
+                <a href="#" class="about-pill">لاگ اسٹوڈیو کیا ہے؟</a>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept 2 -->
+        <section class="concept-card">
+          <div class="card-head">
+            <h2>02 · The Studio Viewfinder</h2>
+            <span class="card-num">BROADCAST &amp; PODCAST</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Frames the traditional <strong>لوگ</strong> calligraphy inside architectural camera-viewfinder corners with a subtle <code>STUDIO // LIVE</code> indicator—bridging print journalism with your future YouTube &amp; tech arms.
+            </p>
+            <div class="stage-row">
+              <div class="stage light" style="grid-column: 1 / -1;">
+                <img src="/brand/concepts/concept-2-viewfinder.svg" alt="Concept 2 Viewfinder" style="height: 112px;" />
+                <span class="stage-label">Broadcast / Studio Emblem</span>
+              </div>
+            </div>
+            <div class="urdu-header">
+              <div class="urdu-brand">
+                <img src="/brand/concepts/concept-2-viewfinder.svg" alt="لوگ" />
+              </div>
+              <nav class="urdu-nav">
+                <a href="#">پاکستان</a>
+                <a href="#">معیشت</a>
+                <a href="#">دنیا</a>
+                <a href="#">رائے</a>
+                <a href="#" class="about-pill">لاگ اسٹوڈیو کیا ہے؟</a>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept 3 -->
+        <section class="concept-card">
+          <div class="card-head">
+            <h2>03 · The Bleed Monogram ("TV Bug")</h2>
+            <span class="card-num">YOUTUBE · WHATSAPP · FAVICON</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Solves the 16px/32px square icon problem: zooms into the vertical mass of <strong>لوگ</strong> and lets the sweeping tail bleed across the left border—making the letters ~1.9× larger and sharper on phones.
+            </p>
+            <div class="melt-row">
+              <div class="melt-item">
+                <img src="/brand/concepts/concept-3-bleed-bug.svg" width="96" height="96" alt="Bleed Bug Dark 96px" />
+                <span>Dark 96px</span>
+              </div>
+              <div class="melt-item">
+                <img src="/brand/concepts/concept-3-bleed-bug-blue.svg" width="96" height="96" alt="Bleed Bug Blue 96px" />
+                <span>Blue 96px</span>
+              </div>
+              <div class="melt-item">
+                <img src="/brand/concepts/concept-3-bleed-bug.svg" width="64" height="64" alt="Bleed Bug 64px" />
+                <span>64px</span>
+              </div>
+              <div class="melt-item">
+                <img src="/brand/concepts/concept-3-bleed-bug.svg" width="32" height="32" alt="Bleed Bug 32px" />
+                <span>32px</span>
+              </div>
+              <div class="melt-item">
+                <img src="/brand/concepts/concept-3-bleed-bug.svg" width="16" height="16" alt="Bleed Bug 16px" />
+                <span>16px</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept 4 -->
+        <section class="concept-card">
+          <div class="card-head">
+            <h2>04 · Horizon Heritage Masthead</h2>
+            <span class="card-num">ISLAMABAD PRINT HERITAGE</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Modernizes the seniors' original Islamabad masthead bars without dated drop-shadows: crisp <strong>لوگ</strong> in accessible Log Blue seated on a split cyan-and-charcoal horizon rule.
+            </p>
+            <div class="stage-row">
+              <div class="stage light" style="grid-column: 1 / -1;">
+                <img src="/brand/concepts/concept-4-horizon-flag.svg" alt="Concept 4 Horizon" style="height: 110px;" />
+                <span class="stage-label">Clean Broadsheet Masthead</span>
+              </div>
+            </div>
+            <div class="urdu-header">
+              <div class="urdu-brand">
+                <img src="/brand/concepts/concept-4-horizon-flag.svg" alt="لوگ" />
+              </div>
+              <nav class="urdu-nav">
+                <a href="#">پاکستان</a>
+                <a href="#">معیشت</a>
+                <a href="#">دنیا</a>
+                <a href="#">رائے</a>
+                <a href="#" class="about-pill">لاگ اسٹوڈیو کیا ہے؟</a>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- Concept 5 -->
+        <section class="concept-card full">
+          <div class="card-head">
+            <h2>05 · The Two-Block News Flag (BBC / TRT / Raftar Broadcast Ribbon)</h2>
+            <span class="card-num">CHANNEL FLAG LOCKUP</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Pairs a solid Log Blue <strong>لوگ</strong> tile with a docked charcoal <code>LOG STUDIO</code> companion block separated by a crisp cyan seam—engineered for dark broadcast headers, video lower-thirds, and podcast intro cards.
+            </p>
+            <div class="stage-row">
+              <div class="stage light">
+                <img src="/brand/concepts/concept-5-broadcast-ribbon.svg" alt="Concept 5 Light" style="height: 98px;" />
+                <span class="stage-label">On White Newsroom Header</span>
+              </div>
+              <div class="stage dark">
+                <img src="/brand/concepts/concept-5-broadcast-ribbon.svg" alt="Concept 5 Dark" style="height: 98px;" />
+                <span class="stage-label">On Dark Broadcast Band</span>
+              </div>
+            </div>
+            <div class="urdu-header dark-nav">
+              <div class="urdu-brand">
+                <img src="/brand/concepts/concept-5-broadcast-ribbon.svg" alt="لوگ اسٹوڈیو" />
+              </div>
+              <nav class="urdu-nav">
+                <a href="#">پاکستان</a>
+                <a href="#">معیشت</a>
+                <a href="#">دنیا</a>
+                <a href="#">معاشرہ</a>
+                <a href="#">رائے</a>
+                <a href="#" class="about-pill">لاگ اسٹوڈیو کیا ہے؟</a>
+              </nav>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

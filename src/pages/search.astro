@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SearchClient,
+  type SearchableArticle,
+  type SearchableDesk,
+} from '../components/editorial/SearchClient';
+import { DESKS, SITE } from '../data/site';
+import {
+  formatUrduDate,
+  formatUrduTime,
+  getArticlesByLang,
+  getArticleSlug,
+  getAuthorBySlug,
+  getDeskBySlug,
+} from '../utils/articles';
+
+const allArticles = await getArticlesByLang('ur');
+
+const serializedArticles: SearchableArticle[] = allArticles.map((entry) => {
+  const desk = getDeskBySlug(entry.data.desk);
+  const author = getAuthorBySlug(entry.data.authorSlug);
+
+  return {
+    slug: getArticleSlug(entry),
+    title: entry.data.title,
+    summary: entry.data.summary,
+    kicker: entry.data.kicker,
+    desk: entry.data.desk,
+    deskName: desk?.nameUr ?? entry.data.desk,
+    authorSlug: entry.data.authorSlug,
+    authorName: author?.nameUr ?? entry.data.authorSlug,
+    authorRole: author?.roleUr ?? '',
+    publishedDate: formatUrduDate(entry.data.publishedAt),
+    publishedTime: formatUrduTime(entry.data.publishedAt),
+    readingMinutes: entry.data.readingMinutes,
+    heroImage: entry.data.heroImage,
+    heroCaption: entry.data.heroCaption,
+    isBreaking: entry.data.isBreaking,
+  };
+});
+
+const serializedDesks: SearchableDesk[] = DESKS.map((desk) => ({
+  slug: desk.slug,
+  nameUr: desk.nameUr,
+  nameEn: desk.nameEn,
+}));
+---
+
+<BaseLayout
+  title="خبروں میں تلاش"
+  description={`${SITE.fullNameUr} کے تمام مضامین، رپورٹس، شعبہ جات اور صحافیوں میں تلاش کریں۔`}
+  lang="ur"
+  alternateUrl="/en/search"
+  currentPath="/search"
+>
+  <main id="main-content" class="editorial-container pt-8 pb-12 sm:pt-10">
+    <header class="border-b-2 border-rule-strong pb-6">
+      <span class="urdu-kicker">تلاش و آرکائیو // {SITE.nameUr}</span>
+      <h1 class="urdu-headline-h1 mt-2 text-ink">خبروں اور تجزیوں میں تلاش</h1>
+      <p class="mt-2.5 max-w-3xl text-base leading-[1.85] text-ink-body">
+        پاکستان، معیشت، دنیا، معاشرہ و ثقافت اور رائے و تجزیہ کی مستند رپورٹس عنوان، موضوع یا صحافی کے نام سے تلاش کریں۔
+      </p>
+    </header>
+
+    <SearchClient
+      client:load
+      articles={serializedArticles}
+      desks={serializedDesks}
+      lang="ur"
+    />
+  </main>
+</BaseLayout>

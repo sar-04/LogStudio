@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log Studio — Round 2 "Text on گ" Refined Logo Drafts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cyan: #06a9ed;
+        --blue: #0077b6;
+        --navy: #004e7c;
+        --ink: #0f1419;
+        --muted: #475467;
+        --surface: #f4f6f8;
+        --border: #e2e8f0;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.55;
+      }
+
+      .top-bar {
+        background: var(--ink);
+        color: var(--white);
+        border-bottom: 4px solid var(--cyan);
+        padding: 24px 0;
+      }
+
+      .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .top-flex {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        margin: 6px 0 0;
+        color: #cbd5e1;
+        font-size: 0.92rem;
+      }
+
+      .pill {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--cyan);
+        border: 1px solid #2b3645;
+        background: #18202a;
+        padding: 8px 14px;
+        text-decoration: none;
+      }
+
+      .section-title {
+        margin: 36px 0 12px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .critique-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin-bottom: 32px;
+      }
+
+      .critique-card {
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--blue);
+        background: var(--surface);
+        padding: 16px;
+      }
+
+      .critique-card h3 {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+
+      .critique-card p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .draft-card {
+        border: 1px solid var(--border);
+        margin-bottom: 28px;
+        background: var(--white);
+      }
+
+      .draft-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+      }
+
+      .draft-head h2 {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+      }
+
+      .tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--navy);
+        background: #e6f4fa;
+        border: 1px solid #bae6fd;
+        padding: 4px 10px;
+        text-transform: uppercase;
+      }
+
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .stage {
+        border: 1px solid var(--border);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 220px;
+        position: relative;
+      }
+
+      .stage.dark {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .stage-label {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .stage.dark .stage-label {
+        color: #94a3b8;
+      }
+
+      .stage img {
+        max-width: 100%;
+        height: 144px;
+        width: auto;
+      }
+
+      .navbar-sim-wrap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0 20px 20px;
+      }
+
+      .navbar-sim {
+        border: 1px solid var(--border);
+        background: var(--white);
+        padding: 10px 16px;
+      }
+
+      .navbar-sim-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+
+      .nav-row.rtl {
+        direction: rtl;
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .nav-cta {
+        background: var(--blue);
+        color: var(--white);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+      }
+
+      .draft-foot {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 12px 20px;
+        font-size: 0.875rem;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      @media (max-width: 820px) {
+        .stages,
+        .navbar-sim-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="container top-flex">
+        <div>
+          <h1>Log Studio — Round 2 Refined Drafts ("Text on گ / Gaaf")</h1>
+          <p class="sub">
+            Built from 3 expert critiques · Zero horizontal rules · Tight cropped 10 10 387 192 viewBox (+11.5% scale)
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a class="pill" href="/">← Urdu Site</a>
+          <a class="pill" href="/en">English Site</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 56px">
+      <h2 class="section-title">What Changed From Round 1 Critiques → Round 2</h2>
+      <div class="critique-grid">
+        <article class="critique-card">
+          <h3>01 · Calligraphic Perch &amp; Optical Left-Shift</h3>
+          <p>
+            Moved Latin baselines closer to the گ sweep (<strong>y = 169</strong> vs floating 164) and shifted
+            horizontal center from <code>x=155</code> to <code>x=148</code> to balance the rising گ stem and لوگ mass.
+          </p>
+        </article>
+        <article class="critique-card">
+          <h3>02 · +11.5% Cropped Navbar Scale &amp; Contrast</h3>
+          <p>
+            Cropped 22px of dead vertical padding (<code>viewBox="10 10 387 192"</code>), retired unreadable tiny text carved inside the stroke (1D), and raised WCAG contrast to <code>#004E7C</code> / <code>#0077B6</code> and <code>#06A9ED</code>.
+          </p>
+        </article>
+        <article class="critique-card">
+          <h3>03 · Broadcast Hierarchy &amp; Bilingual Parity</h3>
+          <p>
+            Fixed stacked <code>L O G</code> spacing &amp; weight inversion, promoted <strong>LOG</strong> into primary ink in <strong>R2-02</strong> &amp; <strong>R2-03</strong>, and added <strong>R2-04 Broadcast Pill</strong> + <strong>R2-05 Log Blue Mark</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- R2-01 -->
+      <section class="draft-card">
+        <div class="draft-head">
+          <h2>R2-01 · Broadcast Minimal (Bold STUDIO on Gaaf)</h2>
+          <span class="tag">Zero Repetition · Minimalist Pick</span>
+        </div>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-label">LIGHT (#FFFFFF)</span>
+            <img src="/brand/gaff-v2/v2-01-broadcast-studio.svg" alt="R2-01 Light" />
+          </div>
+          <div class="stage dark">
+            <span class="stage-label">DARK (#0F1419)</span>
+            <img src="/brand/gaff-v2/v2-01-broadcast-studio-dark.svg" alt="R2-01 Dark" />
+          </div>
+        </div>
+        <div class="navbar-sim-wrap">
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">DESKTOP URDU NAVBAR (52PX HEIGHT)</div>
+            <div class="nav-row rtl">
+              <img src="/brand/gaff-v2/v2-01-broadcast-studio.svg" alt="R2-01 Urdu nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>پاکستان</span><span>معیشت</span><span>دنیا</span><span>رائے و تجزیہ</span>
+              </div>
+              <span class="nav-cta">لوگ سٹوڈیو کیا ہے؟</span>
+            </div>
+          </div>
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">MOBILE HEADER (38PX HEIGHT) · ZERO CLUTTER</div>
+            <div class="nav-row">
+              <img src="/brand/gaff-v2/v2-01-broadcast-studio.svg" alt="R2-01 Mobile nav" style="height: 38px; width: auto" />
+              <span style="font-size: 12px; color: var(--muted)">Pakistan · Economy · World</span>
+              <span class="nav-cta">About</span>
+            </div>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <span><strong>Why it works:</strong> Uses لوگ for "Log" with an oversized, navy-blue <code>STUDIO</code> seated directly on the گ sweep—crispest at 38px–52px mobile and desktop headers.</span>
+          <span>SVG: <code>v2-01-broadcast-studio.svg</code></span>
+        </div>
+      </section>
+
+      <!-- R2-02 -->
+      <section class="draft-card">
+        <div class="draft-head">
+          <h2>R2-02 · Two-Tone Seated LOG STUDIO on Gaaf</h2>
+          <span class="tag">Dawn / BBC Bilingual Parity</span>
+        </div>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-label">LIGHT (#FFFFFF)</span>
+            <img src="/brand/gaff-v2/v2-02-two-tone-seated.svg" alt="R2-02 Light" />
+          </div>
+          <div class="stage dark">
+            <span class="stage-label">DARK (#0F1419)</span>
+            <img src="/brand/gaff-v2/v2-02-two-tone-seated-dark.svg" alt="R2-02 Dark" />
+          </div>
+        </div>
+        <div class="navbar-sim-wrap">
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">DESKTOP URDU NAVBAR (52PX HEIGHT)</div>
+            <div class="nav-row rtl">
+              <img src="/brand/gaff-v2/v2-02-two-tone-seated.svg" alt="R2-02 Urdu nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>پاکستان</span><span>معیشت</span><span>دنیا</span><span>رائے و تجزیہ</span>
+              </div>
+              <span class="nav-cta">لوگ سٹوڈیو کیا ہے؟</span>
+            </div>
+          </div>
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">ENGLISH NAVBAR (/en · 52PX HEIGHT)</div>
+            <div class="nav-row">
+              <img src="/brand/gaff-v2/v2-02-two-tone-seated.svg" alt="R2-02 EN nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>Pakistan</span><span>Economy</span><span>World</span>
+              </div>
+              <span class="nav-cta">About</span>
+            </div>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <span><strong>Why it works:</strong> Full <code>LOG STUDIO</code> seated cleanly on گ with bold ink weight on <strong>LOG</strong> and Log Blue on <strong>STUDIO</strong>—zero lines, unambiguous in Urdu and English.</span>
+          <span>SVG: <code>v2-02-two-tone-seated.svg</code></span>
+        </div>
+      </section>
+
+      <!-- R2-03 -->
+      <section class="draft-card">
+        <div class="draft-head">
+          <h2>R2-03 · Monumental Stacked LOG / STUDIO in Cradle</h2>
+          <span class="tag">Broadcaster Pyramid · Mobile Champion</span>
+        </div>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-label">LIGHT (#FFFFFF)</span>
+            <img src="/brand/gaff-v2/v2-03-monumental-stack.svg" alt="R2-03 Light" />
+          </div>
+          <div class="stage dark">
+            <span class="stage-label">DARK (#0F1419)</span>
+            <img src="/brand/gaff-v2/v2-03-monumental-stack-dark.svg" alt="R2-03 Dark" />
+          </div>
+        </div>
+        <div class="navbar-sim-wrap">
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">DESKTOP URDU NAVBAR (52PX HEIGHT)</div>
+            <div class="nav-row rtl">
+              <img src="/brand/gaff-v2/v2-03-monumental-stack.svg" alt="R2-03 Urdu nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>پاکستان</span><span>معیشت</span><span>دنیا</span><span>رائے و تجزیہ</span>
+              </div>
+              <span class="nav-cta">لوگ سٹوڈیو کیا ہے؟</span>
+            </div>
+          </div>
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">MOBILE HEADER (38PX HEIGHT)</div>
+            <div class="nav-row">
+              <img src="/brand/gaff-v2/v2-03-monumental-stack.svg" alt="R2-03 Mobile nav" style="height: 38px; width: auto" />
+              <span style="font-size: 12px; color: var(--muted)">Pakistan · Economy · World</span>
+              <span class="nav-cta">About</span>
+            </div>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <span><strong>Why it works:</strong> Oversized <strong>LOG</strong> fills the bowl with authoritative weight while <code>STUDIO</code> rests cleanly along the shelf—stays readable even on tiny 38px screens.</span>
+          <span>SVG: <code>v2-03-monumental-stack.svg</code></span>
+        </div>
+      </section>
+
+      <!-- R2-04 -->
+      <section class="draft-card">
+        <div class="draft-head">
+          <h2>R2-04 · Integrated Broadcast Pill Seated on Gaaf</h2>
+          <span class="tag">TV Channel Nameplate · Replaces 1D</span>
+        </div>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-label">LIGHT (#FFFFFF)</span>
+            <img src="/brand/gaff-v2/v2-04-broadcast-pill.svg" alt="R2-04 Light" />
+          </div>
+          <div class="stage dark">
+            <span class="stage-label">DARK (#0F1419)</span>
+            <img src="/brand/gaff-v2/v2-04-broadcast-pill-dark.svg" alt="R2-04 Dark" />
+          </div>
+        </div>
+        <div class="navbar-sim-wrap">
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">DESKTOP URDU NAVBAR (52PX HEIGHT)</div>
+            <div class="nav-row rtl">
+              <img src="/brand/gaff-v2/v2-04-broadcast-pill.svg" alt="R2-04 Urdu nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>پاکستان</span><span>معیشت</span><span>دنیا</span><span>رائے و تجزیہ</span>
+              </div>
+              <span class="nav-cta">لوگ سٹوڈیو کیا ہے؟</span>
+            </div>
+          </div>
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">MOBILE HEADER (38PX HEIGHT)</div>
+            <div class="nav-row">
+              <img src="/brand/gaff-v2/v2-04-broadcast-pill.svg" alt="R2-04 Mobile nav" style="height: 38px; width: auto" />
+              <span style="font-size: 12px; color: var(--muted)">Pakistan · Economy · World</span>
+              <span class="nav-cta">About</span>
+            </div>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <span><strong>Why it works:</strong> Delivers white-on-blue knockout punch seated right on the گ bar—at ~2x the legibility of carving inside the stroke, great for video lower-thirds too.</span>
+          <span>SVG: <code>v2-04-broadcast-pill.svg</code></span>
+        </div>
+      </section>
+
+      <!-- R2-05 -->
+      <section class="draft-card">
+        <div class="draft-head">
+          <h2>R2-05 · Log Blue Calligraphy + Broadsheet Ink Text</h2>
+          <span class="tag">Proprietary Blue Signature</span>
+        </div>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-label">LIGHT (#FFFFFF)</span>
+            <img src="/brand/gaff-v2/v2-05-blue-calligraphy-ink.svg" alt="R2-05 Light" />
+          </div>
+          <div class="stage dark">
+            <span class="stage-label">DARK (#0F1419)</span>
+            <img src="/brand/gaff-v2/v2-05-blue-calligraphy-ink-dark.svg" alt="R2-05 Dark" />
+          </div>
+        </div>
+        <div class="navbar-sim-wrap">
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">DESKTOP URDU NAVBAR (52PX HEIGHT)</div>
+            <div class="nav-row rtl">
+              <img src="/brand/gaff-v2/v2-05-blue-calligraphy-ink.svg" alt="R2-05 Urdu nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>پاکستان</span><span>معیشت</span><span>دنیا</span><span>رائے و تجزیہ</span>
+              </div>
+              <span class="nav-cta">لوگ سٹوڈیو کیا ہے؟</span>
+            </div>
+          </div>
+          <div class="navbar-sim">
+            <div class="navbar-sim-meta">ENGLISH NAVBAR (/en · 52PX HEIGHT)</div>
+            <div class="nav-row">
+              <img src="/brand/gaff-v2/v2-05-blue-calligraphy-ink.svg" alt="R2-05 EN nav" style="height: 52px; width: auto" />
+              <div class="nav-links">
+                <span>Pakistan</span><span>Economy</span><span>World</span>
+              </div>
+              <span class="nav-cta">About</span>
+            </div>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <span><strong>Why it works:</strong> Restores the seniors' iconic blue لوگ silhouette in accessible #0077B6 / #06A9ED, anchored by crisp black/white <code>LOG STUDIO</code> right on گ.</span>
+          <span>SVG: <code>v2-05-blue-calligraphy-ink.svg</code></span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

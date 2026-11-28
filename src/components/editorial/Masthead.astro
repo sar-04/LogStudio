@@ -1,0 +1,445 @@
+---
+import { DESKS, SITE, type Lang } from '../../data/site';
+import { getArticleSlug, getArticlesByLang } from '../../utils/articles';
+
+interface Props {
+  lang?: Lang;
+  alternateUrl?: string;
+  currentPath?: string;
+  breakingHeadline?: string;
+  breakingSlug?: string;
+}
+
+const {
+  lang = 'ur',
+  alternateUrl,
+  currentPath = '',
+  breakingHeadline: propBreakingHeadline,
+  breakingSlug: propBreakingSlug,
+} = Astro.props;
+
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const homeUrl = isEn ? '/en' : '/';
+const switchHref = alternateUrl ?? (isEn ? '/' : '/en');
+
+let breakingHeadline = propBreakingHeadline;
+let breakingSlug = propBreakingSlug;
+
+if (!breakingHeadline) {
+  try {
+    const articles = await getArticlesByLang(lang);
+    const breakingEntry = articles.find((entry) => entry.data.isBreaking);
+    if (breakingEntry) {
+      breakingHeadline = breakingEntry.data.title;
+      breakingSlug = getArticleSlug(breakingEntry);
+    }
+  } catch {
+    // Gracefully skip breaking bar if collection is unavailable
+  }
+}
+
+const editionDateLabel = isEn
+  ? 'Islamabad · Friday, 27 November 2026'
+  : 'اسلام آباد · جمعہ، 27 نومبر 2026';
+
+const isHomeActive = isEn
+  ? currentPath === '/en' || currentPath === '/en/'
+  : currentPath === '/';
+
+const searchPath = `${prefix}/search`;
+const aboutPath = `${prefix}/about`;
+---
+
+<header class="border-b border-rule bg-paper">
+  <!-- Top Utility Bar -->
+  <div class="border-b border-rule bg-surface py-2 text-xs text-ink-muted">
+    <div class="editorial-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium text-ink">
+        <span class="inline-block h-2 w-2 rounded-full bg-brand-blue" aria-hidden="true"></span>
+        <span>{editionDateLabel}</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <!-- Bilingual Edition Switcher -->
+        <div
+          dir="ltr"
+          role="group"
+          aria-label={isEn ? 'Language edition' : 'زبان منتخب کریں'}
+          class="inline-flex items-center overflow-hidden rounded-sm border border-rule bg-paper text-[11px] font-bold"
+        >
+          {
+            isEn ? (
+              <span
+                aria-current="true"
+                class="latin-sans inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 text-white"
+              >
+                English
+              </span>
+            ) : (
+              <a
+                href={switchHref}
+                hreflang="en"
+                lang="en"
+                class="latin-sans inline-flex min-h-7 items-center px-2.5 py-1 text-ink transition-colors hover:bg-brand-soft hover:text-brand-blue"
+              >
+                English
+              </a>
+            )
+          }
+          <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+          {
+            isEn ? (
+              <a
+                href={switchHref}
+                hreflang="ur"
+                lang="ur"
+                class="inline-flex min-h-7 items-center px-2.5 py-1 font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand-blue"
+                style="font-family: var(--font-urdu);"
+              >
+                اردو
+              </a>
+            ) : (
+              <span
+                aria-current="true"
+                class="inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 font-semibold text-white"
+                style="font-family: var(--font-urdu);"
+              >
+                اردو
+              </span>
+            )
+          }
+        </div>
+
+        <a
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
+        >
+          <span>{isEn ? 'WhatsApp' : 'واٹس ایپ چینل'}</span>
+        </a>
+        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
+        <a
+          href={SITE.youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
+        >
+          <span>{isEn ? 'YouTube' : 'یوٹیوب'}</span>
+        </a>
+        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
+        <a
+          href={searchPath}
+          aria-label={isEn ? 'Search articles' : 'خبروں میں تلاش کریں'}
+          aria-current={currentPath.startsWith(searchPath) ? 'page' : undefined}
+          class:list={[
+            'inline-flex min-h-8 items-center gap-1.5 px-1.5 transition-colors',
+            currentPath.startsWith(searchPath)
+              ? 'font-bold text-brand-blue'
+              : 'text-ink hover:text-brand-blue',
+          ]}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>{isEn ? 'Search' : 'تلاش'}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Masthead Row -->
+  <div class="editorial-container flex items-center justify-between gap-3 py-3 lg:py-3.5">
+    <div class="flex items-center gap-4">
+      <a
+        href={homeUrl}
+        aria-label={isEn ? `${SITE.fullNameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
+        class="inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
+      >
+        <img
+          src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
+          alt={isEn ? SITE.fullNameEn : `${SITE.nameUr} (${SITE.nameEn})`}
+          width="121"
+          height="60"
+          class="h-12 w-auto sm:h-14"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </a>
+    </div>
+
+    <!-- Desktop Desk Navigation -->
+    <nav
+      aria-label={isEn ? 'Primary news desks' : 'خبروں کے مرکزی شعبہ جات'}
+      class="hidden items-center gap-1 lg:flex xl:gap-2"
+    >
+      <a
+        href={homeUrl}
+        aria-current={isHomeActive ? 'page' : undefined}
+        class:list={[
+          'whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors',
+          isHomeActive
+            ? 'border-b-2 border-brand-blue text-brand-blue'
+            : 'text-ink hover:text-brand-blue',
+        ]}
+      >
+        {isEn ? 'Home' : 'صفحہ اول'}
+      </a>
+      {
+        DESKS.map((desk) => {
+          const deskHref = `${prefix}/topics/${desk.slug}`;
+          const active = currentPath.startsWith(deskHref);
+          return (
+            <a
+              href={deskHref}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors',
+                active
+                  ? 'border-b-2 border-brand-blue text-brand-blue'
+                  : 'text-ink hover:text-brand-blue',
+              ]}
+            >
+              {isEn ? desk.nameEn : desk.nameUr}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Primary CTA + Mobile Toggle -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={aboutPath}
+        aria-current={currentPath.startsWith(aboutPath) ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm px-3 py-2 text-xs font-bold transition-colors sm:px-4 sm:text-sm',
+          currentPath.startsWith(aboutPath)
+            ? 'bg-brand-navy text-white ring-2 ring-brand-cyan ring-offset-1'
+            : 'bg-brand-blue text-white hover:bg-brand-navy',
+        ]}
+      >
+        {isEn ? 'About Log Studio' : 'لوگ سٹوڈیو کیا ہے؟'}
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-rule bg-paper text-ink hover:border-brand-blue hover:text-brand-blue lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={isEn ? 'Open menu' : 'مینو کھولیں'}
+        data-open-label={isEn ? 'Open menu' : 'مینو کھولیں'}
+        data-close-label={isEn ? 'Close menu' : 'مینو بند کریں'}
+      >
+        <svg
+          id="mobile-menu-icon-open"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg
+          id="mobile-menu-icon-close"
+          class="hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav"
+    aria-label={isEn ? 'Mobile navigation' : 'موبائل نیویگیشن'}
+    class="hidden border-t border-rule bg-surface lg:hidden"
+  >
+    <div class="editorial-container flex flex-col divide-y divide-rule py-2">
+      <!-- Mobile Language Switcher -->
+      <div class="flex min-h-11 items-center justify-between py-2.5">
+        <span class="text-xs font-bold text-ink-muted">
+          {isEn ? 'Language Edition' : 'زبان / ایڈیشن'}
+        </span>
+        <div
+          dir="ltr"
+          class="inline-flex items-center overflow-hidden rounded-sm border border-rule bg-paper text-xs font-bold"
+        >
+          {
+            isEn ? (
+              <span class="latin-sans bg-brand-navy px-3 py-1.5 text-white">English</span>
+            ) : (
+              <a
+                href={switchHref}
+                hreflang="en"
+                lang="en"
+                class="latin-sans px-3 py-1.5 text-ink hover:bg-brand-soft hover:text-brand-blue"
+              >
+                English
+              </a>
+            )
+          }
+          <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+          {
+            isEn ? (
+              <a
+                href={switchHref}
+                hreflang="ur"
+                lang="ur"
+                class="px-3 py-1.5 text-ink hover:bg-brand-soft hover:text-brand-blue"
+                style="font-family: var(--font-urdu);"
+              >
+                اردو
+              </a>
+            ) : (
+              <span
+                class="bg-brand-navy px-3 py-1.5 text-white"
+                style="font-family: var(--font-urdu);"
+              >
+                اردو
+              </span>
+            )
+          }
+        </div>
+      </div>
+
+      <a
+        href={homeUrl}
+        aria-current={isHomeActive ? 'page' : undefined}
+        class:list={[
+          'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
+          isHomeActive ? 'text-brand-blue' : 'text-ink',
+        ]}
+      >
+        <span>{isEn ? 'Home' : 'صفحہ اول'}</span>
+        <span class="text-xs text-ink-muted" style={isEn ? 'font-family: var(--font-urdu);' : undefined}>
+          {isEn ? 'صفحہ اول' : 'Home'}
+        </span>
+      </a>
+      {
+        DESKS.map((desk) => {
+          const deskHref = `${prefix}/topics/${desk.slug}`;
+          const active = currentPath.startsWith(deskHref);
+          return (
+            <a
+              href={deskHref}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
+                active ? 'text-brand-blue' : 'text-ink',
+              ]}
+            >
+              <span>{isEn ? desk.nameEn : desk.nameUr}</span>
+              <span
+                class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
+                style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+              >
+                {isEn ? desk.nameUr : desk.nameEn}
+              </span>
+            </a>
+          );
+        })
+      }
+      <a
+        href={searchPath}
+        aria-current={currentPath.startsWith(searchPath) ? 'page' : undefined}
+        class:list={[
+          'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
+          currentPath.startsWith(searchPath) ? 'text-brand-blue' : 'text-ink',
+        ]}
+      >
+        <span>{isEn ? 'Search Archives' : 'خبروں میں تلاش کریں'}</span>
+        <span
+          class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
+          style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+        >
+          {isEn ? 'تلاش' : 'Search'}
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Conditional Breaking News Bar -->
+  {
+    breakingHeadline && (
+      <div class="border-t border-brand-navy bg-brand-navy text-white">
+        <div class="editorial-container flex items-center gap-3 py-2.5">
+          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-brand-cyan px-2.5 py-0.5 text-xs font-bold text-ink">
+            <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+            {isEn ? 'BREAKING' : 'اہم خبر'}
+          </span>
+          {breakingSlug ? (
+            <a
+              href={`${prefix}/articles/${breakingSlug}`}
+              class="min-w-0 truncate text-sm font-semibold text-white underline-offset-4 hover:text-brand-cyan hover:underline"
+            >
+              {breakingHeadline}
+            </a>
+          ) : (
+            <span class="min-w-0 truncate text-sm font-semibold text-white">
+              {breakingHeadline}
+            </span>
+          )}
+        </div>
+      </div>
+    )
+  }
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav');
+    const openIcon = document.getElementById('mobile-menu-icon-open');
+    const closeIcon = document.getElementById('mobile-menu-icon-close');
+
+    if (!toggle || !drawer) return;
+
+    const openLabel = toggle.getAttribute('data-open-label') || 'Open menu';
+    const closeLabel = toggle.getAttribute('data-close-label') || 'Close menu';
+
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      const next = !isExpanded;
+      toggle.setAttribute('aria-expanded', String(next));
+      toggle.setAttribute('aria-label', next ? closeLabel : openLabel);
+      drawer.classList.toggle('hidden', !next);
+      openIcon?.classList.toggle('hidden', next);
+      closeIcon?.classList.toggle('hidden', !next);
+    });
+  })();
+</script>

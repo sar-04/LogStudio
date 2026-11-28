@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  SearchClient,
+  type SearchableArticle,
+  type SearchableDesk,
+} from '../../components/editorial/SearchClient';
+import { DESKS } from '../../data/site';
+import {
+  formatEnglishDate,
+  formatEnglishTime,
+  getArticleSlug,
+  getArticlesByLang,
+  getAuthorBySlug,
+  getDeskBySlug,
+} from '../../utils/articles';
+
+const allArticles = await getArticlesByLang('en');
+
+const serializedArticles: SearchableArticle[] = allArticles.map((entry) => {
+  const desk = getDeskBySlug(entry.data.desk);
+  const author = getAuthorBySlug(entry.data.authorSlug);
+
+  return {
+    slug: getArticleSlug(entry),
+    title: entry.data.title,
+    summary: entry.data.summary,
+    kicker: entry.data.kicker,
+    desk: entry.data.desk,
+    deskName: desk?.nameEn ?? entry.data.desk,
+    authorSlug: entry.data.authorSlug,
+    authorName: author?.nameEn ?? entry.data.authorSlug,
+    authorRole: author?.roleEn ?? '',
+    publishedDate: formatEnglishDate(entry.data.publishedAt),
+    publishedTime: formatEnglishTime(entry.data.publishedAt),
+    readingMinutes: entry.data.readingMinutes,
+    heroImage: entry.data.heroImage,
+    heroCaption: entry.data.heroCaption,
+    isBreaking: entry.data.isBreaking,
+  };
+});
+
+const serializedDesks: SearchableDesk[] = DESKS.map((desk) => ({
+  slug: desk.slug,
+  nameUr: desk.nameUr,
+  nameEn: desk.nameEn,
+}));
+---
+
+<BaseLayout
+  lang="en"
+  alternateUrl="/search"
+  title="Search Archives"
+  description="Search all English articles, investigative reports, desks, and journalists at Log Studio."
+  currentPath="/en/search"
+>
+  <main id="main-content" class="editorial-container pt-8 pb-12 sm:pt-10">
+    <header class="border-b-2 border-rule-strong pb-6">
+      <span class="en-kicker">Archives &amp; Search // Log Studio</span>
+      <h1 class="en-headline-h1 mt-2 text-ink">Search News &amp; Analysis</h1>
+      <p class="mt-2.5 max-w-3xl text-base leading-[1.68] text-ink-body">
+        Explore verified dispatches and columns across Pakistan, Economy, World, Society &amp;
+        Culture, and Opinion by keyword, topic, or journalist.
+      </p>
+    </header>
+
+    <SearchClient
+      client:load
+      articles={serializedArticles}
+      desks={serializedDesks}
+      lang="en"
+    />
+  </main>
+</BaseLayout>

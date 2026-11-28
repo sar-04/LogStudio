@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { formatUrduDate, getArticlesByLang, getArticleSlug, getDeskBySlug } from '../utils/articles';
+
+const latest = (await getArticlesByLang('ur')).slice(0, 3);
+---
+
+<BaseLayout
+  title="صفحہ موجود نہیں — ۴۰۴"
+  lang="ur"
+  alternateUrl="/en"
+  currentPath="/404"
+>
+  <main id="main-content" class="editorial-container py-12 sm:py-20">
+    <div class="max-w-2xl border-s-4 border-brand-blue ps-6">
+      <span class="urdu-kicker">خرابی ۴۰۴ // صفحہ دستیاب نہیں</span>
+      <h1 class="urdu-headline-h1 mt-2 text-ink">صفحہ موجود نہیں</h1>
+      <p class="mt-3 text-base leading-[1.85] text-ink-body sm:text-lg">
+        آپ جس خبر یا صفحے کو تلاش کر رہے ہیں وہ اس لنک پر دستیاب نہیں ہے۔ ممکن ہے پتہ درست نہ ہو یا
+        مضمون کسی نئے شعبے میں منتقل کر دیا گیا ہو۔
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center rounded-sm bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+        >
+          صفحہ اول پر جائیں
+        </a>
+        <a
+          href="/about"
+          class="inline-flex min-h-11 items-center rounded-sm border border-rule-strong bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+        >
+          {SITE.nameUr} کیا ہے؟
+        </a>
+        <a
+          href="/en"
+          lang="en"
+          dir="ltr"
+          class="latin-sans inline-flex min-h-11 items-center rounded-sm border border-rule bg-paper px-5 py-2.5 text-sm font-bold text-brand-blue transition-colors hover:border-brand-blue hover:bg-brand-soft"
+        >
+          English Edition
+        </a>
+      </div>
+    </div>
+
+    <section aria-labelledby="latest-wire-404" class="mt-14 border-t-2 border-rule-strong pt-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="latest-wire-404" class="urdu-headline-h2 text-ink">تازہ ترین خبریں</h2>
+        <a
+          href="/search"
+          class="text-xs font-bold text-brand-blue transition-colors hover:text-brand-navy hover:underline"
+        >
+          خبروں میں تلاش کریں ←
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          latest.map((item) => {
+            const desk = getDeskBySlug(item.data.desk);
+            const slug = getArticleSlug(item);
+            return (
+              <article class="flex flex-col border-b border-rule pb-5 md:border-b-0 md:pb-0">
+                <a
+                  href={`/articles/${slug}`}
+                  class="group block aspect-video w-full overflow-hidden border border-rule bg-surface"
+                >
+                  <img
+                    src={item.data.heroImage}
+                    alt={item.data.heroCaption}
+                    width="640"
+                    height="360"
+                    class="aspect-video h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-brand-blue">
+                    {desk?.nameUr ?? item.data.kicker}
+                  </span>
+                  <span class="text-ink-muted">{formatUrduDate(item.data.publishedAt)}</span>
+                </div>
+                <h3 class="urdu-headline-h3 mt-1.5 text-ink">
+                  <a
+                    href={`/articles/${slug}`}
+                    class="transition-colors hover:text-brand-blue"
+                  >
+                    {item.data.title}
+                  </a>
+                </h3>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

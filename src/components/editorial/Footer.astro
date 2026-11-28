@@ -1,0 +1,231 @@
+---
+import { DESKS, SITE, type Lang } from '../../data/site';
+
+interface Props {
+  lang?: Lang;
+  alternateUrl?: string;
+}
+
+const { lang = 'ur', alternateUrl } = Astro.props;
+
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const homeUrl = isEn ? '/en' : '/';
+const switchHref = alternateUrl ?? (isEn ? '/' : '/en');
+const rssHref = isEn ? '/en/rss.xml' : '/rss.xml';
+---
+
+<footer class="mt-16 border-t-4 border-brand-cyan bg-dark pt-12 pb-10 text-slate-200">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 gap-10 border-b border-slate-800 pb-10 md:grid-cols-12">
+      <!-- Column 1: Brand & Heritage -->
+      <div class="md:col-span-5">
+        <a
+          href={homeUrl}
+          aria-label={isEn ? `${SITE.fullNameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
+          class="inline-block focus-visible:outline-brand-cyan"
+        >
+          <img
+            src="/brand/gaff-v2/v2-01-broadcast-studio-dark.svg"
+            alt={isEn ? SITE.fullNameEn : `${SITE.nameUr} (${SITE.nameEn})`}
+            width="145"
+            height="72"
+            class="h-16 w-auto"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+          {isEn ? SITE.shortThesisEn : SITE.shortThesisUr}
+        </p>
+        <p class="mt-3 text-xs font-medium text-brand-cyan">
+          {isEn ? `HQ: ${SITE.hqEn}` : `مرکزی دفتر: ${SITE.hqUr}`}
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a
+            href={`${prefix}/about`}
+            class="inline-flex min-h-10 items-center rounded-sm bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-cyan hover:text-ink"
+          >
+            {isEn ? 'About Log Studio' : 'لوگ سٹوڈیو کیا ہے؟'}
+          </a>
+          <a
+            href={`${prefix}/about#charter`}
+            class="inline-flex min-h-10 items-center rounded-sm border border-slate-700 bg-dark-surface px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+          >
+            {isEn ? 'Editorial Charter' : 'ادارتی منشور'}
+          </a>
+          <a
+            href={`${prefix}/about#divisions`}
+            class="inline-flex min-h-10 items-center rounded-sm border border-slate-700 bg-dark-surface px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+          >
+            {isEn ? 'Media Divisions' : 'میڈیا کے شعبہ جات'}
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Desks -->
+      <div class="md:col-span-3">
+        <h2 class="text-sm font-bold text-brand-cyan">
+          {isEn ? 'News Desks' : 'خبروں کے شعبہ جات'}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            DESKS.map((desk) => (
+              <li>
+                <a
+                  href={`${prefix}/topics/${desk.slug}`}
+                  class="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-brand-cyan"
+                >
+                  <span>{isEn ? desk.nameEn : desk.nameUr}</span>
+                  <span
+                    class={isEn ? 'text-xs text-slate-500' : 'latin-sans text-xs text-slate-500'}
+                    style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+                  >
+                    ({isEn ? desk.nameUr : desk.nameEn})
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={`${prefix}/about#founders`}
+              class="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-brand-cyan"
+            >
+              <span>{isEn ? 'Founders & Editorial Leadership' : 'بانیان و ادارتی قیادت'}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${prefix}/about#academy`}
+              class="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-brand-cyan"
+            >
+              <span>{isEn ? 'Practical Training Academy' : 'عملی تربیت گاہ'}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Connect & News Tips -->
+      <div class="md:col-span-4">
+        <h2 class="text-sm font-bold text-brand-cyan">
+          {isEn ? 'Connect & News Desk' : 'رابطہ اور خبریں بھیجیں'}
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300">
+          {
+            isEn
+              ? `For verified documents, public-interest tips, university training inquiries, and editorial correspondence, contact our newsroom at ${SITE.hqEn}:`
+              : `مصدقہ دستاویزات، عوامی مفاد کی اطلاعات، انٹرن شپ و تربیت اور ادارتی مراسلوں کے لیے ہمارے ${SITE.hqUr} نیوز ڈیسک سے رابطہ کریں:`
+          }
+        </p>
+        <div class="mt-3">
+          <a
+            href={`mailto:${SITE.editorialEmail}`}
+            class="meta-mono inline-block text-sm font-semibold text-brand-cyan underline-offset-4 hover:underline"
+          >
+            {SITE.editorialEmail}
+          </a>
+        </div>
+        <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+          <li>
+            <a
+              href={SITE.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? 'YouTube' : 'یوٹیوب'}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? 'Facebook' : 'فیس بک'}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? `X (${SITE.xHandle})` : 'ایکس'}
+              {!isEn && (
+                <span>
+                  {' '}(<span class="latin-sans">{SITE.xHandle}</span>)
+                </span>
+              )}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? 'Instagram' : 'انسٹاگرام'}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? 'TikTok' : 'ٹک ٹاک'}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-cyan"
+            >
+              {isEn ? 'WhatsApp' : 'واٹس ایپ چینل'}
+            </a>
+          </li>
+          <li>
+            <a href={`${prefix}/search`} class="hover:text-brand-cyan">
+              {isEn ? 'Search' : 'تلاش'}
+            </a>
+          </li>
+          <li>
+            <a href={rssHref} class="hover:text-brand-cyan">
+              {isEn ? 'RSS Feed' : 'آر ایس ایس فیڈ'}
+            </a>
+          </li>
+          <li>
+            <a href={switchHref} hreflang={isEn ? 'ur' : 'en'} class="font-semibold text-brand-cyan hover:underline">
+              {isEn ? 'اردو ایڈیشن' : 'English Edition'}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+      <p>
+        {
+          isEn
+            ? `© ${SITE.foundedYear} ${SITE.fullNameEn} — ${SITE.hqEn}, Pakistan. All rights reserved.`
+            : `© ${SITE.foundedYear} ${SITE.fullNameUr} (${SITE.nameEn}) — ${SITE.hqUr}، پاکستان۔ جملہ حقوق محفوظ ہیں۔`
+        }
+      </p>
+      <p class="text-slate-400">
+        {
+          isEn
+            ? 'Investigative Journalism · Digital Media · Pakistan & Global Village'
+            : 'تحقیقاتی صحافت · ڈیجیٹل میڈیا · نوجوانوں کی عملی تربیت'
+        }
+      </p>
+    </div>
+  </div>
+</footer>

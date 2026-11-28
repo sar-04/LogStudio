@@ -1,0 +1,460 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Log Studio (لوگ سٹوڈیو) — Log Blue Bilingual Design Tokens (see DESIGN.md)
+   ========================================================================== */
+
+:root {
+  --bg-paper: #FFFFFF;
+  --bg-surface: #F4F6F8;
+  --bg-elevated: #FFFFFF;
+  --bg-dark: #0F1419;
+  --bg-dark-surface: #18202A;
+
+  --ink-primary: #0F1419;
+  --ink-body: #1E293B;
+  --ink-muted: #475467;
+
+  --rule-hairline: #E2E8F0;
+  --rule-strong: #0F1419;
+
+  --brand-cyan: #06A9ED;
+  --brand-blue: #0077B6;
+  --brand-navy: #004E7C;
+  --brand-soft: #E6F4FA;
+
+  /* Compatibility aliases for editorial tokens */
+  --accent-signal: #0077B6;
+  --accent-soft: #E6F4FA;
+  --ink-on-signal: #FFFFFF;
+
+  --font-urdu: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --container-max: 1360px;
+}
+
+@theme inline {
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-dark: var(--bg-dark);
+  --color-dark-surface: var(--bg-dark-surface);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-rule: var(--rule-hairline);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-signal: var(--accent-signal);
+  --color-signal-soft: var(--accent-soft);
+  --color-on-signal: var(--ink-on-signal);
+
+  --font-urdu: var(--font-urdu);
+  --font-serif: var(--font-urdu);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* ==========================================================================
+   Base Document & Bilingual Typography Rules
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--ink-body);
+    font-family: var(--font-urdu);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-body);
+    font-family: var(--font-urdu);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  html[lang="en"],
+  html[lang="en"] body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink-primary);
+    letter-spacing: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Editorial Layout & Urdu / English Typography Utilities
+   ========================================================================== */
+
+@layer components {
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.urdu-headline-hero {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  line-height: 1.42;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.urdu-headline-h1 {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.42;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.urdu-headline-h2 {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.42;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.urdu-headline-h3 {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  line-height: 1.42;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.urdu-kicker {
+  font-family: var(--font-urdu);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.meta-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.latin-sans {
+  font-family: var(--font-sans);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Long-form Urdu Article Prose — zero letter-spacing, zero drop-cap */
+.urdu-prose {
+  max-width: 68ch;
+  font-family: var(--font-urdu);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  letter-spacing: 0;
+  color: var(--ink-body);
+}
+
+.urdu-prose > p + p {
+  margin-top: 1.4em;
+}
+
+.urdu-prose h2 {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 2.3rem;
+  margin-bottom: 0.85rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.urdu-prose h3 {
+  font-family: var(--font-urdu);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 1.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.urdu-prose blockquote {
+  margin-block: 1.9rem;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 3px solid var(--brand-blue);
+  background-color: var(--bg-surface);
+  padding-block: 1rem;
+  padding-inline-end: 1rem;
+  font-family: var(--font-urdu);
+  font-size: 1.2rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.urdu-prose ul,
+.urdu-prose ol {
+  margin-block: 1.25rem;
+  padding-inline-start: 1.5rem;
+}
+
+.urdu-prose ul {
+  list-style-type: disc;
+}
+
+.urdu-prose ol {
+  list-style-type: decimal;
+}
+
+.urdu-prose li + li {
+  margin-top: 0.55rem;
+}
+
+.urdu-prose strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.urdu-prose a {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-cyan);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.urdu-prose a:hover {
+  color: var(--brand-navy);
+}
+
+.urdu-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule-hairline);
+  padding: 0.12em 0.38em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   English LTR Typography & Article Prose Utilities
+   ========================================================================== */
+
+.en-headline-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 3.5vw, 2.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.en-headline-h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.en-headline-h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2vw, 1.62rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.en-headline-h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.04rem, 1.3vw, 1.2rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.en-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.en-prose {
+  max-width: 68ch;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ink-body);
+}
+
+.en-prose > p + p {
+  margin-top: 1.3em;
+}
+
+.en-prose h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.en-prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 1.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.en-prose blockquote {
+  margin-block: 1.85rem;
+  padding-inline-start: 1.25rem;
+  padding-inline-end: 1rem;
+  padding-block: 1rem;
+  border-inline-start: 3px solid var(--brand-blue);
+  background-color: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.en-prose ul,
+.en-prose ol {
+  margin-block: 1.2rem;
+  padding-inline-start: 1.5rem;
+}
+
+.en-prose ul {
+  list-style-type: disc;
+}
+
+.en-prose ol {
+  list-style-type: decimal;
+}
+
+.en-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.en-prose strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.en-prose a {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-cyan);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.en-prose a:hover {
+  color: var(--brand-navy);
+}
+
+.en-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule-hairline);
+  padding: 0.12em 0.38em;
+}
+}
+
+/* ==========================================================================
+   Scroll Reveal Utility Classes
+   ========================================================================== */
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

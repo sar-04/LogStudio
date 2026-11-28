@@ -1,0 +1,624 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FoundersShowcase } from '../../components/about/FoundersShowcase';
+import {
+  CHARTER_PILLARS,
+  DESKS,
+  EDITORIAL_PRIORITIES,
+  FOUNDERS,
+  MEDIA_DIVISIONS,
+  SITE,
+  TRAINING_ACADEMY,
+} from '../../data/site';
+
+const academyOrdinals = ['01', '02', '03', '04', '05'] as const;
+
+const socialChannels = [
+  {
+    name: 'Log Studio WhatsApp Channel',
+    code: 'WHATSAPP ↗',
+    url: SITE.whatsappUrl,
+  },
+  {
+    name: 'Log Studio YouTube',
+    code: 'YOUTUBE ↗',
+    url: SITE.youtubeUrl,
+  },
+  {
+    name: 'X (Twitter) Updates',
+    code: `${SITE.xHandle} ↗`,
+    url: SITE.xUrl,
+  },
+  {
+    name: 'Facebook Official Page',
+    code: 'FACEBOOK ↗',
+    url: SITE.facebookUrl,
+  },
+  {
+    name: 'Instagram Network',
+    code: 'INSTAGRAM ↗',
+    url: SITE.instagramUrl,
+  },
+  {
+    name: 'TikTok Video Dispatches',
+    code: 'TIKTOK ↗',
+    url: SITE.tiktokUrl,
+  },
+] as const;
+---
+
+<BaseLayout
+  lang="en"
+  alternateUrl="/about"
+  currentPath="/en/about"
+  ogImage="/images/founders/about_islamabad_newsroom.jpg"
+  title="About Log Studio & Log Digital — Leadership, Mission & Divisions"
+  description={SITE.shortThesisEn}
+>
+  <main id="main-content">
+    <!-- Top Section Sub-Navigation & Direct Urdu Edition Link -->
+    <div class="border-b border-rule bg-surface">
+      <div class="editorial-container flex flex-wrap items-center justify-between gap-3 py-3">
+        <nav
+          aria-label="About page sections"
+          class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold sm:gap-x-4 sm:text-sm"
+        >
+          <a href="#heritage" class="text-ink-muted transition-colors hover:text-brand-blue">
+            Heritage &amp; HQ
+          </a>
+          <span class="text-slate-300" aria-hidden="true">/</span>
+          <a href="#founders" class="text-ink-muted transition-colors hover:text-brand-blue">
+            Founders &amp; Leadership
+          </a>
+          <span class="text-slate-300" aria-hidden="true">/</span>
+          <a href="#priorities" class="text-ink-muted transition-colors hover:text-brand-blue">
+            Editorial Priorities
+          </a>
+          <span class="text-slate-300" aria-hidden="true">/</span>
+          <a href="#academy" class="text-ink-muted transition-colors hover:text-brand-blue">
+            Training Academy
+          </a>
+          <span class="text-slate-300" aria-hidden="true">/</span>
+          <a href="#divisions" class="text-ink-muted transition-colors hover:text-brand-blue">
+            8 Media Divisions
+          </a>
+          <span class="text-slate-300" aria-hidden="true">/</span>
+          <a href="#contact" class="text-ink-muted transition-colors hover:text-brand-blue">
+            Our Pledge &amp; Contact
+          </a>
+        </nav>
+
+        <a
+          href="/about"
+          hreflang="ur"
+          dir="rtl"
+          class="inline-flex min-h-9 items-center gap-1.5 bg-brand-blue px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
+          style="font-family: var(--font-urdu); letter-spacing: 0;"
+        >
+          <span>اردو ایڈیشن</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Introduction, Weekly Log Heritage & Islamabad HQ -->
+    <section id="heritage" class="scroll-mt-6 border-b border-rule pt-8 pb-12 sm:pt-12 sm:pb-16">
+      <div class="editorial-container">
+        <!-- Masthead Anchor Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-6">
+          <div class="flex flex-wrap items-center gap-4">
+            <img
+              src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
+              alt="Log Studio & Log Digital"
+              width="121"
+              height="60"
+              class="h-11 w-auto sm:h-12"
+              decoding="async"
+            />
+            <div class="border-s border-rule ps-4">
+              <span class="en-kicker block">
+                {SITE.fullNameEn} · Institutional Charter
+              </span>
+              <span class="meta-mono mt-0.5 block text-ink-muted">
+                AL-BABAR CENTRE, F-8 MARKAZ, ISLAMABAD · EST. {SITE.foundedYear}
+              </span>
+            </div>
+          </div>
+
+          <a
+            href="/en"
+            class="inline-flex min-h-10 items-center border border-rule bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+          >
+            ← Back to English Front Page
+          </a>
+        </div>
+
+        <!-- Hero Headline + Thesis & At-a-Glance Summary Aside -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <h1 class="en-headline-hero text-ink">
+              {SITE.fullNameEn}: A New Era of Investigative Journalism &amp; Digital Media from Islamabad
+            </h1>
+            <div class="en-prose mt-6">
+              <p>{SITE.shortThesisEn}</p>
+              <p>
+                In an era crowded by noise and unverified speculation, independent public-interest
+                journalism requires primary documentation, field reporting, and institutional
+                discipline. {SITE.fullNameEn} pairs the four-decade editorial legacy of{' '}
+                <em>Weekly Log</em> with modern digital broadcasting, documentary filmmaking,
+                creative AI serials, and hands-on mentorship for Pakistan’s emerging journalists.
+              </p>
+            </div>
+          </div>
+
+          <!-- At-a-Glance Editorial Summary Box -->
+          <aside class="flex flex-col justify-between border border-rule border-t-2 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+            <div>
+              <span class="en-kicker block">At a Glance</span>
+              <dl class="mt-4 divide-y divide-rule text-sm">
+                <div class="pb-3">
+                  <dt class="text-xs font-semibold text-ink-muted uppercase">Headquarters</dt>
+                  <dd class="mt-1 font-bold text-ink">{SITE.hqEn}</dd>
+                </div>
+                <div class="py-3">
+                  <dt class="text-xs font-semibold text-ink-muted uppercase">Executive Leadership</dt>
+                  <dd class="mt-1 font-bold text-ink">
+                    Managing Director Malik Nadeem Ashiq Awan · Editor-in-Chief Tariq Usmani
+                  </dd>
+                </div>
+                <div class="py-3">
+                  <dt class="text-xs font-semibold text-ink-muted uppercase">Editorial Heritage</dt>
+                  <dd class="mt-1 font-bold text-ink">
+                    Weekly Log legacy and 40 years of national journalism since 1986
+                  </dd>
+                </div>
+                <div class="pt-3">
+                  <dt class="text-xs font-semibold text-ink-muted uppercase">Network Scope</dt>
+                  <dd class="mt-1 font-bold text-ink">
+                    8 Media &amp; AI Production Divisions + University Practical Training Academy
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2.5 border-t border-rule pt-4">
+              <a
+                href="#founders"
+                class="inline-flex min-h-10 items-center bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
+              >
+                Meet the Founders
+              </a>
+              <a
+                href="#divisions"
+                class="inline-flex min-h-10 items-center border border-rule bg-paper px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+              >
+                Explore 8 Divisions
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Two Documentary Newsroom Photos -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <figure class="border border-rule bg-surface">
+            <div class="aspect-video w-full overflow-hidden bg-dark">
+              <img
+                src="/images/founders/about_islamabad_newsroom.jpg"
+                alt="Central news desk and studio floor at Log Studio & Log Digital, Al-Babar Centre, F-8 Markaz, Islamabad"
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption class="border-t border-rule px-4 py-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              <strong class="font-bold text-ink">Islamabad Newsroom &amp; Studio:</strong>{' '}
+              Headquartered at {SITE.hqEn} for investigative verification, live broadcasting, and
+              documentary production.
+            </figcaption>
+          </figure>
+
+          <figure class="border border-rule bg-surface">
+            <div class="aspect-video w-full overflow-hidden bg-dark">
+              <img
+                src="/images/founders/about_islamabad_margalla.jpg"
+                alt="Islamabad skyline framed by the Margalla Hills"
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption class="border-t border-rule px-4 py-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+              <strong class="font-bold text-ink">Federal Capital Bureau:</strong> Direct coverage of
+              parliamentary affairs, public accountability, environmental policy, and Pakistan’s
+              cultural voice.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Weekly Log Heritage Strip -->
+        <div class="mt-10 border border-rule border-t-2 border-t-rule-strong bg-surface p-6 sm:p-8">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <span class="en-kicker block">Heritage &amp; Continuity · Weekly Log</span>
+              <h2 class="en-headline-h2 mt-2 text-ink">
+                From Weekly Log to Log Studio &amp; Log Digital
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-ink-body sm:text-base">
+                {SITE.fullNameEn} is rooted in the journalistic ethos of <strong>Weekly Log</strong>.
+                Editor-in-Chief Tariq Usmani’s 40 years of newsroom innovation and Managing Director
+                Malik Nadeem Ashiq Awan’s institutional leadership converge to bring print rigor into
+                a modern multimedia studio.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 divide-y divide-rule border border-rule bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-7">
+              <div class="p-5">
+                <span class="meta-mono font-bold text-brand-blue">01 // WEEKLY LOG ROOTS</span>
+                <h3 class="en-headline-h3 mt-2 text-ink">Weekly Log Legacy</h3>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  A tradition of public accountability, agricultural and civic reporting, and
+                  evidence-led journalism.
+                </p>
+              </div>
+
+              <div class="p-5">
+                <span class="meta-mono font-bold text-brand-blue">02 // INSTITUTIONAL SCALE</span>
+                <h3 class="en-headline-h3 mt-2 text-ink">Governance &amp; Studios</h3>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  Purpose-built studio and investigative desk infrastructure at {SITE.hqEn}.
+                </p>
+              </div>
+
+              <div class="p-5">
+                <span class="meta-mono font-bold text-brand-blue">03 // DIGITAL &amp; AI MEDIA</span>
+                <h3 class="en-headline-h3 mt-2 text-ink">Log Digital Ecosystem</h3>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  Investigative dispatches, documentaries, AI reformative serials, podcasts, and a
+                  university training academy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scroll-Animated Founding Leadership -->
+    <section id="founders" class="scroll-mt-6 py-12 sm:py-16">
+      <div class="editorial-container">
+        <div class="mb-10 border-t-2 border-rule-strong pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <span class="en-kicker block">Founders &amp; Executive Leadership</span>
+              <h2 class="en-headline-h1 mt-2 text-ink">
+                Managing Director Malik Nadeem Ashiq Awan &amp; Editor-in-Chief Tariq Usmani
+              </h2>
+            </div>
+            <span class="meta-mono text-ink-muted">
+              FOUNDING LEADERSHIP · 0{FOUNDERS.length} LEADERS
+            </span>
+          </div>
+          <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+            Scroll through the administrative vision, career achievements, and Tariq Usmani’s
+            four-decade journalism timeline from 1986 to 2026—or use the portrait selector to jump
+            directly.
+          </p>
+        </div>
+
+        <FoundersShowcase lang="en" client:load />
+      </div>
+    </section>
+
+    <!-- 3. Four Core Editorial Priorities & Editorial Charter -->
+    <section id="priorities" class="reveal-section scroll-mt-6 border-t border-rule bg-surface py-12 sm:py-16">
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
+          <div>
+            <span class="en-kicker block">Mandate &amp; Coverage Focus</span>
+            <h2 class="en-headline-h1 mt-2 text-ink">Four Core Editorial Priorities</h2>
+          </div>
+          <span class="meta-mono text-ink-muted">
+            CORE EDITORIAL PRIORITIES · 0{EDITORIAL_PRIORITIES.length} PILLARS
+          </span>
+        </div>
+
+        <!-- 2x2 Hairline Grid of Core Editorial Priorities -->
+        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+          {
+            EDITORIAL_PRIORITIES.map((priority, idx) => {
+              const borderClasses = [
+                idx < 2 ? 'border-b border-rule' : '',
+                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
+                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <article class={`p-6 sm:p-8 ${borderClasses}`}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono text-3xl font-bold text-brand-blue">
+                        {priority.numberEn}
+                      </span>
+                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 font-mono text-xs font-bold text-brand-navy uppercase">
+                        {priority.tagEn}
+                      </span>
+                    </div>
+                    <span
+                      dir="rtl"
+                      class="text-xs font-semibold text-ink-muted"
+                      style="font-family: var(--font-urdu); letter-spacing: 0;"
+                    >
+                      {priority.tagUr}
+                    </span>
+                  </div>
+                  <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
+                  <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-body sm:text-base">
+                    {priority.summaryEn}
+                  </p>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <!-- Compact Editorial Charter Principles -->
+        <div class="mt-10 border border-rule bg-paper p-6 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
+            <h3 class="en-headline-h2 text-ink">Editorial Charter &amp; Newsroom Standards</h3>
+            <span class="meta-mono text-ink-muted">
+              EDITORIAL CHARTER · 0{CHARTER_PILLARS.length} PRINCIPLES
+            </span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              CHARTER_PILLARS.map((pillar) => (
+                <article class="border-s-2 border-brand-blue ps-4">
+                  <span class="font-mono text-lg font-bold text-brand-blue">
+                    {pillar.numberEn}
+                  </span>
+                  <h4 class="mt-1 text-base font-bold leading-snug text-ink">{pillar.titleEn}</h4>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                    {pillar.summaryEn}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. University Media & Mass Communication Practical Training Academy -->
+    <section id="academy" class="reveal-section scroll-mt-6 border-t border-rule py-12 sm:py-16">
+      <div class="editorial-container">
+        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="bg-brand-navy px-3 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase">
+                  {TRAINING_ACADEMY.badgeEn}
+                </span>
+                <span class="meta-mono text-brand-blue">
+                  UNIVERSITY PARTNERSHIPS · MASS COMMUNICATION
+                </span>
+              </div>
+
+              <h2 class="en-headline-h1 mt-4 text-ink">{TRAINING_ACADEMY.titleEn}</h2>
+
+              <p class="en-prose mt-4">{TRAINING_ACADEMY.summaryEn}</p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                >
+                  Apply for Internships &amp; Workshops
+                </a>
+                <span class="text-xs font-semibold text-ink-muted">
+                  Location: {SITE.hqEn}
+                </span>
+              </div>
+            </div>
+
+            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+                <h3 class="en-headline-h3 text-ink">Training Tracks &amp; Practical Skills</h3>
+                <span class="meta-mono text-ink-muted">05 TRACKS</span>
+              </div>
+
+              <ul class="mt-4 divide-y divide-rule">
+                {
+                  TRAINING_ACADEMY.tracksEn.map((track, idx) => (
+                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
+                      <span class="flex items-center gap-3">
+                        <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 font-mono text-xs font-bold text-brand-navy">
+                          {academyOrdinals[idx]}
+                        </span>
+                        <span>{track}</span>
+                      </span>
+                      <span class="meta-mono text-[11px] text-ink-muted">HANDS-ON</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Eight Media, Social Media & Digital Production Divisions -->
+    <section
+      id="divisions"
+      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-18"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="font-mono text-xs font-bold tracking-wider text-brand-cyan uppercase sm:text-sm">
+              Multimedia Network · {SITE.fullNameEn}
+            </span>
+            <h2 class="en-headline-h1 mt-2 text-white">
+              Eight Media, Social Media &amp; Digital Production Divisions
+            </h2>
+          </div>
+          <span class="meta-mono text-slate-400">
+            EIGHT DIVISIONS · {SITE.hqEn.toUpperCase()}
+          </span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {
+            MEDIA_DIVISIONS.map((division) => (
+              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+                <div>
+                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
+                  <div class="p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-mono text-2xl font-bold text-brand-cyan">
+                        {division.numberEn}
+                      </span>
+                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-200 uppercase">
+                        {division.tagEn}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                      {division.titleEn}
+                    </h3>
+                    <p
+                      dir="rtl"
+                      class="mt-1 text-xs font-medium text-slate-400"
+                      style="font-family: var(--font-urdu); letter-spacing: 0;"
+                    >
+                      {division.titleUr}
+                    </p>
+
+                    <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                      {division.summaryEn}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="border-t border-slate-800 px-5 py-3">
+                  <span class="meta-mono text-[11px] text-slate-400">
+                    {division.id.toUpperCase()}
+                  </span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Our Pledge, Islamabad HQ & Official Channels -->
+    <section id="contact" class="reveal-section scroll-mt-6 py-12 sm:py-16">
+      <div class="editorial-container">
+        <!-- Pledge Pull-Quote Band -->
+        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="en-kicker block">Our Pledge</span>
+            <span class="meta-mono text-ink-muted">{SITE.fullNameEn.toUpperCase()}</span>
+          </div>
+          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-relaxed text-ink sm:text-xl">
+            “{SITE.pledgeEn}”
+          </blockquote>
+        </div>
+
+        <div class="border-t-2 border-rule-strong pt-6">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-7">
+              <span class="en-kicker block">Newsroom Desk, HQ &amp; Inquiries</span>
+              <h2 class="en-headline-h1 mt-2 text-ink">Headquarters &amp; Editorial Contact</h2>
+              <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-ink-body">
+                Reach our Islamabad headquarters and central editorial desk directly for
+                investigative tips, university internship applications, documentary partnerships,
+                corporate media consultancy, or editorial corrections.
+              </p>
+
+              <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted uppercase">
+                    Editorial Desk Email
+                  </span>
+                  <div class="mt-2">
+                    <a
+                      href={`mailto:${SITE.editorialEmail}`}
+                      class="meta-mono text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                    >
+                      {SITE.editorialEmail}
+                    </a>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                    For press releases, investigative documents, internships, and corrections
+                  </p>
+                </div>
+
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted uppercase">
+                    Islamabad Headquarters
+                  </span>
+                  <p class="mt-2 text-sm font-bold text-ink">{SITE.hqEn}</p>
+                  <p
+                    dir="rtl"
+                    class="mt-1 text-xs font-medium text-ink-muted"
+                    style="font-family: var(--font-urdu); letter-spacing: 0;"
+                  >
+                    {SITE.hqUr}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="border border-rule bg-surface p-6 lg:col-span-5">
+              <h3 class="en-headline-h3 border-b border-rule pb-3 text-ink">
+                Official Channels &amp; News Desks
+              </h3>
+
+              <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+                {
+                  socialChannels.map((channel) => (
+                    <a
+                      href={channel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex min-h-11 items-center justify-between border border-rule bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    >
+                      <span>{channel.name}</span>
+                      <span class="meta-mono text-xs text-brand-blue">{channel.code}</span>
+                    </a>
+                  ))
+                }
+              </div>
+
+              <div class="mt-6 border-t border-rule pt-4">
+                <span class="block text-xs font-bold text-ink-muted uppercase">
+                  Explore News Desks:
+                </span>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  {
+                    DESKS.map((desk) => (
+                      <a
+                        href={`/en/topics/${desk.slug}`}
+                        class="inline-flex min-h-9 items-center border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                      >
+                        {desk.nameEn}
+                      </a>
+                    ))
+                  }
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
