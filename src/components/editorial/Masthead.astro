@@ -20,14 +20,15 @@ const switchHref = alternateUrl ?? (isEn ? '/' : '/en');
 const newsPortalHref = isEn ? SITE.newsPortalUrlEn : SITE.newsPortalUrl;
 
 const editionLabel = isEn
-  ? 'Islamabad · Log Studio Media House'
-  : 'اسلام آباد · لوگ سٹوڈیو میڈیا نیٹ ورک';
+  ? `Islamabad · ${SITE.hqEn}`
+  : `اسلام آباد · ${SITE.hqUr}`;
 
 const isHomeActive = isEn
   ? currentPath === '/en' || currentPath === '/en/'
   : currentPath === '/';
 
 const aboutPath = `${prefix}/about`;
+const isAboutActive = currentPath.startsWith(aboutPath);
 const contactHref = `${homeUrl}#contact`;
 
 const navLinks = [
@@ -76,120 +77,135 @@ const navLinks = [
 ] as const;
 ---
 
-<header class="border-b border-rule bg-paper">
-  <!-- Top Utility Bar -->
-  <div class="border-b border-rule bg-surface py-2 text-xs text-ink-muted">
-    <div class="editorial-container flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 font-medium text-ink">
-        <span class="inline-block h-2 w-2 rounded-full bg-brand-blue" aria-hidden="true"></span>
-        <span>{editionLabel}</span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
-        <!-- Bilingual Edition Switcher -->
-        <div
-          dir="ltr"
-          role="group"
-          aria-label={isEn ? 'Language edition' : 'زبان منتخب کریں'}
-          class="inline-flex items-center overflow-hidden rounded-sm border border-rule bg-paper text-[11px] font-bold"
-        >
-          {
-            isEn ? (
-              <span
-                aria-current="true"
-                class="latin-sans inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 text-white"
-              >
-                English
-              </span>
-            ) : (
-              <a
-                href={switchHref}
-                hreflang="en"
-                lang="en"
-                class="latin-sans inline-flex min-h-7 items-center px-2.5 py-1 text-ink transition-colors hover:bg-brand-soft hover:text-brand-blue"
-              >
-                English
-              </a>
-            )
-          }
-          <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
-          {
-            isEn ? (
-              <a
-                href={switchHref}
-                hreflang="ur"
-                lang="ur"
-                class="inline-flex min-h-7 items-center px-2.5 py-1 font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand-blue"
-                style="font-family: var(--font-urdu);"
-              >
-                اردو
-              </a>
-            ) : (
-              <span
-                aria-current="true"
-                class="inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 font-semibold text-white"
-                style="font-family: var(--font-urdu);"
-              >
-                اردو
-              </span>
-            )
-          }
-        </div>
-
-        <a
-          href={SITE.youtubeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
-        >
-          <span>{isEn ? 'YouTube' : 'یوٹیوب'}</span>
-        </a>
-        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
-        <a
-          href={SITE.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
-        >
-          <span>{isEn ? 'WhatsApp' : 'واٹس ایپ'}</span>
-        </a>
-        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
-        <a
-          href={newsPortalHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-7 items-center gap-1.5 rounded-sm border border-brand-blue/30 bg-brand-soft px-2.5 py-1 font-bold text-brand-navy transition-colors hover:bg-brand-blue hover:text-white"
-        >
-          <span>{isEn ? 'Log Digital News ↗' : 'لوگ ڈیجیٹل نیوز پورٹل ↗'}</span>
-        </a>
-      </div>
+<!-- Top Desktop Studio Edition Bar (scrolls naturally so sticky masthead stays compact) -->
+<div class="hidden border-b border-rule bg-surface text-xs text-ink-muted md:block">
+  <div class="editorial-container flex min-h-10 items-center justify-between gap-4 py-1.5">
+    <div class="flex items-center gap-2.5 font-medium text-ink">
+      <span class="inline-block h-2 w-2 shrink-0 bg-brand-blue" aria-hidden="true"></span>
+      <span>{editionLabel}</span>
     </div>
-  </div>
 
-  <!-- Main Masthead Row -->
-  <div class="editorial-container flex items-center justify-between gap-3 py-3 lg:py-3.5">
-    <div class="flex items-center gap-4">
-      <a
-        href={homeUrl}
-        aria-label={isEn ? `${SITE.nameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
-        class="inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
+    <div class="flex items-center gap-3.5">
+      <!-- Bilingual Edition Switcher (Desktop) -->
+      <div
+        dir="ltr"
+        role="group"
+        aria-label={isEn ? 'Language edition' : 'زبان منتخب کریں'}
+        class="inline-flex items-center overflow-hidden border border-rule-subtle bg-paper text-[11px] font-bold"
       >
-        <img
-          src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
-          alt={isEn ? SITE.nameEn : `${SITE.nameUr} (${SITE.nameEn})`}
-          width="121"
-          height="60"
-          class="h-12 w-auto sm:h-14"
-          decoding="async"
-          fetchpriority="high"
-        />
+        {
+          isEn ? (
+            <span
+              aria-current="true"
+              class="latin-sans inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 text-white"
+            >
+              English
+            </span>
+          ) : (
+            <a
+              href={switchHref}
+              hreflang="en"
+              lang="en"
+              class="latin-sans inline-flex min-h-7 items-center px-2.5 py-1 text-ink transition-colors hover:bg-brand-soft hover:text-brand-navy"
+            >
+              English
+            </a>
+          )
+        }
+        <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+        {
+          isEn ? (
+            <a
+              href={switchHref}
+              hreflang="ur"
+              lang="ur"
+              class="urdu-inline inline-flex min-h-7 items-center px-2.5 py-1 font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand-navy"
+            >
+              اردو
+            </a>
+          ) : (
+            <span
+              aria-current="true"
+              class="urdu-inline inline-flex min-h-7 items-center bg-brand-navy px-2.5 py-1 font-semibold text-white"
+            >
+              اردو
+            </span>
+          )
+        }
+      </div>
+
+      <span class="h-3.5 w-px bg-rule-subtle" aria-hidden="true"></span>
+
+      <a
+        href={SITE.youtubeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-8 items-center gap-1 font-medium text-ink-muted transition-colors hover:text-brand-blue"
+      >
+        <span>{isEn ? 'YouTube' : 'یوٹیوب'}</span>
+      </a>
+      <a
+        href={SITE.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-8 items-center gap-1 font-medium text-ink-muted transition-colors hover:text-brand-blue"
+      >
+        <span>{isEn ? 'WhatsApp' : 'واٹس ایپ'}</span>
+      </a>
+
+      <span class="h-3.5 w-px bg-rule-subtle" aria-hidden="true"></span>
+
+      <a
+        href={newsPortalHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-7 items-center gap-1.5 border border-brand-blue/35 bg-brand-soft px-2.5 py-1 font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+      >
+        <span>{isEn ? 'Log Digital News' : 'لوگ ڈیجیٹل نیوز پورٹل'}</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
       </a>
     </div>
+  </div>
+</div>
+
+<!-- Sticky Main Editorial Masthead -->
+<header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-xs">
+  <div class="editorial-container flex min-h-16 items-center justify-between gap-3 py-2.5 lg:min-h-[4.5rem] lg:py-3">
+    <!-- Brand Lockup (R2-01 Broadcast Minimal STUDIO) -->
+    <a
+      href={homeUrl}
+      aria-label={isEn ? `${SITE.nameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
+      class="inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
+    >
+      <img
+        src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
+        alt={isEn ? SITE.nameEn : `${SITE.nameUr} (${SITE.nameEn})`}
+        width="121"
+        height="60"
+        class="h-11 w-auto sm:h-12 lg:h-[3.25rem]"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
 
     <!-- Desktop Studio Navigation -->
     <nav
       aria-label={isEn ? 'Studio showcase navigation' : 'لوگ سٹوڈیو نیویگیشن'}
-      class="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
+      class="hidden items-center gap-1 lg:flex xl:gap-1.5"
     >
       {
         navLinks.map((item) => (
@@ -197,9 +213,9 @@ const navLinks = [
             href={item.href}
             aria-current={item.isActive ? 'page' : undefined}
             class:list={[
-              'whitespace-nowrap px-2 py-2 text-sm font-semibold transition-colors xl:px-2.5',
+              'relative inline-flex min-h-10 items-center whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors xl:px-3',
               item.isActive
-                ? 'border-b-2 border-brand-blue text-brand-blue'
+                ? 'text-brand-blue after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-brand-blue'
                 : 'text-ink hover:text-brand-blue',
             ]}
           >
@@ -209,16 +225,30 @@ const navLinks = [
       }
     </nav>
 
-    <!-- Primary CTA + Secondary About Link + Mobile Toggle -->
+    <!-- Actions & Mobile Controls (>=44px touch targets on mobile) -->
     <div class="flex items-center gap-2 sm:gap-2.5">
+      <!-- Mobile Direct Language Toggle (always visible without opening menu, >=44px target) -->
+      <a
+        href={switchHref}
+        hreflang={isEn ? 'ur' : 'en'}
+        lang={isEn ? 'ur' : 'en'}
+        aria-label={isEn ? 'Switch to Urdu edition' : 'Switch to English edition'}
+        class:list={[
+          'inline-flex min-h-11 min-w-11 items-center justify-center border border-rule-subtle bg-surface px-3 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-brand-soft hover:text-brand-navy md:hidden',
+          isEn ? 'urdu-inline text-sm' : 'latin-sans',
+        ]}
+      >
+        {isEn ? 'اردو' : 'EN'}
+      </a>
+
       <a
         href={aboutPath}
-        aria-current={currentPath.startsWith(aboutPath) ? 'page' : undefined}
+        aria-current={isAboutActive ? 'page' : undefined}
         class:list={[
-          'hidden min-h-10 items-center justify-center whitespace-nowrap rounded-sm border px-3 py-2 text-xs font-bold transition-colors sm:inline-flex xl:text-sm',
-          currentPath.startsWith(aboutPath)
+          'hidden min-h-10 items-center justify-center whitespace-nowrap border px-3.5 py-2 text-xs font-bold transition-colors sm:inline-flex xl:text-sm',
+          isAboutActive
             ? 'border-brand-blue bg-brand-soft text-brand-navy'
-            : 'border-rule bg-surface text-ink hover:border-brand-blue hover:text-brand-blue',
+            : 'border-rule-subtle bg-surface text-ink hover:border-brand-blue hover:text-brand-blue',
         ]}
       >
         {isEn ? 'Charter' : 'تعارف و منشور'}
@@ -226,7 +256,7 @@ const navLinks = [
 
       <a
         href={contactHref}
-        class="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-brand-blue px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy sm:px-4 sm:text-sm"
+        class="hidden min-h-10 items-center justify-center whitespace-nowrap bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy sm:inline-flex xl:text-sm"
       >
         {isEn ? 'Contact & Academy' : 'رابطہ / انٹرن شپ'}
       </a>
@@ -234,7 +264,7 @@ const navLinks = [
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-rule bg-paper text-ink hover:border-brand-blue hover:text-brand-blue lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center border border-rule-subtle bg-paper text-ink transition-colors hover:border-brand-blue hover:text-brand-blue lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={isEn ? 'Open menu' : 'مینو کھولیں'}
@@ -283,48 +313,54 @@ const navLinks = [
   <nav
     id="mobile-nav"
     aria-label={isEn ? 'Mobile navigation' : 'موبائل نیویگیشن'}
-    class="hidden border-t border-rule bg-surface lg:hidden"
+    class="hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-rule bg-surface lg:hidden"
   >
     <div class="editorial-container flex flex-col divide-y divide-rule py-2">
-      <!-- Mobile Language Switcher -->
-      <div class="flex min-h-11 items-center justify-between py-2.5">
+      <!-- Edition Switcher Row -->
+      <div class="flex min-h-12 items-center justify-between gap-3 py-2.5">
         <span class="text-xs font-bold text-ink-muted">
           {isEn ? 'Language Edition' : 'زبان / ایڈیشن'}
         </span>
         <div
           dir="ltr"
-          class="inline-flex items-center overflow-hidden rounded-sm border border-rule bg-paper text-xs font-bold"
+          role="group"
+          aria-label={isEn ? 'Language edition' : 'زبان منتخب کریں'}
+          class="inline-flex items-center overflow-hidden border border-rule-subtle bg-paper text-xs font-bold"
         >
           {
             isEn ? (
-              <span class="latin-sans bg-brand-navy px-3 py-1.5 text-white">English</span>
+              <span
+                aria-current="true"
+                class="latin-sans inline-flex min-h-11 items-center bg-brand-navy px-3.5 text-white"
+              >
+                English
+              </span>
             ) : (
               <a
                 href={switchHref}
                 hreflang="en"
                 lang="en"
-                class="latin-sans px-3 py-1.5 text-ink hover:bg-brand-soft hover:text-brand-blue"
+                class="latin-sans inline-flex min-h-11 items-center px-3.5 text-ink hover:bg-brand-soft hover:text-brand-navy"
               >
                 English
               </a>
             )
           }
-          <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+          <span class="h-5 w-px bg-rule" aria-hidden="true"></span>
           {
             isEn ? (
               <a
                 href={switchHref}
                 hreflang="ur"
                 lang="ur"
-                class="px-3 py-1.5 text-ink hover:bg-brand-soft hover:text-brand-blue"
-                style="font-family: var(--font-urdu);"
+                class="urdu-inline inline-flex min-h-11 items-center px-3.5 text-ink hover:bg-brand-soft hover:text-brand-navy"
               >
                 اردو
               </a>
             ) : (
               <span
-                class="bg-brand-navy px-3 py-1.5 text-white"
-                style="font-family: var(--font-urdu);"
+                aria-current="true"
+                class="urdu-inline inline-flex min-h-11 items-center bg-brand-navy px-3.5 text-white"
               >
                 اردو
               </span>
@@ -339,14 +375,13 @@ const navLinks = [
             href={item.href}
             aria-current={item.isActive ? 'page' : undefined}
             class:list={[
-              'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
+              'flex min-h-12 items-center justify-between py-2.5 text-sm font-semibold transition-colors hover:text-brand-blue',
               item.isActive ? 'text-brand-blue' : 'text-ink',
             ]}
           >
             <span>{isEn ? item.labelEn : item.labelUr}</span>
             <span
-              class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
-              style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+              class={isEn ? 'urdu-inline text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
             >
               {isEn ? item.labelUr : item.labelEn}
             </span>
@@ -356,16 +391,15 @@ const navLinks = [
 
       <a
         href={aboutPath}
-        aria-current={currentPath.startsWith(aboutPath) ? 'page' : undefined}
+        aria-current={isAboutActive ? 'page' : undefined}
         class:list={[
-          'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
-          currentPath.startsWith(aboutPath) ? 'text-brand-blue' : 'text-ink',
+          'flex min-h-12 items-center justify-between py-2.5 text-sm font-semibold transition-colors hover:text-brand-blue',
+          isAboutActive ? 'text-brand-blue' : 'text-ink',
         ]}
       >
         <span>{isEn ? 'Charter & Story' : 'تعارف اور منشور'}</span>
         <span
-          class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
-          style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+          class={isEn ? 'urdu-inline text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
         >
           {isEn ? 'تعارف' : 'Charter'}
         </span>
@@ -373,26 +407,27 @@ const navLinks = [
 
       <a
         href={contactHref}
-        class="flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold text-ink"
+        class="flex min-h-12 items-center justify-between py-2.5 text-sm font-semibold text-ink transition-colors hover:text-brand-blue"
       >
         <span>{isEn ? 'Contact & Academy' : 'رابطہ / انٹرن شپ'}</span>
         <span
-          class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
-          style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+          class={isEn ? 'urdu-inline text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
         >
           {isEn ? 'رابطہ' : 'Contact'}
         </span>
       </a>
 
-      <a
-        href={newsPortalHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex min-h-11 items-center justify-between py-2.5 text-sm font-bold text-brand-blue"
-      >
-        <span>{isEn ? 'Log Digital News ↗' : 'لوگ ڈیجیٹل نیوز پورٹل ↗'}</span>
-        <span class="latin-sans text-xs text-ink-muted">logdigital-xi.vercel.app</span>
-      </a>
+      <div class="py-3">
+        <a
+          href={newsPortalHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex min-h-12 w-full items-center justify-between bg-brand-navy px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-blue"
+        >
+          <span>{isEn ? 'Log Digital News Portal' : 'لوگ ڈیجیٹل نیوز پورٹل'}</span>
+          <span class="meta-mono text-brand-cyan" dir="ltr">LOG DIGITAL ↗</span>
+        </a>
+      </div>
     </div>
   </nav>
 </header>
@@ -424,6 +459,13 @@ const navLinks = [
 
     drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setDrawerState(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setDrawerState(false);
+        toggle.focus();
+      }
     });
   })();
 </script>

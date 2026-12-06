@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { FoundersShowcase } from '../../components/about/FoundersShowcase';
 import { PodcastShowcase } from '../../components/studio/PodcastShowcase';
+import SocialPlatformIcon from '../../components/studio/SocialPlatformIcon.astro';
 import {
+  DESKS,
   EDITORIAL_PRIORITIES,
   MEDIA_DIVISIONS,
   SITE,
@@ -20,9 +22,9 @@ const accentBarClass = {
 
 const heroAnchorPills = [
   { href: '#podcasts', label: 'Podcasts' },
-  { href: '#youtube', label: 'YouTube Shows' },
-  { href: '#socials', label: 'Social Network' },
-  { href: '#founders', label: 'Leadership' },
+  { href: '#youtube', label: 'YouTube' },
+  { href: '#socials', label: 'Socials' },
+  { href: '#founders', label: 'Founders' },
 ] as const;
 ---
 
@@ -39,39 +41,42 @@ const heroAnchorPills = [
     <section
       id="studio-hero"
       aria-labelledby="studio-hero-heading"
-      class="scroll-mt-6 border-b border-rule bg-paper pt-8 pb-12 sm:pt-10 sm:pb-14"
+      class="section-anchor broadcast-grid-surface border-b border-rule bg-paper pt-8 pb-12 sm:pt-12 sm:pb-16"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          <!-- Left 7 cols: Brand Identity, Thesis, Primary CTAs & 3-Column Metric Strip -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <!-- Left 7 cols: Brand Identity, Editorial Headline, CTA Hierarchy & Telemetry Strip -->
           <div class="lg:col-span-7">
-            <div class="flex flex-wrap items-center gap-3 border-t-2 border-rule-strong pt-4">
-              <span class="inline-block h-2 w-2 bg-brand-blue" aria-hidden="true"></span>
-              <span class="en-kicker">
-                LOG STUDIO · AL-BABAR CENTRE, F-8 MARKAZ, ISLAMABAD
-              </span>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 border-rule-strong pt-4">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-block h-2 w-2 shrink-0 bg-brand-blue" aria-hidden="true"></span>
+                <span class="en-kicker">
+                  LOG STUDIO · {SITE.hqEn.toUpperCase()}
+                </span>
+              </div>
+              <span class="meta-mono text-ink-muted">EST. 1986 LEGACY</span>
             </div>
 
-            <h1 id="studio-hero-heading" class="en-headline-hero mt-4 text-ink">
+            <h1 id="studio-hero-heading" class="en-headline-hero mt-5 text-ink">
               Islamabad’s Multimedia Broadcast House, Podcast Studio, Documentary Cinema &amp; AI Production Hub
             </h1>
 
-            <p class="mt-4 max-w-[66ch] text-base leading-[1.68] text-ink-body sm:text-[1.0625rem]">
+            <p class="mt-5 max-w-[64ch] text-base leading-[1.7] text-ink-body sm:text-[1.0625rem]">
               {SITE.shortThesisEn}
             </p>
 
-            <!-- Primary Actions -->
-            <div class="mt-6 flex flex-wrap items-center gap-3">
+            <!-- Clear 3-Tier Editorial Action Hierarchy -->
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#podcasts"
-                class="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2.5 bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy sm:w-auto"
               >
                 <span>Watch Latest Podcasts</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a
                 href="#youtube"
-                class="inline-flex min-h-11 items-center justify-center gap-2 border border-rule-strong bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-rule-strong bg-paper px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:bg-surface hover:text-brand-blue sm:w-auto"
               >
                 <span>YouTube &amp; Socials</span>
               </a>
@@ -79,21 +84,27 @@ const heroAnchorPills = [
                 href={SITE.newsPortalUrlEn}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 border border-brand-blue/35 bg-brand-soft px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-brand-soft-border bg-brand-soft px-4 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:w-auto"
               >
-                <span>Read News on Log Digital ↗</span>
+                <span>Read News on Log Digital</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
 
-            <!-- 3-Column Hairline Metric Strip -->
-            <dl class="mt-8 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <!-- 3-Column Logical Hairline Studio Telemetry Strip -->
+            <dl class="mt-9 grid grid-cols-1 border-y border-rule bg-paper/90 sm:grid-cols-3">
               {
-                STUDIO_STATS.map((stat) => (
-                  <div class="py-4 sm:px-5 sm:first:ps-0 sm:last:pe-0">
-                    <dt class="text-xs font-semibold leading-[1.5] text-ink-muted">
+                STUDIO_STATS.map((stat, idx) => (
+                  <div
+                    class:list={[
+                      'py-4 sm:px-5 sm:py-5 sm:first:ps-0 sm:last:pe-0',
+                      idx > 0 ? 'border-t border-rule sm:border-t-0 sm:border-s' : '',
+                    ]}
+                  >
+                    <dt class="text-xs font-semibold leading-[1.55] text-ink-muted">
                       {stat.labelEn}
                     </dt>
-                    <dd class="meta-mono mt-1.5 text-3xl font-bold leading-none text-brand-blue">
+                    <dd class="meta-mono mt-1.5 text-3xl font-bold leading-none text-brand-blue sm:text-[2.15rem]">
                       {stat.numberEn}
                     </dd>
                   </div>
@@ -102,9 +113,17 @@ const heroAnchorPills = [
             </dl>
           </div>
 
-          <!-- Right 5 cols: Documentary Broadcast Studio Frame + Quick Anchor Pills -->
+          <!-- Right 5 cols: Documentary Broadcast Plate + Quick Directory -->
           <div class="lg:col-span-5">
-            <figure class="border border-rule bg-dark">
+            <figure data-surface="dark" class="border border-rule-dark bg-dark">
+              <div class="flex items-center justify-between gap-2 border-b border-rule-dark bg-dark-surface px-4 py-2.5 text-[11px]">
+                <span class="meta-mono flex items-center gap-2 font-bold text-brand-cyan">
+                  <span class="inline-block h-1.5 w-1.5 bg-brand-cyan" aria-hidden="true"></span>
+                  <span>STUDIO 01 · {SITE.cityEn.toUpperCase()}</span>
+                </span>
+                <span class="meta-mono text-dark-muted">4K BROADCAST LAB</span>
+              </div>
+
               <div class="aspect-video w-full overflow-hidden bg-dark">
                 <img
                   src="/images/news/news_broadcast_room.jpg"
@@ -117,32 +136,27 @@ const heroAnchorPills = [
                   class="h-full w-full object-cover"
                 />
               </div>
-              <figcaption class="border-t-2 border-brand-cyan bg-dark px-4 py-3.5 text-white">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-brand-cyan">
-                    STUDIO HQ · {SITE.cityEn.toUpperCase()}
-                  </span>
-                  <span class="meta-mono text-slate-300">
-                    4K BROADCAST &amp; PODCAST LAB
-                  </span>
-                </div>
-                <p class="mt-1.5 text-xs leading-[1.6] text-slate-200 sm:text-sm">
-                  {SITE.hqEn} — investigative journalism, 4K podcasts, documentary cinema, AI reformative serials, and our university media training academy.
+
+              <figcaption class="border-t-2 border-brand-cyan bg-dark px-5 py-4 text-white">
+                <p class="text-xs leading-[1.65] text-dark-body sm:text-sm">
+                  <strong class="font-bold text-white">{SITE.hqEn}</strong> — investigative
+                  journalism, 4K podcasts, documentary cinema, AI reformative serials, and our
+                  university media training academy.
                 </p>
               </figcaption>
             </figure>
 
-            <!-- Quick Section Jump Pills -->
+            <!-- Quick Section Jump Bar (>=44px mobile touch targets) -->
             <nav
               aria-label="Studio sections"
               class="mt-4 flex flex-wrap items-center gap-2 border border-rule bg-surface p-3"
             >
-              <span class="text-xs font-bold text-ink-muted">Jump to:</span>
+              <span class="me-1 text-xs font-bold text-ink-muted">Jump to:</span>
               {
                 heroAnchorPills.map((pill) => (
                   <a
                     href={pill.href}
-                    class="inline-flex min-h-8 items-center border border-rule bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-brand-soft hover:text-brand-navy sm:min-h-9"
                   >
                     {pill.label}
                   </a>
@@ -158,7 +172,7 @@ const heroAnchorPills = [
     <section
       id="podcasts"
       aria-labelledby="podcasts-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-14"
+      class="reveal-section section-anchor border-b border-rule bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-5">
@@ -169,10 +183,10 @@ const heroAnchorPills = [
               </span>
               <span class="en-kicker">LOG PODCAST STUDIO · ISLAMABAD</span>
             </div>
-            <h2 id="podcasts-heading" class="en-headline-h1 mt-2 text-ink">
+            <h2 id="podcasts-heading" class="en-headline-h1 mt-2.5 text-ink">
               Latest Podcasts &amp; Studio Dialogues
             </h2>
-            <p class="mt-2 max-w-[66ch] text-sm leading-[1.65] text-ink-muted sm:text-base">
+            <p class="mt-2.5 max-w-[64ch] text-sm leading-[1.68] text-ink-muted sm:text-base">
               Unhurried multi-camera conversations with policymakers, investigative editors, climate researchers, agricultural fellows, and media educators.
             </p>
           </div>
@@ -181,9 +195,10 @@ const heroAnchorPills = [
             href={SITE.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-10 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+            class="inline-flex min-h-11 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-paper hover:text-brand-blue sm:text-sm"
           >
-            <span>Subscribe on YouTube ↗</span>
+            <span>Subscribe on YouTube</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -194,11 +209,12 @@ const heroAnchorPills = [
     <!-- Section 3: YouTube Channels & Original Shows (Full-Width Dark Contrast Broadcast Band) -->
     <section
       id="youtube"
+      data-surface="dark"
       aria-labelledby="youtube-heading"
-      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-white"
+      class="reveal-section section-anchor broadcast-grid-dark border-t-4 border-brand-cyan bg-dark py-16 text-white sm:py-20"
     >
       <div class="editorial-container">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule-dark pb-6">
           <div>
             <span class="meta-mono block font-bold tracking-wider text-brand-cyan uppercase">
               YOUTUBE CHANNELS &amp; ORIGINAL SHOWS · {SITE.nameEn.toUpperCase()}
@@ -212,18 +228,19 @@ const heroAnchorPills = [
             href={SITE.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-10 items-center gap-2 bg-brand-cyan px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
+            class="inline-flex min-h-11 items-center gap-2 bg-brand-cyan px-5 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
           >
-            <span>Open Official YouTube ↗</span>
+            <span>Open Official YouTube</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {
             YOUTUBE_SHOWS.map((show) => (
-              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+              <article class="group flex flex-col justify-between border border-rule-dark bg-dark-surface transition-colors duration-200 hover:border-brand-cyan/70">
                 <div>
-                  <div class="aspect-video w-full overflow-hidden bg-dark">
+                  <div class="relative aspect-video w-full overflow-hidden border-b border-rule-dark bg-dark">
                     <img
                       src={show.thumbnail}
                       alt={show.titleEn}
@@ -231,38 +248,37 @@ const heroAnchorPills = [
                       height="360"
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover"
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transform-none"
                     />
+                    <span class="meta-mono absolute start-3 top-3 border border-rule-dark-strong bg-[#0F1419]/90 px-2.5 py-0.5 font-bold text-brand-cyan">
+                      {show.numberEn}
+                    </span>
                   </div>
 
                   <div class="p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="meta-mono text-lg font-bold text-brand-cyan">
-                        {show.numberEn}
-                      </span>
-                      <span class="meta-mono border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
-                        {show.badgeEn}
-                      </span>
-                    </div>
+                    <span class="meta-mono inline-block border border-rule-dark-strong bg-dark px-2.5 py-0.5 text-[11px] font-bold text-dark-body">
+                      {show.badgeEn}
+                    </span>
 
-                    <h3 class="mt-3 text-lg font-bold leading-[1.35] text-white">
+                    <h3 class="mt-3 font-serif text-xl font-semibold leading-[1.28] text-white">
                       {show.titleEn}
                     </h3>
 
                     <p class="mt-1.5 text-xs font-semibold text-brand-cyan">{show.cadenceEn}</p>
 
-                    <p class="mt-2.5 text-sm leading-[1.65] text-slate-300">{show.summaryEn}</p>
+                    <p class="mt-3 text-sm leading-[1.65] text-dark-body">{show.summaryEn}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-800 p-4">
+                <div class="border-t border-rule-dark">
                   <a
                     href={show.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-10 w-full items-center justify-center border border-slate-700 bg-dark px-4 py-2 text-xs font-bold text-white transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+                    class="flex min-h-12 w-full items-center justify-between bg-dark/80 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-brand-cyan hover:text-ink"
                   >
-                    Watch &amp; Subscribe ↗
+                    <span>Watch &amp; Subscribe</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -272,11 +288,11 @@ const heroAnchorPills = [
       </div>
     </section>
 
-    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms) -->
+    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms — Hairline Editorial Ledger) -->
     <section
       id="socials"
       aria-labelledby="socials-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-surface py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
@@ -291,31 +307,37 @@ const heroAnchorPills = [
           </span>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2 lg:grid-cols-3">
           {
             SOCIAL_HUB.map((item) => (
-              <article class="flex flex-col justify-between border border-rule bg-paper">
+              <article class="group flex flex-col justify-between border-e border-b border-rule bg-paper transition-colors duration-200 hover:bg-surface/40">
                 <div>
-                  <div class={`h-1.5 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
+                  <div class={`h-1 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
                   <div class="p-6">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
-                      <h3 class="en-headline-h3 text-ink">{item.platformEn}</h3>
+                    <div class="flex items-center justify-between gap-3 border-b border-rule pb-4">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-rule bg-surface text-brand-navy transition-colors group-hover:border-brand-blue group-hover:bg-brand-soft group-hover:text-brand-blue">
+                          <SocialPlatformIcon id={item.id} class="h-5 w-5" />
+                        </span>
+                        <h3 class="en-headline-h3 text-ink">{item.platformEn}</h3>
+                      </div>
                       <span class="meta-mono font-bold text-brand-blue">{item.handle}</span>
                     </div>
 
-                    <p class="mt-3 text-xs font-bold text-brand-navy">{item.formatEn}</p>
-                    <p class="mt-2 text-sm leading-[1.65] text-ink-body">{item.descriptionEn}</p>
+                    <p class="mt-4 text-xs font-bold text-brand-navy">{item.formatEn}</p>
+                    <p class="mt-2 text-sm leading-[1.68] text-ink-body">{item.descriptionEn}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-rule px-6 py-4">
+                <div class="border-t border-rule">
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                    class="flex min-h-12 w-full items-center justify-between bg-surface/60 px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-brand-blue hover:text-white"
                   >
-                    {item.ctaEn} ↗
+                    <span>{item.ctaEn}</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -329,7 +351,7 @@ const heroAnchorPills = [
     <section
       id="founders"
       aria-labelledby="founders-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-6">
@@ -340,14 +362,14 @@ const heroAnchorPills = [
             <h2 id="founders-heading" class="en-headline-h1 mt-2 text-ink">
               Managing Director Malik Nadeem Ashiq Awan &amp; Editor-in-Chief Tariq Usmani
             </h2>
-            <p class="mt-3 max-w-[68ch] text-sm leading-[1.68] text-ink-muted sm:text-base">
+            <p class="mt-3 max-w-[66ch] text-sm leading-[1.7] text-ink-muted sm:text-base">
               Explore the institutional governance, four-decade editorial legacy from Weekly Log since 1986, and multimedia vision steering Log Studio from Al-Babar Centre, Islamabad.
             </p>
           </div>
 
           <a
             href="/en/about"
-            class="inline-flex min-h-10 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+            class="inline-flex min-h-11 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-paper hover:text-brand-blue sm:text-sm"
           >
             Full Charter &amp; About Us →
           </a>
@@ -361,17 +383,17 @@ const heroAnchorPills = [
     <section
       id="academy"
       aria-labelledby="academy-heading"
-      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+      class="reveal-section section-anchor bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
-        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="border border-rule border-t-4 border-t-brand-navy bg-surface p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div class="lg:col-span-7">
               <div class="flex flex-wrap items-center gap-3">
-                <span class="bg-brand-navy px-3 py-1 text-xs font-bold text-white uppercase">
+                <span class="bg-brand-navy px-3 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase">
                   {TRAINING_ACADEMY.badgeEn}
                 </span>
-                <span class="meta-mono text-brand-blue">
+                <span class="meta-mono font-bold text-brand-blue">
                   UNIVERSITY MEDIA &amp; MASS COMMUNICATION
                 </span>
               </div>
@@ -382,31 +404,31 @@ const heroAnchorPills = [
 
               <p class="en-prose mt-4">{TRAINING_ACADEMY.summaryEn}</p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-3">
+              <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a
                   href="#contact"
-                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="inline-flex min-h-12 items-center bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   Apply for Internships &amp; Training
                 </a>
-                <span class="text-xs font-semibold text-ink-muted">
+                <span class="border-s-2 border-brand-cyan ps-3 text-xs font-semibold text-ink-muted">
                   Location: {SITE.hqEn}
                 </span>
               </div>
             </div>
 
-            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
-              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+            <div class="border border-rule bg-paper lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule bg-paper px-5 py-4 sm:px-6">
                 <h3 class="en-headline-h3 text-ink">Practical Training Tracks</h3>
-                <span class="meta-mono text-ink-muted">05 TRACKS</span>
+                <span class="meta-mono font-bold text-brand-blue">05 TRACKS</span>
               </div>
 
-              <ul class="mt-4 divide-y divide-rule">
+              <ul class="divide-y divide-rule">
                 {
                   TRAINING_ACADEMY.tracksEn.map((track, idx) => (
-                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
-                      <span class="flex items-center gap-3">
-                        <span class="meta-mono inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 font-bold text-brand-navy">
+                    <li class="flex items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface/70 sm:px-6">
+                      <span class="flex items-center gap-3.5">
+                        <span class="meta-mono inline-flex h-7 min-w-8 items-center justify-center border border-brand-soft-border bg-brand-soft px-1.5 font-bold text-brand-navy">
                           {academyOrdinals[idx]}
                         </span>
                         <span>{track}</span>
@@ -422,14 +444,15 @@ const heroAnchorPills = [
       </div>
     </section>
 
-    <!-- Section 6B: Eight Production & AI Media Divisions -->
+    <!-- Section 6B: Eight Production & AI Media Divisions (Swiss Hairline Matrix) -->
     <section
       id="divisions"
+      data-surface="dark"
       aria-labelledby="divisions-heading"
-      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-16"
+      class="reveal-section section-anchor border-t-4 border-brand-cyan bg-dark py-16 text-dark-body sm:py-20"
     >
       <div class="editorial-container">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule-dark pb-6">
           <div>
             <span class="meta-mono block font-bold tracking-wider text-brand-cyan uppercase">
               MULTIMEDIA NETWORK · {SITE.fullNameEn.toUpperCase()}
@@ -438,45 +461,43 @@ const heroAnchorPills = [
               8 Media, Documentary, AI &amp; Digital Production Divisions
             </h2>
           </div>
-          <span class="meta-mono text-slate-400">
+          <span class="meta-mono text-dark-muted">
             0{MEDIA_DIVISIONS.length} PRODUCTION DIVISIONS
           </span>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 border-t border-s border-rule-dark md:grid-cols-2 lg:grid-cols-4">
           {
             MEDIA_DIVISIONS.map((division) => (
-              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+              <article class="group flex flex-col justify-between border-e border-b border-rule-dark bg-dark-surface transition-colors duration-200 hover:bg-dark-elevated">
                 <div>
-                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
-                  <div class="p-5">
+                  <div
+                    class="h-0.5 w-full bg-rule-dark transition-colors duration-200 group-hover:bg-brand-cyan"
+                    aria-hidden="true"
+                  />
+                  <div class="p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="meta-mono text-xl font-bold text-brand-cyan">
                         {division.numberEn}
                       </span>
-                      <span class="meta-mono border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200 uppercase">
+                      <span class="meta-mono border border-rule-dark-strong bg-dark px-2.5 py-0.5 text-[11px] font-bold text-dark-body uppercase">
                         {division.tagEn}
                       </span>
                     </div>
 
-                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                    <h3 class="mt-4 font-serif text-xl font-semibold leading-[1.28] text-white">
                       {division.titleEn}
                     </h3>
-                    <p
-                      dir="rtl"
-                      class="mt-1 text-right text-xs font-medium text-slate-400"
-                      style="font-family: var(--font-urdu); letter-spacing: 0;"
-                    >
-                      {division.titleUr}
+                    <p class="mt-1.5 text-xs font-medium text-dark-muted">
+                      <span class="urdu-inline">{division.titleUr}</span>
                     </p>
-                    <p class="mt-3 text-sm leading-[1.65] text-slate-300">{division.summaryEn}</p>
+                    <p class="mt-3 text-sm leading-[1.65] text-dark-body">{division.summaryEn}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-800 px-5 py-3">
-                  <span class="meta-mono text-[11px] text-slate-400">
-                    {division.id.toUpperCase()}
-                  </span>
+                <div class="flex items-center justify-between border-t border-rule-dark px-6 py-3 text-[11px] text-dark-muted">
+                  <span class="meta-mono">DIVISION {division.numberEn}</span>
+                  <span class="meta-mono text-brand-cyan">ISLAMABAD</span>
                 </div>
               </article>
             ))
@@ -489,7 +510,7 @@ const heroAnchorPills = [
     <section
       id="priorities"
       aria-labelledby="priorities-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-surface py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
@@ -504,55 +525,40 @@ const heroAnchorPills = [
           </span>
         </div>
 
-        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+        <div class="grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2">
           {
-            EDITORIAL_PRIORITIES.map((priority, idx) => {
-              const borderClasses = [
-                idx < 2 ? 'border-b border-rule' : '',
-                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
-                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
-              ]
-                .filter(Boolean)
-                .join(' ');
-
-              return (
-                <article class={`p-6 sm:p-8 ${borderClasses}`}>
-                  <div class="flex flex-wrap items-baseline justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <span class="meta-mono text-2xl font-bold text-brand-blue">
-                        {priority.numberEn}
-                      </span>
-                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
-                        {priority.tagEn}
-                      </span>
-                    </div>
-                    <span
-                      dir="rtl"
-                      class="text-xs font-bold text-ink-muted"
-                      style="font-family: var(--font-urdu); letter-spacing: 0;"
-                    >
-                      {priority.tagUr}
+            EDITORIAL_PRIORITIES.map((priority) => (
+              <article class="border-e border-b border-rule p-6 transition-colors hover:bg-surface/40 sm:p-9">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="meta-mono text-2xl font-bold text-brand-blue">
+                      {priority.numberEn}
+                    </span>
+                    <span class="border border-brand-soft-border bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
+                      {priority.tagEn}
                     </span>
                   </div>
-                  <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
-                  <p class="mt-3 max-w-[60ch] text-sm leading-[1.68] text-ink-body sm:text-base">
-                    {priority.summaryEn}
-                  </p>
-                </article>
-              );
-            })
+                  <span class="urdu-inline text-xs font-bold text-ink-muted">{priority.tagUr}</span>
+                </div>
+                <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
+                <p class="mt-3 max-w-[60ch] text-sm leading-[1.7] text-ink-body sm:text-base">
+                  {priority.summaryEn}
+                </p>
+              </article>
+            ))
           }
         </div>
       </div>
     </section>
 
-    <!-- Section 7A: Sibling Portal Banner (Log Digital News) -->
+    <!-- Section 7A: Sister Masthead Banner (Log Digital News) -->
     <section
+      data-surface="dark"
       aria-labelledby="log-digital-banner-heading"
-      class="reveal-section border-t-4 border-brand-cyan bg-dark py-12 text-white"
+      class="reveal-section border-t-4 border-brand-cyan bg-dark py-14 text-white sm:py-16"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="grid grid-cols-1 gap-8 border border-rule-dark bg-dark-surface p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
           <div class="lg:col-span-8">
             <div class="flex flex-wrap items-center gap-4">
               <img
@@ -562,31 +568,45 @@ const heroAnchorPills = [
                 height="88"
                 loading="lazy"
                 decoding="async"
-                class="h-11 w-auto"
+                class="h-12 w-auto"
               />
-              <span class="meta-mono border border-slate-700 bg-dark-surface px-3 py-1 font-bold text-brand-cyan uppercase">
-                SIBLING NEWS PORTAL · 24/7 BREAKING NEWS &amp; COLUMNS
+              <span class="meta-mono border border-rule-dark-strong bg-dark px-3 py-1 font-bold text-brand-cyan uppercase">
+                SIBLING NEWS PORTAL · 24/7 VERIFIED JOURNALISM
               </span>
             </div>
 
-            <h2 id="log-digital-banner-heading" class="en-headline-h1 mt-4 text-white">
+            <h2 id="log-digital-banner-heading" class="en-headline-h1 mt-5 text-white">
               Log Digital: Read 24/7 Verified Breaking News, Parliamentary Dispatches &amp; Columns
             </h2>
-            <p class="mt-3 max-w-[68ch] text-base leading-[1.68] text-slate-300">
+            <p class="mt-3 max-w-[66ch] text-base leading-[1.7] text-dark-body">
               For continuous written coverage of Pakistan, economy, diplomacy, society, and senior editorial columns, visit our sibling Urdu &amp; English news portal{' '}
               <strong class="text-white">Log Digital</strong>.
             </p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              {
+                DESKS.map((desk) => (
+                  <span class="meta-mono border border-rule-dark bg-dark px-2.5 py-1 text-[11px] font-semibold text-dark-body">
+                    {desk.nameEn}
+                  </span>
+                ))
+              }
+            </div>
           </div>
 
-          <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <div class="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:gap-3">
             <a
               href={SITE.newsPortalUrlEn}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-12 items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white lg:w-auto"
             >
-              <span>Read News on Log Digital ↗</span>
+              <span>Read News on Log Digital</span>
+              <span aria-hidden="true">↗</span>
             </a>
+            <span class="meta-mono mt-2 block text-center text-dark-muted lg:mt-0">
+              logdigital-xi.vercel.app/en
+            </span>
           </div>
         </div>
       </div>
@@ -596,28 +616,28 @@ const heroAnchorPills = [
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+      class="reveal-section section-anchor bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
-        <!-- Official Pledge Pull-Quote -->
-        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+        <!-- Official Pledge Editorial Pull-Quote -->
+        <div class="mb-12 border border-rule border-s-4 border-s-brand-cyan bg-surface p-6 sm:p-9">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="en-kicker block">OUR PLEDGE</span>
             <span class="meta-mono text-ink-muted">{SITE.fullNameEn.toUpperCase()}</span>
           </div>
-          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-[1.65] text-ink sm:text-xl">
+          <blockquote class="en-pullquote mt-4 max-w-[70ch] text-xl leading-[1.55] text-ink sm:text-2xl">
             “{SITE.pledgeEn}”
           </blockquote>
         </div>
 
-        <div class="border-t-2 border-rule-strong pt-6">
+        <div class="border-t-2 border-rule-strong pt-7">
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-7">
               <span class="en-kicker block">STUDIO HQ &amp; EDITORIAL DESK</span>
               <h2 id="contact-heading" class="en-headline-h1 mt-2 text-ink">
                 Islamabad Headquarters &amp; Production Inquiries
               </h2>
-              <p class="mt-4 max-w-[65ch] text-base leading-[1.68] text-ink-body">
+              <p class="mt-4 max-w-[64ch] text-base leading-[1.7] text-ink-body">
                 Reach our Islamabad studio at Al-Babar Centre, F-8 Markaz for podcast guest bookings, investigative leads, documentary collaborations, university internships, or corporate media consultancy.
               </p>
 
@@ -625,21 +645,19 @@ const heroAnchorPills = [
                 <div class="border border-rule bg-surface p-5">
                   <span class="text-xs font-bold text-ink-muted uppercase">Headquarters</span>
                   <p class="mt-2 text-sm font-bold text-ink">{SITE.hqEn}</p>
-                  <p
-                    dir="rtl"
-                    class="mt-1 text-right text-xs font-medium text-ink-muted"
-                    style="font-family: var(--font-urdu); letter-spacing: 0;"
-                  >
-                    {SITE.hqUr}
+                  <p class="mt-1.5 text-xs font-medium text-ink-muted">
+                    <span class="urdu-inline">{SITE.hqUr}</span>
                   </p>
                 </div>
 
                 <div class="border border-rule bg-surface p-5">
-                  <span class="text-xs font-bold text-ink-muted uppercase">Studio &amp; Editorial Email</span>
+                  <span class="text-xs font-bold text-ink-muted uppercase">
+                    Studio &amp; Editorial Email
+                  </span>
                   <div class="mt-2">
                     <a
                       href={`mailto:${SITE.editorialEmail}`}
-                      class="meta-mono text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                      class="meta-mono inline-flex min-h-11 items-center text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline sm:min-h-8"
                     >
                       {SITE.editorialEmail}
                     </a>
@@ -651,25 +669,25 @@ const heroAnchorPills = [
               </div>
             </div>
 
-            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-7 lg:col-span-5">
               <span class="en-kicker block">PRESS &amp; INTERNSHIP DESK</span>
-              <h3 class="en-headline-h3 mt-1.5 border-b border-rule pb-3 text-ink">
+              <h3 class="en-headline-h3 mt-1.5 border-b border-rule pb-3.5 text-ink">
                 Internships, Documentary Partnerships &amp; Press
               </h3>
-              <p class="mt-3 text-sm leading-[1.65] text-ink-body">
+              <p class="mt-3.5 text-sm leading-[1.68] text-ink-body">
                 University mass-communication students, researchers, cultural partners, and corporate teams can send pitches, resumes, or press briefs directly to our Islamabad desk.
               </p>
 
-              <div class="mt-5 space-y-3">
+              <div class="mt-6 space-y-3">
                 <a
                   href={`mailto:${SITE.editorialEmail}?subject=${encodeURIComponent('Studio / Internship Inquiry — Log Studio')}`}
-                  class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="inline-flex min-h-12 w-full items-center justify-center bg-brand-blue px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   Email Press or Internship Desk
                 </a>
                 <a
                   href="/en/about"
-                  class="inline-flex min-h-11 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  class="inline-flex min-h-12 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
                 >
                   Read Full Charter &amp; About Us →
                 </a>

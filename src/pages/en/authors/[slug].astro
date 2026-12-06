@@ -18,6 +18,7 @@ const otherFounders = FOUNDERS.filter((f) => f.slug !== founder.slug);
 const achievementNumbers = ['01', '02', '03', '04'] as const;
 const logDigitalAuthorUrl = `${SITE.newsPortalUrlEn}/authors/${founder.slug}`;
 const isTariqUsmani = founder.slug === 'tariq-usmani';
+const isFourDigitYear = (value: string) => /^\d{4}$/.test(value);
 ---
 
 <BaseLayout
@@ -30,19 +31,22 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
   authorName={founder.nameEn}
   ogImage={founder.portrait}
 >
-  <main id="main-content" class="editorial-container pt-6 pb-8 sm:pt-10">
+  <main id="main-content" class="editorial-container pt-6 pb-10 sm:pt-10">
     <!-- Breadcrumb -->
     <nav
       aria-label="Breadcrumb"
       class="flex flex-wrap items-center gap-2 border-b border-rule pb-3 text-xs sm:text-sm"
     >
-      <a href="/en" class="font-medium text-ink-muted transition-colors hover:text-brand-blue">
+      <a
+        href="/en"
+        class="inline-flex min-h-11 items-center font-medium text-ink-muted transition-colors hover:text-brand-blue sm:min-h-8"
+      >
         Home
       </a>
       <span class="text-ink-muted" aria-hidden="true">/</span>
       <a
         href="/en#founders"
-        class="font-medium text-ink-muted transition-colors hover:text-brand-blue"
+        class="inline-flex min-h-11 items-center font-medium text-ink-muted transition-colors hover:text-brand-blue sm:min-h-8"
       >
         Founding Leadership
       </a>
@@ -52,80 +56,76 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
 
     <!-- Founder Profile Header & Portrait -->
     <section class="border-b-2 border-rule-strong py-8 sm:py-12">
-      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-4">
-          <div class="aspect-[3/4] w-full max-w-sm overflow-hidden border border-rule bg-surface">
-            <img
-              src={founder.portrait}
-              alt={`${founder.nameEn} — ${founder.roleEn}`}
-              width="600"
-              height="800"
-              class="aspect-[3/4] h-full w-full object-cover object-top"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </div>
+          <figure data-surface="dark" class="max-w-sm border border-rule-dark bg-dark">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-dark">
+              <img
+                src={founder.portrait}
+                alt={`${founder.nameEn} — ${founder.roleEn}`}
+                width="600"
+                height="750"
+                class="aspect-[4/5] h-full w-full object-cover object-top"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="border-t-2 border-brand-cyan bg-dark px-4 py-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-brand-cyan">{founder.roleEn}</span>
+                <span class="urdu-inline font-semibold text-dark-body">{founder.nameUr}</span>
+              </div>
+              <p class="mt-1 text-[11px] text-dark-muted">{SITE.hqEn}</p>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="min-w-0 lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              class="inline-flex items-center rounded-xs border border-brand-cyan/40 bg-brand-soft px-3 py-1 text-xs font-bold text-brand-navy"
-            >
+            <span class="inline-flex items-center border border-brand-soft-border bg-brand-soft px-3 py-1 text-xs font-bold text-brand-navy">
               {founder.credentialEn}
             </span>
           </div>
 
           <h1 class="en-headline-hero mt-4 text-ink">{founder.nameEn}</h1>
-          <p
-            class="mt-1 text-base font-bold text-ink-muted"
-            style="font-family: var(--font-urdu); letter-spacing: 0;"
-            lang="ur"
-            dir="rtl"
-          >
-            {founder.nameUr}
+          <p class="mt-1 text-base font-bold text-ink-muted" lang="ur">
+            <span class="urdu-inline">{founder.nameUr}</span>
           </p>
 
           <p class="mt-3 text-base font-bold text-brand-blue sm:text-lg">
             {founder.roleEn}
-            <span
-              class="ms-2 text-xs font-semibold text-ink-muted"
-              style="font-family: var(--font-urdu); letter-spacing: 0;"
-              lang="ur"
-            >
+            <span class="urdu-inline ms-2 text-xs font-semibold text-ink-muted" lang="ur">
               ({founder.roleUr})
             </span>
           </p>
 
-          <div class="mt-4 flex flex-wrap items-center gap-4 border-y border-rule py-3 text-xs">
+          <div class="mt-5 flex flex-wrap items-center gap-4 border-y border-rule py-3 text-xs">
             <a
               href={founder.xUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-bold text-ink transition-colors hover:text-brand-blue"
+              class="inline-flex min-h-11 items-center gap-1.5 font-bold text-ink transition-colors hover:text-brand-blue sm:min-h-8"
             >
               <span>X Profile:</span>
               <span class="meta-mono text-brand-blue">{founder.xHandle}</span>
             </a>
-            <span class="text-slate-300" aria-hidden="true">|</span>
+            <span class="text-rule-subtle" aria-hidden="true">|</span>
             <a
               href={`mailto:${SITE.editorialEmail}`}
-              class="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue"
+              class="inline-flex min-h-11 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:min-h-8"
             >
               <span>Studio Desk:</span>
               <span class="meta-mono">{SITE.editorialEmail}</span>
             </a>
           </div>
 
-          <p class="mt-6 max-w-3xl text-base leading-[1.68] text-ink-body sm:text-lg">
+          <p class="mt-6 max-w-[66ch] text-base leading-[1.72] text-ink-body sm:text-lg">
             {founder.bioEn}
           </p>
 
           <!-- Pull Quote -->
-          <blockquote
-            class="mt-7 border-s-4 border-brand-blue bg-surface px-5 py-4 text-lg font-semibold leading-[1.55] text-ink"
-          >
+          <blockquote class="en-pullquote mt-7 border border-rule border-s-4 border-s-brand-cyan bg-surface px-6 py-5 text-xl leading-[1.55] text-ink">
             “{founder.quoteEn}”
           </blockquote>
         </div>
@@ -133,7 +133,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
     </section>
 
     <!-- 4 Key Editorial & Leadership Achievements -->
-    <section aria-labelledby="founder-achievements" class="border-b border-rule py-10">
+    <section aria-labelledby="founder-achievements" class="border-b border-rule py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <span class="en-kicker">Leadership &amp; Background</span>
@@ -144,15 +144,15 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
         <span class="text-xs font-semibold text-ink-muted">{SITE.hqEn}</span>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2">
         {
           founder.achievementsEn.map((item, idx) => (
-            <div class="border border-rule bg-surface p-5">
+            <div class="border-e border-b border-rule bg-surface/50 p-6">
               <div class="flex items-start gap-3.5">
-                <span class="meta-mono inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs bg-brand-navy text-xs font-bold text-white">
+                <span class="meta-mono inline-flex h-8 w-8 shrink-0 items-center justify-center bg-brand-navy text-xs font-bold text-white">
                   {achievementNumbers[idx]}
                 </span>
-                <p class="text-sm leading-[1.65] text-ink-body sm:text-base">{item}</p>
+                <p class="text-sm leading-[1.68] text-ink-body sm:text-base">{item}</p>
               </div>
             </div>
           ))
@@ -160,10 +160,10 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
       </div>
     </section>
 
-    <!-- Career Timeline (for Tariq Usmani 1986–2026) -->
+    <!-- Career Timeline (Tariq Usmani 1986–2026) -->
     {
       founder.milestones && founder.milestones.length > 0 && (
-        <section aria-labelledby="career-timeline-heading" class="border-b border-rule py-10">
+        <section aria-labelledby="career-timeline-heading" class="border-b border-rule py-12">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <span class="en-kicker">Four Decades in Pakistani Press</span>
@@ -174,41 +174,59 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
             <span class="meta-mono text-ink-muted">40 YEARS · PRINT TO DIGITAL</span>
           </div>
 
-          <ol class="mt-6 divide-y divide-rule border border-rule bg-paper">
-            {founder.milestones.map((milestone) => (
-              <li class="grid grid-cols-1 gap-3 p-5 sm:grid-cols-12 sm:items-baseline">
-                <div class="sm:col-span-3">
-                  <span class="meta-mono inline-block rounded-xs bg-brand-soft px-2.5 py-1 text-xs font-bold text-brand-navy">
-                    {milestone.yearEn}
-                  </span>
-                </div>
-                <div class="sm:col-span-9">
-                  <h3 class="text-base font-bold text-ink">{milestone.outletEn}</h3>
-                  <p class="mt-1 text-sm leading-[1.65] text-ink-body">{milestone.detailEn}</p>
-                </div>
-              </li>
-            ))}
+          <ol class="mt-6 divide-y divide-rule border border-rule border-t-2 border-t-brand-navy bg-paper">
+            {founder.milestones.map((milestone) => {
+              const isAnchorYear = isFourDigitYear(milestone.yearEn);
+              return (
+                <li class="grid grid-cols-1 gap-3 p-5 transition-colors hover:bg-surface/60 sm:grid-cols-12 sm:items-baseline sm:p-6">
+                  <div class="sm:col-span-3">
+                    <span
+                      class:list={[
+                        'inline-flex items-center px-2.5 py-1 text-xs font-bold',
+                        isAnchorYear
+                          ? 'meta-mono bg-brand-navy text-white'
+                          : 'meta-mono border border-brand-soft-border bg-brand-soft text-brand-navy',
+                      ]}
+                    >
+                      {milestone.yearEn}
+                    </span>
+                  </div>
+                  <div class="sm:col-span-9">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="text-base font-bold text-ink">{milestone.outletEn}</h3>
+                      <span class="urdu-inline text-xs font-semibold text-ink-muted">
+                        {milestone.outletUr}
+                      </span>
+                    </div>
+                    <p class="mt-1.5 text-sm leading-[1.68] text-ink-body">{milestone.detailEn}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
       )
     }
 
     <!-- Network & Media Appearances -->
-    <section aria-labelledby="network-appearances" class="border-b border-rule py-10">
-      <div class="border border-rule border-t-4 border-t-brand-cyan bg-dark p-6 text-slate-200 sm:p-8">
+    <section aria-labelledby="network-appearances" class="border-b border-rule py-12">
+      <div
+        data-surface="dark"
+        class="border border-rule-dark border-t-4 border-t-brand-cyan bg-dark p-6 text-dark-body sm:p-9"
+      >
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span class="font-mono text-xs font-bold tracking-wider text-brand-cyan uppercase">
+            <span class="meta-mono font-bold tracking-wider text-brand-cyan uppercase">
               Network &amp; Media Appearances
             </span>
             <h2 id="network-appearances" class="en-headline-h2 mt-1.5 text-white">
               {founder.nameEn} across Log Studio &amp; Log Digital
             </h2>
           </div>
-          <span class="meta-mono text-slate-400">LOG STUDIO · LOG DIGITAL</span>
+          <span class="meta-mono text-dark-muted">LOG STUDIO · LOG DIGITAL</span>
         </div>
 
-        <p class="mt-3 max-w-3xl text-sm leading-[1.68] text-slate-300 sm:text-base">
+        <p class="mt-4 max-w-[66ch] text-sm leading-[1.7] text-dark-body sm:text-base">
           {
             isTariqUsmani
               ? 'Editor-in-Chief Tariq Usmani anchors flagship conversations on Log Studio’s podcast stage, oversees documentary and university training initiatives in Islamabad, and publishes investigative columns and reports on our sibling news portal, Log Digital.'
@@ -219,7 +237,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href="/en#podcasts"
-            class="inline-flex min-h-11 items-center rounded-sm bg-brand-blue px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-cyan hover:text-ink sm:text-sm"
+            class="inline-flex min-h-12 items-center bg-brand-cyan px-5 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
           >
             Explore Studio Podcasts →
           </a>
@@ -227,7 +245,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
             href={SITE.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center rounded-sm border border-slate-700 bg-dark-surface px-4 py-2.5 text-xs font-bold text-slate-200 transition-colors hover:border-brand-cyan hover:text-brand-cyan sm:text-sm"
+            class="inline-flex min-h-12 items-center border border-rule-dark-strong bg-dark-surface px-5 py-2.5 text-xs font-bold text-dark-body transition-colors hover:border-brand-cyan hover:text-brand-cyan sm:text-sm"
           >
             Watch on YouTube ↗
           </a>
@@ -237,7 +255,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
                 href={logDigitalAuthorUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center rounded-sm border border-brand-cyan bg-dark-surface px-4 py-2.5 text-xs font-bold text-brand-cyan transition-colors hover:bg-brand-cyan hover:text-ink sm:text-sm"
+                class="inline-flex min-h-12 items-center border border-brand-cyan bg-dark-surface px-5 py-2.5 text-xs font-bold text-brand-cyan transition-colors hover:bg-brand-cyan hover:text-ink sm:text-sm"
               >
                 Read Columns &amp; Reports on Log Digital ↗
               </a>
@@ -248,14 +266,14 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
     </section>
 
     <!-- Co-Founder & Institutional Charter Recirculation -->
-    <section aria-labelledby="other-leaders" class="pt-10">
+    <section aria-labelledby="other-leaders" class="pt-12">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="other-leaders" class="en-headline-h2 text-ink">
           Co-Founding Leadership &amp; Charter
         </h2>
         <a
           href="/en/about"
-          class="text-xs font-bold text-brand-blue transition-colors hover:text-brand-navy hover:underline"
+          class="inline-flex min-h-11 items-center text-xs font-bold text-brand-blue transition-colors hover:text-brand-navy hover:underline sm:min-h-8"
         >
           Charter &amp; Story →
         </a>
@@ -266,14 +284,14 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
           otherFounders.map((peer) => (
             <a
               href={`/en/authors/${peer.slug}`}
-              class="group flex items-center gap-3.5 border border-rule bg-paper p-4 transition-colors hover:border-brand-blue hover:bg-surface"
+              class="group flex min-h-20 items-center gap-4 border border-rule bg-paper p-5 transition-colors hover:border-brand-blue hover:bg-surface"
             >
               <img
                 src={peer.portrait}
                 alt={peer.nameEn}
-                width="56"
-                height="56"
-                class="h-14 w-14 shrink-0 rounded-full border border-rule object-cover object-top"
+                width="64"
+                height="64"
+                class="h-16 w-16 shrink-0 border border-rule object-cover object-top"
                 loading="lazy"
                 decoding="async"
               />
@@ -281,7 +299,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
                 <h3 class="text-base font-bold text-ink transition-colors group-hover:text-brand-blue">
                   {peer.nameEn}
                 </h3>
-                <p class="text-xs font-semibold text-ink-muted">{peer.roleEn}</p>
+                <p class="mt-0.5 text-xs font-semibold text-ink-muted">{peer.roleEn}</p>
               </div>
             </a>
           ))
@@ -289,7 +307,7 @@ const isTariqUsmani = founder.slug === 'tariq-usmani';
 
         <a
           href="/en/about#founders"
-          class="group flex items-center justify-between border border-rule bg-surface p-4 transition-colors hover:border-brand-blue hover:bg-brand-soft"
+          class="group flex min-h-20 items-center justify-between border border-rule bg-surface p-5 transition-colors hover:border-brand-blue hover:bg-brand-soft"
         >
           <div class="min-w-0">
             <span class="en-kicker block">Institutional Charter</span>

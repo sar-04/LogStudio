@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { FoundersShowcase } from '../../components/about/FoundersShowcase';
+import SocialPlatformIcon from '../../components/studio/SocialPlatformIcon.astro';
 import {
   CHARTER_PILLARS,
   EDITORIAL_PRIORITIES,
@@ -12,33 +13,48 @@ import {
 
 const academyOrdinals = ['01', '02', '03', '04', '05'] as const;
 
+const subNavLinks = [
+  { href: '#heritage', label: 'Heritage & HQ' },
+  { href: '#founders', label: 'Founders & Leadership' },
+  { href: '#priorities', label: 'Editorial Priorities' },
+  { href: '#academy', label: 'Training Academy' },
+  { href: '#divisions', label: '8 Media Divisions' },
+  { href: '#contact', label: 'Our Pledge & Contact' },
+] as const;
+
 const socialChannels = [
   {
+    id: 'whatsapp',
     name: 'Log Studio WhatsApp Channel',
     code: 'WHATSAPP ↗',
     url: SITE.whatsappUrl,
   },
   {
+    id: 'youtube',
     name: 'Log Studio YouTube',
     code: 'YOUTUBE ↗',
     url: SITE.youtubeUrl,
   },
   {
+    id: 'x',
     name: 'X (Twitter) Updates',
     code: `${SITE.xHandle} ↗`,
     url: SITE.xUrl,
   },
   {
+    id: 'facebook',
     name: 'Facebook Official Page',
     code: 'FACEBOOK ↗',
     url: SITE.facebookUrl,
   },
   {
+    id: 'instagram',
     name: 'Instagram Network',
     code: 'INSTAGRAM ↗',
     url: SITE.instagramUrl,
   },
   {
+    id: 'tiktok',
     name: 'TikTok Video Dispatches',
     code: 'TIKTOK ↗',
     url: SITE.tiktokUrl,
@@ -57,42 +73,27 @@ const socialChannels = [
   <main id="main-content">
     <!-- Top Section Sub-Navigation & Direct Urdu Edition Link -->
     <div class="border-b border-rule bg-surface">
-      <div class="editorial-container flex flex-wrap items-center justify-between gap-3 py-3">
+      <div class="editorial-container flex flex-wrap items-center justify-between gap-3 py-2.5">
         <nav
           aria-label="About page sections"
-          class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold sm:gap-x-4 sm:text-sm"
+          class="flex flex-wrap items-center gap-1.5 text-xs font-semibold sm:gap-2 sm:text-sm"
         >
-          <a href="#heritage" class="text-ink-muted transition-colors hover:text-brand-blue">
-            Heritage &amp; HQ
-          </a>
-          <span class="text-slate-300" aria-hidden="true">/</span>
-          <a href="#founders" class="text-ink-muted transition-colors hover:text-brand-blue">
-            Founders &amp; Leadership
-          </a>
-          <span class="text-slate-300" aria-hidden="true">/</span>
-          <a href="#priorities" class="text-ink-muted transition-colors hover:text-brand-blue">
-            Editorial Priorities
-          </a>
-          <span class="text-slate-300" aria-hidden="true">/</span>
-          <a href="#academy" class="text-ink-muted transition-colors hover:text-brand-blue">
-            Training Academy
-          </a>
-          <span class="text-slate-300" aria-hidden="true">/</span>
-          <a href="#divisions" class="text-ink-muted transition-colors hover:text-brand-blue">
-            8 Media Divisions
-          </a>
-          <span class="text-slate-300" aria-hidden="true">/</span>
-          <a href="#contact" class="text-ink-muted transition-colors hover:text-brand-blue">
-            Our Pledge &amp; Contact
-          </a>
+          {
+            subNavLinks.map((item) => (
+              <a
+                href={item.href}
+                class="inline-flex min-h-11 items-center border border-transparent px-2.5 py-1.5 text-ink-muted transition-colors hover:border-rule hover:bg-paper hover:text-brand-blue sm:min-h-9"
+              >
+                {item.label}
+              </a>
+            ))
+          }
         </nav>
 
         <a
           href="/about"
           hreflang="ur"
-          dir="rtl"
-          class="inline-flex min-h-9 items-center gap-1.5 bg-brand-blue px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
-          style="font-family: var(--font-urdu); letter-spacing: 0;"
+          class="urdu-inline inline-flex min-h-11 items-center gap-1.5 bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy sm:min-h-9"
         >
           <span>اردو ایڈیشن</span>
         </a>
@@ -100,10 +101,13 @@ const socialChannels = [
     </div>
 
     <!-- 1. Introduction, Weekly Log Heritage & Islamabad HQ -->
-    <section id="heritage" class="scroll-mt-6 border-b border-rule pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <section
+      id="heritage"
+      class="section-anchor broadcast-grid-surface border-b border-rule bg-paper pt-8 pb-12 sm:pt-12 sm:pb-16"
+    >
       <div class="editorial-container">
         <!-- Masthead Anchor Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-7">
           <div class="flex flex-wrap items-center gap-4">
             <img
               src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
@@ -125,14 +129,14 @@ const socialChannels = [
 
           <a
             href="/en"
-            class="inline-flex min-h-10 items-center border border-rule bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+            class="inline-flex min-h-11 items-center border border-rule-subtle bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-paper hover:text-brand-blue"
           >
-            ← Back to English Front Page
+            ← Back to Studio Showcase
           </a>
         </div>
 
         <!-- Hero Headline + Thesis & At-a-Glance Summary Aside -->
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-7">
             <h1 class="en-headline-hero text-ink">
               {SITE.fullNameEn}: A New Era of Investigative Journalism &amp; Digital Media from Islamabad
@@ -150,27 +154,27 @@ const socialChannels = [
           </div>
 
           <!-- At-a-Glance Editorial Summary Box -->
-          <aside class="flex flex-col justify-between border border-rule border-t-2 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+          <aside class="flex flex-col justify-between border border-rule border-t-4 border-t-brand-navy bg-surface p-6 sm:p-7 lg:col-span-5">
             <div>
               <span class="en-kicker block">At a Glance</span>
               <dl class="mt-4 divide-y divide-rule text-sm">
-                <div class="pb-3">
+                <div class="pb-3.5">
                   <dt class="text-xs font-semibold text-ink-muted uppercase">Headquarters</dt>
                   <dd class="mt-1 font-bold text-ink">{SITE.hqEn}</dd>
                 </div>
-                <div class="py-3">
+                <div class="py-3.5">
                   <dt class="text-xs font-semibold text-ink-muted uppercase">Executive Leadership</dt>
                   <dd class="mt-1 font-bold text-ink">
                     Managing Director Malik Nadeem Ashiq Awan · Editor-in-Chief Tariq Usmani
                   </dd>
                 </div>
-                <div class="py-3">
+                <div class="py-3.5">
                   <dt class="text-xs font-semibold text-ink-muted uppercase">Editorial Heritage</dt>
                   <dd class="mt-1 font-bold text-ink">
                     Weekly Log legacy and 40 years of national journalism since 1986
                   </dd>
                 </div>
-                <div class="pt-3">
+                <div class="pt-3.5">
                   <dt class="text-xs font-semibold text-ink-muted uppercase">Network Scope</dt>
                   <dd class="mt-1 font-bold text-ink">
                     8 Media &amp; AI Production Divisions + University Practical Training Academy
@@ -179,16 +183,16 @@ const socialChannels = [
               </dl>
             </div>
 
-            <div class="mt-6 flex flex-wrap gap-2.5 border-t border-rule pt-4">
+            <div class="mt-6 flex flex-wrap gap-2.5 border-t border-rule pt-5">
               <a
                 href="#founders"
-                class="inline-flex min-h-10 items-center bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
+                class="inline-flex min-h-11 items-center bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
               >
                 Meet the Founders
               </a>
               <a
                 href="#divisions"
-                class="inline-flex min-h-10 items-center border border-rule bg-paper px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
               >
                 Explore 8 Divisions
               </a>
@@ -210,7 +214,7 @@ const socialChannels = [
                 class="h-full w-full object-cover"
               />
             </div>
-            <figcaption class="border-t border-rule px-4 py-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+            <figcaption class="border-t border-rule px-5 py-3.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong class="font-bold text-ink">Islamabad Newsroom &amp; Studio:</strong>{' '}
               Headquartered at {SITE.hqEn} for investigative verification, live broadcasting, and
               documentary production.
@@ -229,7 +233,7 @@ const socialChannels = [
                 class="h-full w-full object-cover"
               />
             </div>
-            <figcaption class="border-t border-rule px-4 py-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
+            <figcaption class="border-t border-rule px-5 py-3.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong class="font-bold text-ink">Federal Capital Bureau:</strong> Direct coverage of
               parliamentary affairs, public accountability, environmental policy, and Pakistan’s
               cultural voice.
@@ -245,7 +249,7 @@ const socialChannels = [
               <h2 class="en-headline-h2 mt-2 text-ink">
                 From Weekly Log to Log Studio &amp; Log Digital
               </h2>
-              <p class="mt-3 text-sm leading-relaxed text-ink-body sm:text-base">
+              <p class="mt-3 text-sm leading-[1.7] text-ink-body sm:text-base">
                 {SITE.fullNameEn} is rooted in the journalistic ethos of <strong>Weekly Log</strong>.
                 Editor-in-Chief Tariq Usmani’s 40 years of newsroom innovation and Managing Director
                 Malik Nadeem Ashiq Awan’s institutional leadership converge to bring print rigor into
@@ -253,8 +257,8 @@ const socialChannels = [
               </p>
             </div>
 
-            <div class="grid grid-cols-1 divide-y divide-rule border border-rule bg-paper sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:col-span-7">
-              <div class="p-5">
+            <div class="grid grid-cols-1 border border-rule bg-paper sm:grid-cols-3 lg:col-span-7">
+              <div class="p-5 sm:p-6">
                 <span class="meta-mono font-bold text-brand-blue">01 // WEEKLY LOG ROOTS</span>
                 <h3 class="en-headline-h3 mt-2 text-ink">Weekly Log Legacy</h3>
                 <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
@@ -263,7 +267,7 @@ const socialChannels = [
                 </p>
               </div>
 
-              <div class="p-5">
+              <div class="border-t border-rule p-5 sm:border-t-0 sm:border-s sm:p-6">
                 <span class="meta-mono font-bold text-brand-blue">02 // INSTITUTIONAL SCALE</span>
                 <h3 class="en-headline-h3 mt-2 text-ink">Governance &amp; Studios</h3>
                 <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
@@ -271,7 +275,7 @@ const socialChannels = [
                 </p>
               </div>
 
-              <div class="p-5">
+              <div class="border-t border-rule p-5 sm:border-t-0 sm:border-s sm:p-6">
                 <span class="meta-mono font-bold text-brand-blue">03 // DIGITAL &amp; AI MEDIA</span>
                 <h3 class="en-headline-h3 mt-2 text-ink">Log Digital Ecosystem</h3>
                 <p class="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
@@ -286,7 +290,7 @@ const socialChannels = [
     </section>
 
     <!-- 2. Scroll-Animated Founding Leadership -->
-    <section id="founders" class="scroll-mt-6 py-12 sm:py-16">
+    <section id="founders" class="section-anchor py-14 sm:py-18">
       <div class="editorial-container">
         <div class="mb-10 border-t-2 border-rule-strong pt-6">
           <div class="flex flex-wrap items-baseline justify-between gap-4">
@@ -300,7 +304,7 @@ const socialChannels = [
               FOUNDING LEADERSHIP · 0{FOUNDERS.length} LEADERS
             </span>
           </div>
-          <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p class="mt-3 max-w-[66ch] text-sm leading-[1.7] text-ink-muted sm:text-base">
             Scroll through the administrative vision, career achievements, and Tariq Usmani’s
             four-decade journalism timeline from 1986 to 2026—or use the portrait selector to jump
             directly.
@@ -312,7 +316,10 @@ const socialChannels = [
     </section>
 
     <!-- 3. Four Core Editorial Priorities & Editorial Charter -->
-    <section id="priorities" class="reveal-section scroll-mt-6 border-t border-rule bg-surface py-12 sm:py-16">
+    <section
+      id="priorities"
+      class="reveal-section section-anchor border-t border-rule bg-surface py-14 sm:py-18"
+    >
       <div class="editorial-container">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
           <div>
@@ -324,48 +331,34 @@ const socialChannels = [
           </span>
         </div>
 
-        <!-- 2x2 Hairline Grid of Core Editorial Priorities -->
-        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+        <!-- 2x2 Hairline Ledger of Core Editorial Priorities -->
+        <div class="grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2">
           {
-            EDITORIAL_PRIORITIES.map((priority, idx) => {
-              const borderClasses = [
-                idx < 2 ? 'border-b border-rule' : '',
-                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
-                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
-              ]
-                .filter(Boolean)
-                .join(' ');
-
-              return (
-                <article class={`p-6 sm:p-8 ${borderClasses}`}>
-                  <div class="flex flex-wrap items-baseline justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <span class="font-mono text-3xl font-bold text-brand-blue">
-                        {priority.numberEn}
-                      </span>
-                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 font-mono text-xs font-bold text-brand-navy uppercase">
-                        {priority.tagEn}
-                      </span>
-                    </div>
-                    <span
-                      dir="rtl"
-                      class="text-xs font-semibold text-ink-muted"
-                      style="font-family: var(--font-urdu); letter-spacing: 0;"
-                    >
-                      {priority.tagUr}
+            EDITORIAL_PRIORITIES.map((priority) => (
+              <article class="border-e border-b border-rule p-6 transition-colors hover:bg-surface/40 sm:p-9">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="meta-mono text-2xl font-bold text-brand-blue">
+                      {priority.numberEn}
+                    </span>
+                    <span class="border border-brand-soft-border bg-brand-soft px-2.5 py-0.5 font-mono text-xs font-bold text-brand-navy uppercase">
+                      {priority.tagEn}
                     </span>
                   </div>
-                  <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
-                  <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-body sm:text-base">
-                    {priority.summaryEn}
-                  </p>
-                </article>
-              );
-            })
+                  <span class="urdu-inline text-xs font-semibold text-ink-muted">
+                    {priority.tagUr}
+                  </span>
+                </div>
+                <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
+                <p class="mt-3 max-w-[60ch] text-sm leading-[1.7] text-ink-body sm:text-base">
+                  {priority.summaryEn}
+                </p>
+              </article>
+            ))
           }
         </div>
 
-        <!-- Compact Editorial Charter Principles -->
+        <!-- Editorial Charter Principles -->
         <div class="mt-10 border border-rule bg-paper p-6 sm:p-8">
           <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
             <h3 class="en-headline-h2 text-ink">Editorial Charter &amp; Newsroom Standards</h3>
@@ -378,7 +371,7 @@ const socialChannels = [
             {
               CHARTER_PILLARS.map((pillar) => (
                 <article class="border-s-2 border-brand-blue ps-4">
-                  <span class="font-mono text-lg font-bold text-brand-blue">
+                  <span class="meta-mono text-lg font-bold text-brand-blue">
                     {pillar.numberEn}
                   </span>
                   <h4 class="mt-1 text-base font-bold leading-snug text-ink">{pillar.titleEn}</h4>
@@ -394,16 +387,19 @@ const socialChannels = [
     </section>
 
     <!-- 4. University Media & Mass Communication Practical Training Academy -->
-    <section id="academy" class="reveal-section scroll-mt-6 border-t border-rule py-12 sm:py-16">
+    <section
+      id="academy"
+      class="reveal-section section-anchor border-t border-rule bg-paper py-14 sm:py-18"
+    >
       <div class="editorial-container">
-        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="border border-rule border-t-4 border-t-brand-navy bg-surface p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div class="lg:col-span-7">
               <div class="flex flex-wrap items-center gap-3">
                 <span class="bg-brand-navy px-3 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase">
                   {TRAINING_ACADEMY.badgeEn}
                 </span>
-                <span class="meta-mono text-brand-blue">
+                <span class="meta-mono font-bold text-brand-blue">
                   UNIVERSITY PARTNERSHIPS · MASS COMMUNICATION
                 </span>
               </div>
@@ -412,31 +408,31 @@ const socialChannels = [
 
               <p class="en-prose mt-4">{TRAINING_ACADEMY.summaryEn}</p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-3">
+              <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a
                   href="#contact"
-                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="inline-flex min-h-12 items-center bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   Apply for Internships &amp; Workshops
                 </a>
-                <span class="text-xs font-semibold text-ink-muted">
+                <span class="border-s-2 border-brand-cyan ps-3 text-xs font-semibold text-ink-muted">
                   Location: {SITE.hqEn}
                 </span>
               </div>
             </div>
 
-            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
-              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+            <div class="border border-rule bg-paper lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule px-5 py-4 sm:px-6">
                 <h3 class="en-headline-h3 text-ink">Training Tracks &amp; Practical Skills</h3>
-                <span class="meta-mono text-ink-muted">05 TRACKS</span>
+                <span class="meta-mono font-bold text-brand-blue">05 TRACKS</span>
               </div>
 
-              <ul class="mt-4 divide-y divide-rule">
+              <ul class="divide-y divide-rule">
                 {
                   TRAINING_ACADEMY.tracksEn.map((track, idx) => (
-                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
-                      <span class="flex items-center gap-3">
-                        <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 font-mono text-xs font-bold text-brand-navy">
+                    <li class="flex items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface/70 sm:px-6">
+                      <span class="flex items-center gap-3.5">
+                        <span class="meta-mono inline-flex h-7 min-w-8 items-center justify-center border border-brand-soft-border bg-brand-soft px-1.5 font-bold text-brand-navy">
                           {academyOrdinals[idx]}
                         </span>
                         <span>{track}</span>
@@ -455,60 +451,59 @@ const socialChannels = [
     <!-- 5. Eight Media, Social Media & Digital Production Divisions -->
     <section
       id="divisions"
-      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-18"
+      data-surface="dark"
+      class="reveal-section section-anchor border-t-4 border-brand-cyan bg-dark py-16 text-dark-body sm:py-20"
     >
       <div class="editorial-container">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule-dark pb-6">
           <div>
-            <span class="font-mono text-xs font-bold tracking-wider text-brand-cyan uppercase sm:text-sm">
+            <span class="meta-mono block font-bold tracking-wider text-brand-cyan uppercase">
               Multimedia Network · {SITE.fullNameEn}
             </span>
             <h2 class="en-headline-h1 mt-2 text-white">
               Eight Media, Social Media &amp; Digital Production Divisions
             </h2>
           </div>
-          <span class="meta-mono text-slate-400">
+          <span class="meta-mono text-dark-muted">
             EIGHT DIVISIONS · {SITE.hqEn.toUpperCase()}
           </span>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 border-t border-s border-rule-dark md:grid-cols-2 lg:grid-cols-4">
           {
             MEDIA_DIVISIONS.map((division) => (
-              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+              <article class="group flex flex-col justify-between border-e border-b border-rule-dark bg-dark-surface transition-colors duration-200 hover:bg-dark-elevated">
                 <div>
-                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
-                  <div class="p-5">
+                  <div
+                    class="h-0.5 w-full bg-rule-dark transition-colors duration-200 group-hover:bg-brand-cyan"
+                    aria-hidden="true"
+                  />
+                  <div class="p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="font-mono text-2xl font-bold text-brand-cyan">
+                      <span class="meta-mono text-xl font-bold text-brand-cyan">
                         {division.numberEn}
                       </span>
-                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-200 uppercase">
+                      <span class="meta-mono border border-rule-dark-strong bg-dark px-2.5 py-0.5 text-[11px] font-bold text-dark-body uppercase">
                         {division.tagEn}
                       </span>
                     </div>
 
-                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                    <h3 class="mt-4 font-serif text-xl font-semibold leading-[1.28] text-white">
                       {division.titleEn}
                     </h3>
-                    <p
-                      dir="rtl"
-                      class="mt-1 text-xs font-medium text-slate-400"
-                      style="font-family: var(--font-urdu); letter-spacing: 0;"
-                    >
-                      {division.titleUr}
+                    <p class="mt-1.5 text-xs font-medium text-dark-muted">
+                      <span class="urdu-inline">{division.titleUr}</span>
                     </p>
 
-                    <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    <p class="mt-3 text-sm leading-[1.65] text-dark-body">
                       {division.summaryEn}
                     </p>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-800 px-5 py-3">
-                  <span class="meta-mono text-[11px] text-slate-400">
-                    {division.id.toUpperCase()}
-                  </span>
+                <div class="flex items-center justify-between border-t border-rule-dark px-6 py-3 text-[11px] text-dark-muted">
+                  <span class="meta-mono">DIVISION {division.numberEn}</span>
+                  <span class="meta-mono text-brand-cyan">ISLAMABAD</span>
                 </div>
               </article>
             ))
@@ -518,25 +513,25 @@ const socialChannels = [
     </section>
 
     <!-- 6. Our Pledge, Islamabad HQ & Official Channels -->
-    <section id="contact" class="reveal-section scroll-mt-6 py-12 sm:py-16">
+    <section id="contact" class="reveal-section section-anchor bg-paper py-14 sm:py-18">
       <div class="editorial-container">
         <!-- Pledge Pull-Quote Band -->
-        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+        <div class="mb-12 border border-rule border-s-4 border-s-brand-cyan bg-surface p-6 sm:p-9">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="en-kicker block">Our Pledge</span>
             <span class="meta-mono text-ink-muted">{SITE.fullNameEn.toUpperCase()}</span>
           </div>
-          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-relaxed text-ink sm:text-xl">
+          <blockquote class="en-pullquote mt-4 max-w-[70ch] text-xl leading-[1.55] text-ink sm:text-2xl">
             “{SITE.pledgeEn}”
           </blockquote>
         </div>
 
-        <div class="border-t-2 border-rule-strong pt-6">
+        <div class="border-t-2 border-rule-strong pt-7">
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-7">
               <span class="en-kicker block">Newsroom Desk, HQ &amp; Inquiries</span>
               <h2 class="en-headline-h1 mt-2 text-ink">Headquarters &amp; Editorial Contact</h2>
-              <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-ink-body">
+              <p class="mt-4 max-w-[64ch] text-base leading-[1.7] text-ink-body">
                 Reach our Islamabad headquarters and central editorial desk directly for
                 investigative tips, university internship applications, documentary partnerships,
                 corporate media consultancy, or editorial corrections.
@@ -550,7 +545,7 @@ const socialChannels = [
                   <div class="mt-2">
                     <a
                       href={`mailto:${SITE.editorialEmail}`}
-                      class="meta-mono text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                      class="meta-mono inline-flex min-h-11 items-center text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline sm:min-h-8"
                     >
                       {SITE.editorialEmail}
                     </a>
@@ -565,12 +560,8 @@ const socialChannels = [
                     Islamabad Headquarters
                   </span>
                   <p class="mt-2 text-sm font-bold text-ink">{SITE.hqEn}</p>
-                  <p
-                    dir="rtl"
-                    class="mt-1 text-xs font-medium text-ink-muted"
-                    style="font-family: var(--font-urdu); letter-spacing: 0;"
-                  >
-                    {SITE.hqUr}
+                  <p class="mt-1.5 text-xs font-medium text-ink-muted">
+                    <span class="urdu-inline">{SITE.hqUr}</span>
                   </p>
                 </div>
               </div>
@@ -588,9 +579,12 @@ const socialChannels = [
                       href={channel.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="flex min-h-11 items-center justify-between border border-rule bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                      class="flex min-h-12 items-center justify-between gap-3 border border-rule bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
                     >
-                      <span>{channel.name}</span>
+                      <span class="flex items-center gap-3">
+                        <SocialPlatformIcon id={channel.id} class="h-4 w-4 shrink-0 text-brand-blue" />
+                        <span>{channel.name}</span>
+                      </span>
                       <span class="meta-mono text-xs text-brand-blue">{channel.code}</span>
                     </a>
                   ))
@@ -604,19 +598,19 @@ const socialChannels = [
                 <div class="mt-2.5 flex flex-wrap gap-2">
                   <a
                     href="/en#podcasts"
-                    class="inline-flex min-h-9 items-center border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:min-h-9"
                   >
                     Podcasts
                   </a>
                   <a
                     href="/en#youtube"
-                    class="inline-flex min-h-9 items-center border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:min-h-9"
                   >
                     YouTube Showcase
                   </a>
                   <a
                     href="/en#socials"
-                    class="inline-flex min-h-9 items-center border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:min-h-9"
                   >
                     Social Network
                   </a>
@@ -625,7 +619,7 @@ const socialChannels = [
                   href={SITE.newsPortalUrlEn}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="mt-3 inline-flex min-h-10 w-full items-center justify-between border border-brand-blue bg-brand-blue px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="mt-3 inline-flex min-h-12 w-full items-center justify-between bg-brand-blue px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   <span>Visit Log Digital News Portal</span>
                   <span class="meta-mono">LOG DIGITAL ↗</span>

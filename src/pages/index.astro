@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { FoundersShowcase } from '../components/about/FoundersShowcase';
 import { PodcastShowcase } from '../components/studio/PodcastShowcase';
+import SocialPlatformIcon from '../components/studio/SocialPlatformIcon.astro';
 import {
+  DESKS,
   EDITORIAL_PRIORITIES,
   MEDIA_DIVISIONS,
   SITE,
@@ -24,6 +26,8 @@ const heroAnchorPills = [
   { href: '#socials', label: 'سوشل نیٹ ورک' },
   { href: '#founders', label: 'قیادت و بانیان' },
 ] as const;
+
+const isAsciiDigits = (value: string) => /^\d+$/.test(value);
 ---
 
 <BaseLayout
@@ -39,39 +43,44 @@ const heroAnchorPills = [
     <section
       id="studio-hero"
       aria-labelledby="studio-hero-heading"
-      class="scroll-mt-6 border-b border-rule bg-paper pt-8 pb-12 sm:pt-10 sm:pb-14"
+      class="section-anchor broadcast-grid-surface border-b border-rule bg-paper pt-8 pb-12 sm:pt-12 sm:pb-16"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          <!-- Start 7 cols: Brand Identity, Thesis, Primary CTAs & 3-Column Metric Strip -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <!-- Start 7 cols: Brand Identity, Thesis, CTA Hierarchy & Telemetry Strip -->
           <div class="lg:col-span-7">
-            <div class="flex flex-wrap items-center gap-3 border-t-2 border-rule-strong pt-4">
-              <span class="inline-block h-2 w-2 bg-brand-blue" aria-hidden="true"></span>
-              <span class="urdu-kicker">
-                لوگ سٹوڈیو · البابر سنٹر، ایف ایٹ مرکز، اسلام آباد
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 border-rule-strong pt-4">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-block h-2 w-2 shrink-0 bg-brand-blue" aria-hidden="true"></span>
+                <span class="urdu-kicker">
+                  لوگ سٹوڈیو · {SITE.hqUr}
+                </span>
+              </div>
+              <span class="meta-mono latin-sans text-ink-muted">
+                EST. 1986 LEGACY · BROADCAST HOUSE
               </span>
             </div>
 
-            <h1 id="studio-hero-heading" class="urdu-headline-hero mt-4 text-ink">
+            <h1 id="studio-hero-heading" class="urdu-headline-hero mt-5 text-ink">
               اسلام آباد کا ملٹی میڈیا براڈکاسٹ ہاؤس، پوڈکاسٹ سٹوڈیو، دستاویزی سنیما اور اے آئی پروڈکشن مرکز
             </h1>
 
-            <p class="mt-4 max-w-[66ch] text-base leading-[1.85] text-ink-body sm:text-[1.0625rem]">
+            <p class="mt-5 max-w-[64ch] text-base leading-[1.88] text-ink-body sm:text-[1.0625rem]">
               {SITE.shortThesisUr}
             </p>
 
-            <!-- Primary Actions -->
-            <div class="mt-6 flex flex-wrap items-center gap-3">
+            <!-- Clear 3-Tier Editorial Action Hierarchy -->
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#podcasts"
-                class="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2.5 bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy sm:w-auto"
               >
                 <span>تازہ ترین پوڈکاسٹ دیکھیں</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a
                 href="#youtube"
-                class="inline-flex min-h-11 items-center justify-center gap-2 border border-rule-strong bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-rule-strong bg-paper px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:bg-surface hover:text-brand-blue sm:w-auto"
               >
                 <span>یوٹیوب و سوشل نیٹ ورک</span>
               </a>
@@ -79,25 +88,32 @@ const heroAnchorPills = [
                 href={SITE.newsPortalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 border border-brand-blue/35 bg-brand-soft px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-brand-soft-border bg-brand-soft px-4 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white sm:w-auto"
               >
-                <span>لوگ ڈیجیٹل نیوز پورٹل ↗</span>
+                <span>لوگ ڈیجیٹل نیوز پورٹل</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
 
-            <!-- 3-Column Hairline Metric Strip -->
-            <dl class="mt-8 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <!-- 3-Column Logical Hairline Studio Telemetry Strip -->
+            <dl class="mt-9 grid grid-cols-1 border-y border-rule bg-paper/90 sm:grid-cols-3">
               {
-                STUDIO_STATS.map((stat) => (
-                  <div class="py-4 sm:px-5 sm:first:ps-0 sm:last:pe-0">
-                    <dt class="text-xs font-semibold leading-[1.6] text-ink-muted">
+                STUDIO_STATS.map((stat, idx) => (
+                  <div
+                    class:list={[
+                      'py-4 sm:px-5 sm:py-5 sm:first:ps-0 sm:last:pe-0',
+                      idx > 0 ? 'border-t border-rule sm:border-t-0 sm:border-s' : '',
+                    ]}
+                  >
+                    <dt class="text-xs font-semibold leading-[1.65] text-ink-muted">
                       {stat.labelUr}
                     </dt>
-                    <dd
-                      class="mt-1 text-3xl font-bold leading-none text-brand-blue"
-                      dir={/^\d+$/.test(stat.numberUr) ? 'ltr' : undefined}
-                    >
-                      {stat.numberUr}
+                    <dd class="mt-1.5 text-start text-3xl font-bold leading-none text-brand-blue sm:text-[2.15rem]">
+                      {isAsciiDigits(stat.numberUr) ? (
+                        <span class="latin-sans inline-block">{stat.numberUr}</span>
+                      ) : (
+                        stat.numberUr
+                      )}
                     </dd>
                   </div>
                 ))
@@ -105,9 +121,17 @@ const heroAnchorPills = [
             </dl>
           </div>
 
-          <!-- End 5 cols: Documentary Broadcast Studio Frame + Quick Anchor Pills -->
+          <!-- End 5 cols: Documentary Broadcast Plate + Quick Directory -->
           <div class="lg:col-span-5">
-            <figure class="border border-rule bg-dark">
+            <figure data-surface="dark" class="border border-rule-dark bg-dark">
+              <div class="flex items-center justify-between gap-2 border-b border-rule-dark bg-dark-surface px-4 py-2.5 text-[11px]">
+                <span class="flex items-center gap-2 font-bold text-brand-cyan">
+                  <span class="inline-block h-1.5 w-1.5 bg-brand-cyan" aria-hidden="true"></span>
+                  <span>اسٹوڈیو ۰۱ · {SITE.cityUr}</span>
+                </span>
+                <span class="meta-mono latin-sans text-dark-muted">4K BROADCAST LAB</span>
+              </div>
+
               <div class="aspect-video w-full overflow-hidden bg-dark">
                 <img
                   src="/images/news/news_broadcast_room.jpg"
@@ -120,32 +144,26 @@ const heroAnchorPills = [
                   class="h-full w-full object-cover"
                 />
               </div>
-              <figcaption class="border-t-2 border-brand-cyan bg-dark px-4 py-3.5 text-white">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-brand-cyan">
-                    اسٹوڈیو ہیڈ کوارٹر · {SITE.cityUr}
-                  </span>
-                  <span class="meta-mono latin-sans text-slate-300">
-                    4K BROADCAST &amp; PODCAST LAB
-                  </span>
-                </div>
-                <p class="mt-1.5 text-xs leading-[1.75] text-slate-200 sm:text-sm">
-                  {SITE.hqUr} — تحقیقاتی صحافت، 4K پوڈکاسٹس، دستاویزی سنیما، اے آئی اصلاحی سیریلز اور یونیورسٹی میڈیا تربیت گاہ۔
+
+              <figcaption class="border-t-2 border-brand-cyan bg-dark px-5 py-4 text-white">
+                <p class="text-xs leading-[1.8] text-dark-body sm:text-sm">
+                  <strong class="font-bold text-white">{SITE.hqUr}</strong> — تحقیقاتی صحافت،
+                  4K پوڈکاسٹس، دستاویزی سنیما، اے آئی اصلاحی سیریلز اور یونیورسٹی میڈیا تربیت گاہ۔
                 </p>
               </figcaption>
             </figure>
 
-            <!-- Quick Section Jump Pills -->
+            <!-- Quick Section Jump Bar (>=44px mobile touch targets) -->
             <nav
               aria-label="سٹوڈیو کے اہم حصے"
               class="mt-4 flex flex-wrap items-center gap-2 border border-rule bg-surface p-3"
             >
-              <span class="text-xs font-bold text-ink-muted">فوری رسائی:</span>
+              <span class="me-1 text-xs font-bold text-ink-muted">فوری رسائی:</span>
               {
                 heroAnchorPills.map((pill) => (
                   <a
                     href={pill.href}
-                    class="inline-flex min-h-8 items-center border border-rule bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                    class="inline-flex min-h-11 items-center border border-rule-subtle bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-brand-soft hover:text-brand-navy sm:min-h-9"
                   >
                     {pill.label}
                   </a>
@@ -161,21 +179,21 @@ const heroAnchorPills = [
     <section
       id="podcasts"
       aria-labelledby="podcasts-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-14"
+      class="reveal-section section-anchor border-b border-rule bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-5">
           <div>
             <div class="flex items-center gap-2.5">
               <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-navy px-2 text-xs font-bold text-white">
-                ۲
+                ۰۲
               </span>
               <span class="urdu-kicker">پوڈکاسٹ نیٹ ورک · اسلام آباد سٹوڈیو</span>
             </div>
-            <h2 id="podcasts-heading" class="urdu-headline-h1 mt-2 text-ink">
+            <h2 id="podcasts-heading" class="urdu-headline-h1 mt-2.5 text-ink">
               تازہ ترین پوڈکاسٹس اور بے لاگ مکالمے
             </h2>
-            <p class="mt-2 max-w-[66ch] text-sm leading-[1.85] text-ink-muted sm:text-base">
+            <p class="mt-2.5 max-w-[64ch] text-sm leading-[1.85] text-ink-muted sm:text-base">
               ملک کی نامور سیاسی شخصیات، پالیسی سازوں، ماہرینِ ماحولیات، زرعی تحقیق کاروں اور دانشوروں کے ساتھ لوگ سٹوڈیو کی تازہ ترین نشستیں۔
             </p>
           </div>
@@ -184,9 +202,10 @@ const heroAnchorPills = [
             href={SITE.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-10 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+            class="inline-flex min-h-11 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-paper hover:text-brand-blue sm:text-sm"
           >
-            <span>یوٹیوب پر سبسکرائب کریں ↗</span>
+            <span>یوٹیوب پر سبسکرائب کریں</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -197,11 +216,12 @@ const heroAnchorPills = [
     <!-- Section 3: YouTube Channels & Original Shows (Full-Width Dark Contrast Broadcast Band) -->
     <section
       id="youtube"
+      data-surface="dark"
       aria-labelledby="youtube-heading"
-      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-white"
+      class="reveal-section section-anchor broadcast-grid-dark border-t-4 border-brand-cyan bg-dark py-16 text-white sm:py-20"
     >
       <div class="editorial-container">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule-dark pb-6">
           <div>
             <span class="block text-xs font-bold text-brand-cyan sm:text-sm">
               یوٹیوب چینلز اور اصل پروگرامز · {SITE.nameUr}
@@ -215,18 +235,19 @@ const heroAnchorPills = [
             href={SITE.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-10 items-center gap-2 bg-brand-cyan px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
+            class="inline-flex min-h-11 items-center gap-2 bg-brand-cyan px-5 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
           >
-            <span>آفیشل یوٹیوب چینل کھولیں ↗</span>
+            <span>آفیشل یوٹیوب چینل کھولیں</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {
             YOUTUBE_SHOWS.map((show) => (
-              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+              <article class="group flex flex-col justify-between border border-rule-dark bg-dark-surface transition-colors duration-200 hover:border-brand-cyan/70">
                 <div>
-                  <div class="aspect-video w-full overflow-hidden bg-dark">
+                  <div class="relative aspect-video w-full overflow-hidden border-b border-rule-dark bg-dark">
                     <img
                       src={show.thumbnail}
                       alt={show.titleUr}
@@ -234,36 +255,37 @@ const heroAnchorPills = [
                       height="360"
                       loading="lazy"
                       decoding="async"
-                      class="h-full w-full object-cover"
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transform-none"
                     />
+                    <span class="absolute start-3 top-3 border border-rule-dark-strong bg-[#0F1419]/90 px-2.5 py-0.5 text-xs font-bold text-brand-cyan">
+                      {show.numberUr}
+                    </span>
                   </div>
 
                   <div class="p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-xl font-bold text-brand-cyan">{show.numberUr}</span>
-                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
-                        {show.badgeUr}
-                      </span>
-                    </div>
+                    <span class="inline-block border border-rule-dark-strong bg-dark px-2.5 py-0.5 text-[11px] font-bold text-dark-body">
+                      {show.badgeUr}
+                    </span>
 
-                    <h3 class="mt-3 text-lg font-bold leading-[1.45] text-white">
+                    <h3 class="mt-3 text-lg font-bold leading-[1.48] text-white">
                       {show.titleUr}
                     </h3>
 
                     <p class="mt-1.5 text-xs font-semibold text-brand-cyan">{show.cadenceUr}</p>
 
-                    <p class="mt-2.5 text-sm leading-[1.8] text-slate-300">{show.summaryUr}</p>
+                    <p class="mt-3 text-sm leading-[1.82] text-dark-body">{show.summaryUr}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-800 p-4">
+                <div class="border-t border-rule-dark">
                   <a
                     href={show.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-10 w-full items-center justify-center border border-slate-700 bg-dark px-4 py-2 text-xs font-bold text-white transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+                    class="flex min-h-12 w-full items-center justify-between bg-dark/80 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-brand-cyan hover:text-ink"
                   >
-                    دیکھیں اور سبسکرائب کریں ↗
+                    <span>دیکھیں اور سبسکرائب کریں</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -273,11 +295,11 @@ const heroAnchorPills = [
       </div>
     </section>
 
-    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms) -->
+    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms — Hairline Editorial Ledger) -->
     <section
       id="socials"
       aria-labelledby="socials-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-surface py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
@@ -292,33 +314,39 @@ const heroAnchorPills = [
           </span>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2 lg:grid-cols-3">
           {
             SOCIAL_HUB.map((item) => (
-              <article class="flex flex-col justify-between border border-rule bg-paper">
+              <article class="group flex flex-col justify-between border-e border-b border-rule bg-paper transition-colors duration-200 hover:bg-surface/40">
                 <div>
-                  <div class={`h-1.5 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
+                  <div class={`h-1 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
                   <div class="p-6">
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
-                      <h3 class="urdu-headline-h3 text-ink">{item.platformUr}</h3>
+                    <div class="flex items-center justify-between gap-3 border-b border-rule pb-4">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-rule bg-surface text-brand-navy transition-colors group-hover:border-brand-blue group-hover:bg-brand-soft group-hover:text-brand-blue">
+                          <SocialPlatformIcon id={item.id} class="h-5 w-5" />
+                        </span>
+                        <h3 class="urdu-headline-h3 text-ink">{item.platformUr}</h3>
+                      </div>
                       <span class="meta-mono latin-sans font-bold text-brand-blue">
                         {item.handle}
                       </span>
                     </div>
 
-                    <p class="mt-3 text-xs font-bold text-brand-navy">{item.formatUr}</p>
+                    <p class="mt-4 text-xs font-bold text-brand-navy">{item.formatUr}</p>
                     <p class="mt-2 text-sm leading-[1.85] text-ink-body">{item.descriptionUr}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-rule px-6 py-4">
+                <div class="border-t border-rule">
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                    class="flex min-h-12 w-full items-center justify-between bg-surface/60 px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-brand-blue hover:text-white group-hover:border-brand-blue"
                   >
-                    {item.ctaUr} ↗
+                    <span>{item.ctaUr}</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </article>
@@ -332,7 +360,7 @@ const heroAnchorPills = [
     <section
       id="founders"
       aria-labelledby="founders-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-6">
@@ -343,14 +371,14 @@ const heroAnchorPills = [
             <h2 id="founders-heading" class="urdu-headline-h1 mt-2 text-ink">
               منیجنگ ڈائریکٹر ملک ندیم عاشق اعوان اور ایڈیٹر انچیف طارق عثمانی
             </h2>
-            <p class="mt-3 max-w-[68ch] text-sm leading-[1.85] text-ink-muted sm:text-base">
+            <p class="mt-3 max-w-[66ch] text-sm leading-[1.88] text-ink-muted sm:text-base">
               ہفت روزہ «لوگ» کی صحافتی میراث، 1986 سے چار دہائیوں پر محیط تجربے اور البابر سنٹر اسلام آباد میں جدید میڈیا ہاؤس کی قیادت کا جائزہ لیں۔
             </p>
           </div>
 
           <a
             href="/about"
-            class="inline-flex min-h-10 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+            class="inline-flex min-h-11 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:bg-paper hover:text-brand-blue sm:text-sm"
           >
             ادارتی منشور اور مکمل تعارف ←
           </a>
@@ -364,17 +392,17 @@ const heroAnchorPills = [
     <section
       id="academy"
       aria-labelledby="academy-heading"
-      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+      class="reveal-section section-anchor bg-paper py-14 sm:py-18"
     >
       <div class="editorial-container">
-        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="border border-rule border-t-4 border-t-brand-navy bg-surface p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div class="lg:col-span-7">
               <div class="flex flex-wrap items-center gap-3">
                 <span class="bg-brand-navy px-3 py-1 text-xs font-bold text-white">
                   {TRAINING_ACADEMY.badgeUr}
                 </span>
-                <span class="meta-mono latin-sans text-brand-blue">
+                <span class="meta-mono latin-sans font-bold text-brand-blue">
                   UNIVERSITY MEDIA &amp; MASS COMMUNICATION
                 </span>
               </div>
@@ -385,31 +413,31 @@ const heroAnchorPills = [
 
               <p class="urdu-prose mt-4">{TRAINING_ACADEMY.summaryUr}</p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-3">
+              <div class="mt-7 flex flex-wrap items-center gap-4">
                 <a
                   href="#contact"
-                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="inline-flex min-h-12 items-center bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   انٹرن شپ اور تربیتی پروگرام کے لیے رابطہ کریں
                 </a>
-                <span class="text-xs font-semibold text-ink-muted">
+                <span class="border-s-2 border-brand-cyan ps-3 text-xs font-semibold text-ink-muted">
                   مقام: {SITE.hqUr}
                 </span>
               </div>
             </div>
 
-            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
-              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+            <div class="border border-rule bg-paper lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule bg-paper px-5 py-4 sm:px-6">
                 <h3 class="urdu-headline-h3 text-ink">عملی تربیتی ماڈیولز</h3>
-                <span class="meta-mono latin-sans text-ink-muted">05 TRACKS</span>
+                <span class="meta-mono latin-sans font-bold text-brand-blue">05 TRACKS</span>
               </div>
 
-              <ul class="mt-4 divide-y divide-rule">
+              <ul class="divide-y divide-rule">
                 {
                   TRAINING_ACADEMY.tracksUr.map((track, idx) => (
-                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
-                      <span class="flex items-center gap-3">
-                        <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 text-xs font-bold text-brand-navy">
+                    <li class="flex items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface/70 sm:px-6">
+                      <span class="flex items-center gap-3.5">
+                        <span class="inline-flex h-7 min-w-8 items-center justify-center border border-brand-soft-border bg-brand-soft px-1.5 text-xs font-bold text-brand-navy">
                           {academyOrdinals[idx]}
                         </span>
                         <span>{track}</span>
@@ -427,14 +455,15 @@ const heroAnchorPills = [
       </div>
     </section>
 
-    <!-- Section 6B: Eight Production & AI Media Divisions -->
+    <!-- Section 6B: Eight Production & AI Media Divisions (Swiss Hairline Matrix) -->
     <section
       id="divisions"
+      data-surface="dark"
       aria-labelledby="divisions-heading"
-      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-16"
+      class="reveal-section section-anchor border-t-4 border-brand-cyan bg-dark py-16 text-dark-body sm:py-20"
     >
       <div class="editorial-container">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule-dark pb-6">
           <div>
             <span class="block text-xs font-bold text-brand-cyan sm:text-sm">
               ملٹی میڈیا نیٹ ورک · {SITE.fullNameUr}
@@ -443,39 +472,41 @@ const heroAnchorPills = [
               ۸ میڈیا، دستاویزی، اے آئی اور ڈیجیٹل پروڈکشن شعبہ جات
             </h2>
           </div>
-          <span class="meta-mono latin-sans text-slate-400">
+          <span class="meta-mono latin-sans text-dark-muted">
             0{MEDIA_DIVISIONS.length} PRODUCTION DIVISIONS
           </span>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-1 border-t border-s border-rule-dark md:grid-cols-2 lg:grid-cols-4">
           {
             MEDIA_DIVISIONS.map((division) => (
-              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+              <article class="group flex flex-col justify-between border-e border-b border-rule-dark bg-dark-surface transition-colors duration-200 hover:bg-dark-elevated">
                 <div>
-                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
-                  <div class="p-5">
+                  <div
+                    class="h-0.5 w-full bg-rule-dark transition-colors duration-200 group-hover:bg-brand-cyan"
+                    aria-hidden="true"
+                  />
+                  <div class="p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="text-2xl font-bold text-brand-cyan">{division.numberUr}</span>
-                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+                      <span class="border border-rule-dark-strong bg-dark px-2.5 py-0.5 text-[11px] font-bold text-dark-body">
                         {division.tagUr}
                       </span>
                     </div>
 
-                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                    <h3 class="mt-4 text-lg font-bold leading-[1.48] text-white">
                       {division.titleUr}
                     </h3>
-                    <p class="latin-sans mt-1 text-xs font-medium text-slate-400">
-                      {division.titleEn}
+                    <p class="mt-1 text-xs font-medium text-dark-muted">
+                      <span class="latin-sans">{division.titleEn}</span>
                     </p>
-                    <p class="mt-3 text-sm leading-[1.85] text-slate-300">{division.summaryUr}</p>
+                    <p class="mt-3 text-sm leading-[1.85] text-dark-body">{division.summaryUr}</p>
                   </div>
                 </div>
 
-                <div class="border-t border-slate-800 px-5 py-3">
-                  <span class="meta-mono latin-sans text-[11px] text-slate-400">
-                    {division.id.toUpperCase()}
-                  </span>
+                <div class="flex items-center justify-between border-t border-rule-dark px-6 py-3 text-[11px] text-dark-muted">
+                  <span>اسلام آباد سٹوڈیو · شعبہ {division.numberUr}</span>
+                  <span class="meta-mono latin-sans text-brand-cyan">{division.tagEn}</span>
                 </div>
               </article>
             ))
@@ -488,7 +519,7 @@ const heroAnchorPills = [
     <section
       id="priorities"
       aria-labelledby="priorities-heading"
-      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+      class="reveal-section section-anchor border-b border-rule bg-surface py-14 sm:py-18"
     >
       <div class="editorial-container">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
@@ -503,47 +534,38 @@ const heroAnchorPills = [
           </span>
         </div>
 
-        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+        <div class="grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2">
           {
-            EDITORIAL_PRIORITIES.map((priority, idx) => {
-              const borderClasses = [
-                idx < 2 ? 'border-b border-rule' : '',
-                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
-                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
-              ]
-                .filter(Boolean)
-                .join(' ');
-
-              return (
-                <article class={`p-6 sm:p-8 ${borderClasses}`}>
-                  <div class="flex flex-wrap items-baseline justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <span class="text-3xl font-bold text-brand-blue">{priority.numberUr}</span>
-                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
-                        {priority.tagUr}
-                      </span>
-                    </div>
-                    <span class="meta-mono latin-sans text-ink-muted">{priority.tagEn}</span>
+            EDITORIAL_PRIORITIES.map((priority) => (
+              <article class="border-e border-b border-rule p-6 transition-colors hover:bg-surface/40 sm:p-9">
+                <div class="flex flex-wrap items-baseline justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="text-3xl font-bold text-brand-blue">{priority.numberUr}</span>
+                    <span class="border border-brand-soft-border bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
+                      {priority.tagUr}
+                    </span>
                   </div>
-                  <h3 class="urdu-headline-h2 mt-4 text-ink">{priority.titleUr}</h3>
-                  <p class="mt-3 max-w-[60ch] text-sm leading-[1.85] text-ink-body sm:text-base">
-                    {priority.summaryUr}
-                  </p>
-                </article>
-              );
-            })
+                  <span class="meta-mono latin-sans text-ink-muted">{priority.tagEn}</span>
+                </div>
+                <h3 class="urdu-headline-h2 mt-4 text-ink">{priority.titleUr}</h3>
+                <p class="mt-3 max-w-[60ch] text-sm leading-[1.88] text-ink-body sm:text-base">
+                  {priority.summaryUr}
+                </p>
+              </article>
+            ))
           }
         </div>
       </div>
     </section>
 
-    <!-- Section 7A: Sibling Portal Banner (Log Digital News) -->
+    <!-- Section 7A: Sister Masthead Banner (Log Digital News) -->
     <section
+      data-surface="dark"
       aria-labelledby="log-digital-banner-heading"
-      class="reveal-section border-t-4 border-brand-cyan bg-dark py-12 text-white"
+      class="reveal-section border-t-4 border-brand-cyan bg-dark py-14 text-white sm:py-16"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="grid grid-cols-1 gap-8 border border-rule-dark bg-dark-surface p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
           <div class="lg:col-span-8">
             <div class="flex flex-wrap items-center gap-4">
               <img
@@ -553,57 +575,76 @@ const heroAnchorPills = [
                 height="88"
                 loading="lazy"
                 decoding="async"
-                class="h-11 w-auto"
+                class="h-12 w-auto"
               />
-              <span class="border border-slate-700 bg-dark-surface px-3 py-1 text-xs font-bold text-brand-cyan">
-                برادر نیوز پورٹل · 24/7 بریکنگ نیوز اور کالم
+              <span class="border border-rule-dark-strong bg-dark px-3 py-1 text-xs font-bold text-brand-cyan">
+                برادر نیوز پورٹل · 24/7 مصدقہ اردو اور انگریزی خبریں
               </span>
             </div>
 
-            <h2 id="log-digital-banner-heading" class="urdu-headline-h1 mt-4 text-white">
+            <h2 id="log-digital-banner-heading" class="urdu-headline-h1 mt-5 text-white">
               لوگ ڈیجیٹل (Log Digital): 24/7 مصدقہ اردو نیوز، پارلیمانی ڈسپیچز اور کالم پڑھیں
             </h2>
-            <p class="mt-3 max-w-[68ch] text-base leading-[1.85] text-slate-300">
-              پاکستان، معیشت، دنیا، معاشرت اور سینئر کالم نگاروں کے تجزیوں کی لمحہ بہ لمحہ تحریری کوریج کے لیے ہمارے برادر ڈیجیٹل اخبار <strong class="text-white">لوگ ڈیجیٹل</strong> پر جائیں۔
+            <p class="mt-3 max-w-[66ch] text-base leading-[1.88] text-dark-body">
+              پاکستان، معیشت، دنیا، معاشرت اور سینئر کالم نگاروں کے تجزیوں کی لمحہ بہ لمحہ تحریری کوریج کے لیے ہمارے برادر ڈیجیٹل اخبار{' '}
+              <strong class="text-white">لوگ ڈیجیٹل</strong> پر جائیں۔
             </p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              {
+                DESKS.map((desk) => (
+                  <span class="border border-rule-dark bg-dark px-2.5 py-1 text-xs font-semibold text-dark-body">
+                    {desk.nameUr}
+                  </span>
+                ))
+              }
+            </div>
           </div>
 
-          <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <div class="lg:col-span-4 lg:flex lg:flex-col lg:items-end lg:gap-3">
             <a
               href={SITE.newsPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-12 items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white lg:w-auto"
             >
-              <span>لوگ ڈیجیٹل پر خبریں پڑھیں ↗</span>
+              <span>لوگ ڈیجیٹل پر خبریں پڑھیں</span>
+              <span aria-hidden="true">↗</span>
             </a>
+            <span class="meta-mono latin-sans mt-2 block text-center text-dark-muted lg:mt-0">
+              logdigital-xi.vercel.app
+            </span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 7B: Our Pledge & Islamabad Studio Contact -->
-    <section id="contact" aria-labelledby="contact-heading" class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      class="reveal-section section-anchor bg-paper py-14 sm:py-18"
+    >
       <div class="editorial-container">
-        <!-- Official Pledge Pull-Quote -->
-        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+        <!-- Official Pledge Editorial Pull-Quote -->
+        <div class="mb-12 border border-rule border-s-4 border-s-brand-cyan bg-surface p-6 sm:p-9">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="urdu-kicker block">ہمارا عزم</span>
             <span class="meta-mono latin-sans text-ink-muted">OUR PLEDGE · {SITE.fullNameEn}</span>
           </div>
-          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-[1.85] text-ink sm:text-xl">
+          <blockquote class="mt-4 max-w-[72ch] text-lg font-bold leading-[1.88] text-ink sm:text-xl">
             «{SITE.pledgeUr}»
           </blockquote>
         </div>
 
-        <div class="border-t-2 border-rule-strong pt-6">
+        <div class="border-t-2 border-rule-strong pt-7">
           <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div class="lg:col-span-7">
               <span class="urdu-kicker block">مرکزی سٹوڈیو و نیوز ڈیسک رابطہ</span>
               <h2 id="contact-heading" class="urdu-headline-h1 mt-2 text-ink">
                 اسلام آباد ہیڈ کوارٹر اور پروڈکشن انکوائریز
               </h2>
-              <p class="mt-4 max-w-[65ch] text-base leading-[1.85] text-ink-body">
+              <p class="mt-4 max-w-[64ch] text-base leading-[1.88] text-ink-body">
                 پوڈکاسٹ مہمان نوازی، تحقیقاتی اطلاعات، دستاویزی تعاون، یونیورسٹی انٹرن شپس اور کارپوریٹ میڈیا کنسلٹنسی کے لیے البابر سنٹر ایف ایٹ مرکز میں قائم ہمارے سٹوڈیو سے رابطہ کریں۔
               </p>
 
@@ -611,7 +652,9 @@ const heroAnchorPills = [
                 <div class="border border-rule bg-surface p-5">
                   <span class="text-xs font-bold text-ink-muted">مرکزی ہیڈ کوارٹر</span>
                   <p class="mt-2 text-sm font-bold text-ink">{SITE.hqUr}</p>
-                  <p class="latin-sans mt-1 text-xs font-medium text-ink-muted">{SITE.hqEn}</p>
+                  <p class="mt-1 text-xs font-medium text-ink-muted">
+                    <span class="latin-sans">{SITE.hqEn}</span>
+                  </p>
                 </div>
 
                 <div class="border border-rule bg-surface p-5">
@@ -619,7 +662,7 @@ const heroAnchorPills = [
                   <div class="mt-2">
                     <a
                       href={`mailto:${SITE.editorialEmail}`}
-                      class="meta-mono latin-sans text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                      class="meta-mono latin-sans inline-flex min-h-11 items-center text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline sm:min-h-8"
                     >
                       {SITE.editorialEmail}
                     </a>
@@ -631,25 +674,25 @@ const heroAnchorPills = [
               </div>
             </div>
 
-            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-7 lg:col-span-5">
               <span class="urdu-kicker block">پریس اور انٹرن شپ ڈیسک</span>
-              <h3 class="urdu-headline-h3 mt-1.5 border-b border-rule pb-3 text-ink">
+              <h3 class="urdu-headline-h3 mt-1.5 border-b border-rule pb-3.5 text-ink">
                 انٹرن شپس، دستاویزی تعاون اور میڈیا رابطہ
               </h3>
-              <p class="mt-3 text-sm leading-[1.85] text-ink-body">
+              <p class="mt-3.5 text-sm leading-[1.85] text-ink-body">
                 یونیورسٹی طلبہ، محققین، ثقافتی شراکت دار اور کارپوریٹ ادارے اپنی تجاویز، سی وی یا پریس ریلیز براہِ راست ہمارے مرکزی ڈیسک کو ارسال کر سکتے ہیں۔
               </p>
 
-              <div class="mt-5 space-y-3">
+              <div class="mt-6 space-y-3">
                 <a
                   href={`mailto:${SITE.editorialEmail}?subject=${encodeURIComponent('Studio / Internship Inquiry — Log Studio')}`}
-                  class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                  class="inline-flex min-h-12 w-full items-center justify-center bg-brand-blue px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
                   پریس یا انٹرن شپ ای میل ارسال کریں
                 </a>
                 <a
                   href="/about"
-                  class="inline-flex min-h-11 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  class="inline-flex min-h-12 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
                 >
                   مکمل تعارف اور ادارتی منشور پڑھیں ←
                 </a>

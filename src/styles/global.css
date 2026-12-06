@@ -1,71 +1,108 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Log Studio (لوگ سٹوڈیو) — Log Blue Bilingual Design Tokens (see DESIGN.md)
+   Log Studio (لوگ سٹوڈیو) — Publication-Grade Bilingual Design Tokens
+   Single cohesive Tailwind CSS v4 @theme system (see DESIGN.md)
    ========================================================================== */
 
 :root {
+  /* Light Editorial Surfaces */
   --bg-paper: #FFFFFF;
   --bg-surface: #F4F6F8;
+  --bg-surface-hover: #EAF0F5;
   --bg-elevated: #FFFFFF;
+
+  /* Dark Broadcast Stage Surfaces */
   --bg-dark: #0F1419;
-  --bg-dark-surface: #18202A;
+  --bg-dark-surface: #161F29;
+  --bg-dark-elevated: #1E2A38;
 
-  --ink-primary: #0F1419;
-  --ink-body: #1E293B;
-  --ink-muted: #475467;
+  /* Light-Mode Ink Hierarchy (WCAG AAA / AA+) */
+  --ink-primary: #0F1419;     /* 18.6:1 on #FFFFFF */
+  --ink-body: #1E293B;        /* 14.6:1 on #FFFFFF */
+  --ink-muted: #475467;       /* 7.5:1 on #FFFFFF, 6.9:1 on #F4F6F8 */
 
+  /* Dark-Mode Ink Hierarchy (WCAG AA+ >= 6.0:1 on dark surfaces) */
+  --ink-dark-primary: #F8FAFC;
+  --ink-dark-body: #CBD5E1;
+  --ink-dark-muted: #94A3B8;
+
+  /* Architectural Hairline Rules */
   --rule-hairline: #E2E8F0;
+  --rule-subtle: #CBD5E1;
   --rule-strong: #0F1419;
+  --rule-dark: #253242;
+  --rule-dark-strong: #37485E;
 
-  --brand-cyan: #06A9ED;
-  --brand-blue: #0077B6;
-  --brand-navy: #004E7C;
+  /* Log Blue Brand Spectrum */
+  --brand-cyan: #06A9ED;        /* 7.0:1 on #0F1419 */
+  --brand-blue: #0077B6;        /* 4.69:1 on #FFFFFF */
+  --brand-navy: #004E7C;        /* 8.63:1 with #FFFFFF */
   --brand-soft: #E6F4FA;
+  --brand-soft-border: #B8E2F6;
 
-  /* Compatibility aliases for editorial tokens */
+  /* Compatibility Editorial Aliases */
   --accent-signal: #0077B6;
   --accent-soft: #E6F4FA;
   --ink-on-signal: #FFFFFF;
 
+  /* Triple-Stack Bilingual Typography */
   --font-urdu: 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-editorial: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
+  /* Layout, Sticky Offset & Motion Rhythm */
   --container-max: 1360px;
+  --header-scroll-offset: 5.75rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-reveal: 520ms;
 }
 
 @theme inline {
   --color-paper: var(--bg-paper);
   --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
   --color-elevated: var(--bg-elevated);
+
   --color-dark: var(--bg-dark);
   --color-dark-surface: var(--bg-dark-surface);
+  --color-dark-elevated: var(--bg-dark-elevated);
 
   --color-ink: var(--ink-primary);
   --color-ink-body: var(--ink-body);
   --color-ink-muted: var(--ink-muted);
 
+  --color-dark-ink: var(--ink-dark-primary);
+  --color-dark-body: var(--ink-dark-body);
+  --color-dark-muted: var(--ink-dark-muted);
+
   --color-rule: var(--rule-hairline);
+  --color-rule-subtle: var(--rule-subtle);
   --color-rule-strong: var(--rule-strong);
+  --color-rule-dark: var(--rule-dark);
+  --color-rule-dark-strong: var(--rule-dark-strong);
 
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-blue: var(--brand-blue);
   --color-brand-navy: var(--brand-navy);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-border: var(--brand-soft-border);
 
   --color-signal: var(--accent-signal);
   --color-signal-soft: var(--accent-soft);
   --color-on-signal: var(--ink-on-signal);
 
   --font-urdu: var(--font-urdu);
-  --font-serif: var(--font-urdu);
+  --font-serif: var(--font-editorial);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
 
 /* ==========================================================================
-   Base Document & Bilingual Typography Rules
+   Base Document, Accessibility & Bilingual Typography Rules
    ========================================================================== */
 
 @layer base {
@@ -77,6 +114,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-scroll-offset);
   }
 
   body {
@@ -104,338 +142,429 @@
     text-wrap: pretty;
   }
 
+  ::selection {
+    background-color: var(--brand-soft);
+    color: var(--brand-navy);
+  }
+
+  [data-surface="dark"] ::selection {
+    background-color: rgba(6, 169, 237, 0.28);
+    color: #FFFFFF;
+  }
+
+  /* WCAG 2.2 Focus Appearance & Surface-Aware Contrast */
   :focus-visible {
     outline: 2px solid var(--brand-blue);
     outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [data-surface="dark"] :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--brand-cyan);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 
 /* ==========================================================================
-   Editorial Layout & Urdu / English Typography Utilities
+   Editorial Layout, Structural Hairlines & Bilingual Type Utilities
    ========================================================================== */
 
 @layer components {
-.editorial-container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
-}
+  .editorial-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+  }
 
-.urdu-headline-hero {
-  font-family: var(--font-urdu);
-  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
-  line-height: 1.42;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
+  .section-anchor {
+    scroll-margin-top: var(--header-scroll-offset);
+  }
 
-.urdu-headline-h1 {
-  font-family: var(--font-urdu);
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.42;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
+  /* Subtle broadcast architectural grid backdrop for hero/stage accents */
+  .broadcast-grid-surface {
+    background-image:
+      linear-gradient(to right, rgba(15, 20, 25, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 20, 25, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
 
-.urdu-headline-h2 {
-  font-family: var(--font-urdu);
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  line-height: 1.42;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
+  .broadcast-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
 
-.urdu-headline-h3 {
-  font-family: var(--font-urdu);
-  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
-  line-height: 1.42;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
+  /* ========================================================================
+     Urdu RTL Typography Scale — ZERO letter-spacing, ZERO drop caps
+     ======================================================================== */
 
-.urdu-kicker {
-  font-family: var(--font-urdu);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--brand-blue);
-}
+  .urdu-headline-hero {
+    font-family: var(--font-urdu);
+    font-size: clamp(1.9rem, 3.5vw, 2.95rem);
+    line-height: 1.44;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
 
-.meta-mono {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
+  .urdu-headline-h1 {
+    font-family: var(--font-urdu);
+    font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+    line-height: 1.44;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
 
-.latin-sans {
-  font-family: var(--font-sans);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
+  .urdu-headline-h2 {
+    font-family: var(--font-urdu);
+    font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+    line-height: 1.45;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
 
-/* Long-form Urdu Article Prose — zero letter-spacing, zero drop-cap */
-.urdu-prose {
-  max-width: 68ch;
-  font-family: var(--font-urdu);
-  font-size: 1.0625rem;
-  line-height: 1.85;
-  letter-spacing: 0;
-  color: var(--ink-body);
-}
+  .urdu-headline-h3 {
+    font-family: var(--font-urdu);
+    font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+    line-height: 1.46;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
 
-.urdu-prose > p + p {
-  margin-top: 1.4em;
-}
+  .urdu-kicker {
+    font-family: var(--font-urdu);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--brand-blue);
+  }
 
-.urdu-prose h2 {
-  font-family: var(--font-urdu);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  line-height: 1.45;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-top: 2.3rem;
-  margin-bottom: 0.85rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--rule-hairline);
-}
+  .urdu-inline {
+    font-family: var(--font-urdu);
+    letter-spacing: 0;
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
 
-.urdu-prose h3 {
-  font-family: var(--font-urdu);
-  font-size: 1.15rem;
-  line-height: 1.5;
-  letter-spacing: 0;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-top: 1.8rem;
-  margin-bottom: 0.6rem;
-}
+  .meta-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
 
-.urdu-prose blockquote {
-  margin-block: 1.9rem;
-  padding-inline-start: 1.25rem;
-  border-inline-start: 3px solid var(--brand-blue);
-  background-color: var(--bg-surface);
-  padding-block: 1rem;
-  padding-inline-end: 1rem;
-  font-family: var(--font-urdu);
-  font-size: 1.2rem;
-  line-height: 1.75;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
+  .latin-sans {
+    font-family: var(--font-sans);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
 
-.urdu-prose ul,
-.urdu-prose ol {
-  margin-block: 1.25rem;
-  padding-inline-start: 1.5rem;
-}
+  /* Long-form Urdu Editorial Prose — zero letter-spacing, zero drop-cap */
+  .urdu-prose {
+    max-width: 66ch;
+    font-family: var(--font-urdu);
+    font-size: 1.0625rem;
+    line-height: 1.88;
+    letter-spacing: 0;
+    color: var(--ink-body);
+  }
 
-.urdu-prose ul {
-  list-style-type: disc;
-}
+  .urdu-prose > p + p {
+    margin-top: 1.4em;
+  }
 
-.urdu-prose ol {
-  list-style-type: decimal;
-}
+  .urdu-prose h2 {
+    font-family: var(--font-urdu);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.45;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-top: 2.3rem;
+    margin-bottom: 0.85rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule-hairline);
+  }
 
-.urdu-prose li + li {
-  margin-top: 0.55rem;
-}
+  .urdu-prose h3 {
+    font-family: var(--font-urdu);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
 
-.urdu-prose strong {
-  color: var(--ink-primary);
-  font-weight: 700;
-}
+  .urdu-prose blockquote {
+    margin-block: 1.9rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 3px solid var(--brand-blue);
+    background-color: var(--bg-surface);
+    padding-block: 1rem;
+    padding-inline-end: 1rem;
+    font-family: var(--font-urdu);
+    font-size: 1.2rem;
+    line-height: 1.78;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
 
-.urdu-prose a {
-  color: var(--brand-blue);
-  text-decoration: underline;
-  text-decoration-color: var(--brand-cyan);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-}
+  .urdu-prose ul,
+  .urdu-prose ol {
+    margin-block: 1.25rem;
+    padding-inline-start: 1.5rem;
+  }
 
-.urdu-prose a:hover {
-  color: var(--brand-navy);
-}
+  .urdu-prose ul {
+    list-style-type: disc;
+  }
 
-.urdu-prose code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-hairline);
-  padding: 0.12em 0.38em;
-  direction: ltr;
-  unicode-bidi: isolate;
+  .urdu-prose ol {
+    list-style-type: decimal;
+  }
+
+  .urdu-prose li + li {
+    margin-top: 0.55rem;
+  }
+
+  .urdu-prose strong {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .urdu-prose a {
+    color: var(--brand-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-cyan);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .urdu-prose a:hover {
+    color: var(--brand-navy);
+  }
+
+  .urdu-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule-hairline);
+    padding: 0.12em 0.38em;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* ========================================================================
+     English LTR Editorial Typography Scale (Newsreader Display + Jakarta UI)
+     ======================================================================== */
+
+  .en-headline-hero {
+    font-family: var(--font-editorial);
+    font-optical-sizing: auto;
+    font-size: clamp(2.1rem, 3.9vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.024em;
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .en-headline-h1 {
+    font-family: var(--font-editorial);
+    font-optical-sizing: auto;
+    font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .en-headline-h2 {
+    font-family: var(--font-editorial);
+    font-optical-sizing: auto;
+    font-size: clamp(1.3rem, 2vw, 1.72rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .en-headline-h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.04rem, 1.25vw, 1.18rem);
+    line-height: 1.32;
+    letter-spacing: -0.012em;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .en-pullquote {
+    font-family: var(--font-editorial);
+    font-optical-sizing: auto;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .en-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--brand-blue);
+  }
+
+  .en-prose {
+    max-width: 66ch;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink-body);
+  }
+
+  .en-prose > p + p {
+    margin-top: 1.3em;
+  }
+
+  .en-prose h2 {
+    font-family: var(--font-editorial);
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-top: 2.25rem;
+    margin-bottom: 0.85rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--rule-hairline);
+  }
+
+  .en-prose h3 {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-top: 1.75rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .en-prose blockquote {
+    margin-block: 1.85rem;
+    padding-inline-start: 1.25rem;
+    padding-inline-end: 1rem;
+    padding-block: 1rem;
+    border-inline-start: 3px solid var(--brand-blue);
+    background-color: var(--bg-surface);
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .en-prose ul,
+  .en-prose ol {
+    margin-block: 1.2rem;
+    padding-inline-start: 1.5rem;
+  }
+
+  .en-prose ul {
+    list-style-type: disc;
+  }
+
+  .en-prose ol {
+    list-style-type: decimal;
+  }
+
+  .en-prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .en-prose strong {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .en-prose a {
+    color: var(--brand-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-cyan);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .en-prose a:hover {
+    color: var(--brand-navy);
+  }
+
+  .en-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule-hairline);
+    padding: 0.12em 0.38em;
+  }
 }
 
 /* ==========================================================================
-   English LTR Typography & Article Prose Utilities
+   Subtle Broadcast Audio Bars & Editorial Scroll Reveal
    ========================================================================== */
 
-.en-headline-hero {
-  font-family: var(--font-sans);
-  font-size: clamp(1.9rem, 3.5vw, 2.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  color: var(--ink-primary);
-  text-wrap: balance;
+@keyframes eq-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
-.en-headline-h1 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.65rem, 2.9vw, 2.35rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  color: var(--ink-primary);
-  text-wrap: balance;
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar-pulse 1.15s var(--ease-editorial) infinite;
 }
 
-.en-headline-h2 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.25rem, 2vw, 1.62rem);
-  line-height: 1.24;
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  color: var(--ink-primary);
-  text-wrap: balance;
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
 }
 
-.en-headline-h3 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.04rem, 1.3vw, 1.2rem);
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  font-weight: 700;
-  color: var(--ink-primary);
-  text-wrap: balance;
+.eq-bar:nth-child(3) {
+  animation-delay: 0.42s;
 }
-
-.en-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--brand-blue);
-}
-
-.en-prose {
-  max-width: 68ch;
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.68;
-  color: var(--ink-body);
-}
-
-.en-prose > p + p {
-  margin-top: 1.3em;
-}
-
-.en-prose h2 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
-  line-height: 1.26;
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-top: 2.25rem;
-  margin-bottom: 0.85rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--rule-hairline);
-}
-
-.en-prose h3 {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin-top: 1.75rem;
-  margin-bottom: 0.55rem;
-}
-
-.en-prose blockquote {
-  margin-block: 1.85rem;
-  padding-inline-start: 1.25rem;
-  padding-inline-end: 1rem;
-  padding-block: 1rem;
-  border-inline-start: 3px solid var(--brand-blue);
-  background-color: var(--bg-surface);
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.55;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.en-prose ul,
-.en-prose ol {
-  margin-block: 1.2rem;
-  padding-inline-start: 1.5rem;
-}
-
-.en-prose ul {
-  list-style-type: disc;
-}
-
-.en-prose ol {
-  list-style-type: decimal;
-}
-
-.en-prose li + li {
-  margin-top: 0.5rem;
-}
-
-.en-prose strong {
-  color: var(--ink-primary);
-  font-weight: 700;
-}
-
-.en-prose a {
-  color: var(--brand-blue);
-  text-decoration: underline;
-  text-decoration-color: var(--brand-cyan);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-}
-
-.en-prose a:hover {
-  color: var(--brand-navy);
-}
-
-.en-prose code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-hairline);
-  padding: 0.12em 0.38em;
-}
-}
-
-/* ==========================================================================
-   Scroll Reveal Utility Classes
-   ========================================================================== */
 
 .reveal-section {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
 }
 
 .reveal-section.is-visible {
@@ -451,6 +580,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .eq-bar {
+    animation: none !important;
+    transform: scaleY(0.75) !important;
   }
 
   .reveal-section {

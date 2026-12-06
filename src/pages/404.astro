@@ -52,18 +52,18 @@ const destinationCards = [
   alternateUrl="/en"
   currentPath="/404"
 >
-  <main id="main-content" class="editorial-container py-12 sm:py-20">
+  <main id="main-content" class="editorial-container py-14 sm:py-20">
     <div class="max-w-2xl border-s-4 border-brand-blue ps-6">
       <span class="urdu-kicker">خرابی ۴۰۴ // صفحہ دستیاب نہیں</span>
-      <h1 class="urdu-headline-h1 mt-2 text-ink">صفحہ موجود نہیں</h1>
-      <p class="mt-3 text-base leading-[1.85] text-ink-body sm:text-lg">
+      <h1 class="urdu-headline-hero mt-2 text-ink">صفحہ موجود نہیں</h1>
+      <p class="mt-4 text-base leading-[1.88] text-ink-body sm:text-lg">
         آپ جس لنک یا صفحے کو تلاش کر رہے ہیں وہ یہاں دستیاب نہیں ہے۔ خبروں، کالموں اور ڈیسک رپورٹس کے لیے ہمارا نیوز پورٹل «لوگ ڈیجیٹل» ملاحظہ کریں یا نیچے دیے گئے روابط سے لوگ سٹوڈیو کے مرکزی حصوں میں جائیں۔
       </p>
 
-      <div class="mt-6 flex flex-wrap gap-3">
+      <div class="mt-7 flex flex-wrap gap-3">
         <a
           href="/"
-          class="inline-flex min-h-11 items-center rounded-sm bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+          class="inline-flex min-h-12 items-center bg-brand-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
         >
           اردو شوکیس پر جائیں
         </a>
@@ -71,48 +71,47 @@ const destinationCards = [
           href={SITE.newsPortalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-11 items-center rounded-sm border border-brand-blue bg-brand-soft px-5 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:bg-brand-blue hover:text-white"
+          class="inline-flex min-h-12 items-center border border-brand-soft-border bg-brand-soft px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
         >
           لوگ ڈیجیٹل نیوز ↗
         </a>
         <a
           href="/en"
           lang="en"
-          dir="ltr"
-          class="latin-sans inline-flex min-h-11 items-center rounded-sm border border-rule bg-paper px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+          class="latin-sans inline-flex min-h-12 items-center border border-rule-strong bg-paper px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
         >
           English Showcase
         </a>
       </div>
     </div>
 
-    <section aria-labelledby="studio-routes-404" class="mt-14 border-t-2 border-rule-strong pt-8">
+    <section aria-labelledby="studio-routes-404" class="mt-16 border-t-2 border-rule-strong pt-8">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="studio-routes-404" class="urdu-headline-h2 text-ink">
           لوگ سٹوڈیو اور لوگ ڈیجیٹل کے مرکزی روابط
         </h2>
-        <span class="meta-mono latin-sans text-ink-muted" dir="ltr">LOG STUDIO DIRECTORY</span>
+        <span class="meta-mono latin-sans text-ink-muted">LOG STUDIO DIRECTORY</span>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-6 grid grid-cols-1 border-t border-s border-rule bg-paper md:grid-cols-2 lg:grid-cols-3">
         {
           destinationCards.map((card) => (
             <a
               href={card.href}
               target={card.external ? '_blank' : undefined}
               rel={card.external ? 'noopener noreferrer' : undefined}
-              class="group flex flex-col justify-between border border-rule border-t-2 border-t-brand-blue bg-surface p-5 transition-colors hover:border-brand-blue hover:bg-brand-soft/40"
+              class="group flex flex-col justify-between border-e border-b border-rule bg-surface/50 p-6 transition-colors hover:bg-brand-soft/45"
             >
               <div>
-                <span class="meta-mono latin-sans text-[11px] font-bold text-brand-blue" dir="ltr">
+                <span class="meta-mono latin-sans text-[11px] font-bold text-brand-blue">
                   {card.kicker}
                 </span>
                 <h3 class="urdu-headline-h3 mt-2 text-ink transition-colors group-hover:text-brand-blue">
                   {card.title}
                 </h3>
-                <p class="mt-2 text-sm leading-[1.8] text-ink-body">{card.description}</p>
+                <p class="mt-2 text-sm leading-[1.82] text-ink-body">{card.description}</p>
               </div>
-              <span class="mt-4 inline-block text-xs font-bold text-brand-blue group-hover:text-brand-navy">
+              <span class="mt-5 inline-block text-xs font-bold text-brand-blue group-hover:text-brand-navy">
                 {card.cta}
               </span>
             </a>
