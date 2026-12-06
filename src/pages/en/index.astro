@@ -1,678 +1,682 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AUTHORS, SITE, TRAINING_ACADEMY } from '../../data/site';
+import { FoundersShowcase } from '../../components/about/FoundersShowcase';
+import { PodcastShowcase } from '../../components/studio/PodcastShowcase';
 import {
-  formatEnglishDate,
-  formatEnglishTime,
-  getArticleSlug,
-  getArticlesByLang,
-  getAuthorBySlug,
-  getDeskBySlug,
-  type ArticleEntry,
-} from '../../utils/articles';
+  EDITORIAL_PRIORITIES,
+  MEDIA_DIVISIONS,
+  SITE,
+  TRAINING_ACADEMY,
+} from '../../data/site';
+import { SOCIAL_HUB, STUDIO_STATS, YOUTUBE_SHOWS } from '../../data/studio';
 
-const allArticles = await getArticlesByLang('en');
+const academyOrdinals = ['01', '02', '03', '04', '05'] as const;
 
-// 1. Hero selection: 1 lead + 3 sub-leads
-const leadArticle =
-  allArticles.find((article) => article.data.featuredSlot === 'lead') ?? allArticles[0];
+const accentBarClass = {
+  cyan: 'bg-brand-cyan',
+  blue: 'bg-brand-blue',
+  navy: 'bg-brand-navy',
+} as const;
 
-const explicitSubleads = allArticles.filter(
-  (article) => article.id !== leadArticle?.id && article.data.featuredSlot === 'sublead',
-);
-
-const fallbackSubleads = allArticles.filter(
-  (article) =>
-    article.id !== leadArticle?.id && !explicitSubleads.some((item) => item.id === article.id),
-);
-
-const subleadArticles = [...explicitSubleads, ...fallbackSubleads].slice(0, 3);
-
-// 2. Desks grid: 4 core news desks (Pakistan, Economy, World, Society)
-const homeDeskSlugs = ['pakistan', 'economy', 'world', 'society'] as const;
-const deskSections = homeDeskSlugs
-  .map((slug) => {
-    const desk = getDeskBySlug(slug);
-    if (!desk) return null;
-    const stories = allArticles.filter((article) => article.data.desk === slug);
-    return { desk, stories };
-  })
-  .filter((section): section is NonNullable<typeof section> => section !== null);
-
-// 3. Most Read: top 5 stories
-const mostReadArticles = allArticles.slice(0, 5);
-
-// 4. Featured Columns & Investigations: distinct real authors with English articles + leadership card
-const opinionFirst = allArticles.filter((article) => article.data.desk === 'opinion');
-const authorFeaturedColumns = AUTHORS.map((author) => {
-  const opinionMatch = opinionFirst.find((article) => article.data.authorSlug === author.slug);
-  const latestMatch = allArticles.find((article) => article.data.authorSlug === author.slug);
-  const article: ArticleEntry | undefined = opinionMatch ?? latestMatch;
-  return { author, article };
-}).filter((item): item is { author: (typeof AUTHORS)[number]; article: ArticleEntry } =>
-  Boolean(item.article),
-);
-
-const leadershipSpotlightAuthors = AUTHORS.filter(
-  (author) => !authorFeaturedColumns.some((col) => col.author.slug === author.slug),
-);
-
-const totalFeaturedCards = authorFeaturedColumns.length + leadershipSpotlightAuthors.length;
-
-const leadAuthor = leadArticle ? getAuthorBySlug(leadArticle.data.authorSlug) : undefined;
-const leadDesk = leadArticle ? getDeskBySlug(leadArticle.data.desk) : undefined;
-
-const showcaseHighlights = [
-  {
-    number: '01',
-    label: 'Islamabad HQ',
-    title: '01 Leadership & Islamabad HQ',
-    summary: `Headquartered at ${SITE.hqEn}, uniting Managing Director Malik Nadeem Ashiq Awan’s institutional governance with Editor-in-Chief Tariq Usmani’s 40-year journalistic vision from Weekly Log.`,
-  },
-  {
-    number: '02',
-    label: 'University Mentorship',
-    title: '02 Practical Training Academy',
-    summary: TRAINING_ACADEMY.summaryEn,
-  },
-  {
-    number: '03',
-    label: 'Multimedia Network',
-    title: '03 Eight Media & AI Divisions',
-    summary:
-      'Spanning investigative journalism, documentary cinema, AI reformative serials & cultural films, studio broadcasting, social media dispatches, podcasts, bilingual web portal, and media consultancy.',
-  },
+const heroAnchorPills = [
+  { href: '#podcasts', label: 'Podcasts' },
+  { href: '#youtube', label: 'YouTube Shows' },
+  { href: '#socials', label: 'Social Network' },
+  { href: '#founders', label: 'Leadership' },
 ] as const;
 ---
 
 <BaseLayout
-  lang="en"
-  alternateUrl="/"
   title={SITE.nameEn}
   description={SITE.shortThesisEn}
+  lang="en"
+  alternateUrl="/"
   currentPath="/en"
+  ogImage="/images/news/news_broadcast_room.jpg"
 >
   <main id="main-content">
-    <!-- Section 1: Above-the-Fold Hero News Grid -->
-    {
-      leadArticle && (
-        <section
-          aria-label="Top Stories"
-          class="editorial-container border-b border-rule pt-6 pb-8 sm:pt-8 sm:pb-10"
-        >
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <!-- Main Lead Story (8 cols) -->
-            <article class="lg:col-span-8">
+    <!-- Section 1: Flagship Studio Hero (Immediately visible above the fold — no .reveal-section) -->
+    <section
+      id="studio-hero"
+      aria-labelledby="studio-hero-heading"
+      class="scroll-mt-6 border-b border-rule bg-paper pt-8 pb-12 sm:pt-10 sm:pb-14"
+    >
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <!-- Left 7 cols: Brand Identity, Thesis, Primary CTAs & 3-Column Metric Strip -->
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-3 border-t-2 border-rule-strong pt-4">
+              <span class="inline-block h-2 w-2 bg-brand-blue" aria-hidden="true"></span>
+              <span class="en-kicker">
+                LOG STUDIO · AL-BABAR CENTRE, F-8 MARKAZ, ISLAMABAD
+              </span>
+            </div>
+
+            <h1 id="studio-hero-heading" class="en-headline-hero mt-4 text-ink">
+              Islamabad’s Multimedia Broadcast House, Podcast Studio, Documentary Cinema &amp; AI Production Hub
+            </h1>
+
+            <p class="mt-4 max-w-[66ch] text-base leading-[1.68] text-ink-body sm:text-[1.0625rem]">
+              {SITE.shortThesisEn}
+            </p>
+
+            <!-- Primary Actions -->
+            <div class="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href={`/en/articles/${getArticleSlug(leadArticle)}`}
-                class="group block overflow-hidden bg-surface"
+                href="#podcasts"
+                class="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
               >
+                <span>Watch Latest Podcasts</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#youtube"
+                class="inline-flex min-h-11 items-center justify-center gap-2 border border-rule-strong bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+              >
+                <span>YouTube &amp; Socials</span>
+              </a>
+              <a
+                href={SITE.newsPortalUrlEn}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-2 border border-brand-blue/35 bg-brand-soft px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+              >
+                <span>Read News on Log Digital ↗</span>
+              </a>
+            </div>
+
+            <!-- 3-Column Hairline Metric Strip -->
+            <dl class="mt-8 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {
+                STUDIO_STATS.map((stat) => (
+                  <div class="py-4 sm:px-5 sm:first:ps-0 sm:last:pe-0">
+                    <dt class="text-xs font-semibold leading-[1.5] text-ink-muted">
+                      {stat.labelEn}
+                    </dt>
+                    <dd class="meta-mono mt-1.5 text-3xl font-bold leading-none text-brand-blue">
+                      {stat.numberEn}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <!-- Right 5 cols: Documentary Broadcast Studio Frame + Quick Anchor Pills -->
+          <div class="lg:col-span-5">
+            <figure class="border border-rule bg-dark">
+              <div class="aspect-video w-full overflow-hidden bg-dark">
                 <img
-                  src={leadArticle.data.heroImage}
-                  alt={leadArticle.data.heroCaption || leadArticle.data.title}
+                  src="/images/news/news_broadcast_room.jpg"
+                  alt="Log Studio central broadcast floor and podcast recording studio at Al-Babar Centre, F-8 Markaz, Islamabad"
                   width="1280"
                   height="720"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
-                  class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  class="h-full w-full object-cover"
                 />
-              </a>
-
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                {leadArticle.data.isBreaking && (
-                  <span class="inline-flex items-center gap-1 rounded-xs bg-brand-navy px-2 py-0.5 text-xs font-bold text-white">
-                    BREAKING
+              </div>
+              <figcaption class="border-t-2 border-brand-cyan bg-dark px-4 py-3.5 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-brand-cyan">
+                    STUDIO HQ · {SITE.cityEn.toUpperCase()}
                   </span>
-                )}
-                <a
-                  href={`/en/topics/${leadArticle.data.desk}`}
-                  class="en-kicker hover:text-brand-navy"
-                >
-                  {leadDesk
-                    ? `${leadDesk.nameEn} · ${leadArticle.data.kicker}`
-                    : leadArticle.data.kicker}
-                </a>
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span class="text-xs font-medium text-ink-muted">
-                  {leadArticle.data.readingMinutes} min read
-                </span>
-              </div>
+                  <span class="meta-mono text-slate-300">
+                    4K BROADCAST &amp; PODCAST LAB
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs leading-[1.6] text-slate-200 sm:text-sm">
+                  {SITE.hqEn} — investigative journalism, 4K podcasts, documentary cinema, AI reformative serials, and our university media training academy.
+                </p>
+              </figcaption>
+            </figure>
 
-              <h1 class="en-headline-hero mt-2.5 text-ink">
-                <a
-                  href={`/en/articles/${getArticleSlug(leadArticle)}`}
-                  class="transition-colors hover:text-brand-blue"
-                >
-                  {leadArticle.data.title}
-                </a>
-              </h1>
-
-              <p class="mt-3 line-clamp-2 max-w-3xl text-base leading-[1.68] text-ink-body sm:text-[1.0625rem]">
-                {leadArticle.data.summary}
-              </p>
-
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rule pt-3 text-xs text-ink-muted sm:text-sm">
-                {leadAuthor && (
-                  <a
-                    href={`/en/authors/${leadAuthor.slug}`}
-                    class="font-bold text-ink transition-colors hover:text-brand-blue"
-                  >
-                    {leadAuthor.nameEn}
-                  </a>
-                )}
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span>{formatEnglishDate(leadArticle.data.publishedAt)}</span>
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span class="meta-mono text-ink-muted">
-                  {formatEnglishTime(leadArticle.data.publishedAt)}
-                </span>
-              </div>
-            </article>
-
-            <!-- Stacked Sub-Leads Rail (4 cols) -->
-            <aside
-              aria-label="Latest and Featured Dispatches"
-              class="lg:col-span-4 lg:border-s lg:border-rule lg:ps-7"
+            <!-- Quick Section Jump Pills -->
+            <nav
+              aria-label="Studio sections"
+              class="mt-4 flex flex-wrap items-center gap-2 border border-rule bg-surface p-3"
             >
-              <div class="flex items-center justify-between border-t-2 border-rule-strong pt-2.5 pb-3">
-                <h2 class="text-base font-bold text-ink">Latest &amp; Featured</h2>
-                <span class="en-kicker text-brand-blue">Islamabad Desk</span>
-              </div>
-
-              <div class="divide-y divide-rule">
-                {subleadArticles.map((article) => {
-                  const desk = getDeskBySlug(article.data.desk);
-                  const author = getAuthorBySlug(article.data.authorSlug);
-                  const slug = getArticleSlug(article);
-
-                  return (
-                    <article class="group py-4 first:pt-2 last:pb-0">
-                      <div class="flex items-start gap-3.5">
-                        <a
-                          href={`/en/articles/${slug}`}
-                          class="w-28 shrink-0 overflow-hidden bg-surface sm:w-32"
-                          tabindex="-1"
-                          aria-hidden="true"
-                        >
-                          <img
-                            src={article.data.heroImage}
-                            alt=""
-                            width="320"
-                            height="180"
-                            loading="eager"
-                            decoding="async"
-                            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </a>
-
-                        <div class="min-w-0 flex-1">
-                          <div class="flex flex-wrap items-center gap-1.5">
-                            {article.data.isBreaking && (
-                              <span class="rounded-xs bg-brand-navy px-1.5 py-0.5 text-[11px] font-bold text-white">
-                                BREAKING
-                              </span>
-                            )}
-                            <a
-                              href={`/en/topics/${article.data.desk}`}
-                              class="en-kicker hover:text-brand-navy"
-                            >
-                              {desk?.nameEn ?? article.data.kicker}
-                            </a>
-                          </div>
-
-                          <h3 class="en-headline-h3 mt-1 text-ink">
-                            <a
-                              href={`/en/articles/${slug}`}
-                              class="transition-colors hover:text-brand-blue"
-                            >
-                              {article.data.title}
-                            </a>
-                          </h3>
-
-                          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                            {author && (
-                              <a
-                                href={`/en/authors/${author.slug}`}
-                                class="hover:text-brand-blue"
-                              >
-                                {author.nameEn}
-                              </a>
-                            )}
-                            <span aria-hidden="true">·</span>
-                            <span class="meta-mono">
-                              {formatEnglishTime(article.data.publishedAt)}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </aside>
+              <span class="text-xs font-bold text-ink-muted">Jump to:</span>
+              {
+                heroAnchorPills.map((pill) => (
+                  <a
+                    href={pill.href}
+                    class="inline-flex min-h-8 items-center border border-rule bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  >
+                    {pill.label}
+                  </a>
+                ))
+              }
+            </nav>
           </div>
-        </section>
-      )
-    }
+        </div>
+      </div>
+    </section>
 
-    <!-- Section 2: Dark Contrast Showcase Band (What is Log Studio & Log Digital?) -->
+    <!-- Section 2: Latest Podcasts Interactive Showcase -->
     <section
-      aria-labelledby="what-is-logstudio-heading"
-      class="reveal-section my-10 border-t-4 border-brand-cyan bg-dark py-12 text-white sm:py-14"
+      id="podcasts"
+      aria-labelledby="podcasts-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-14"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-4">
-              <img
-                src="/brand/gaff-v2/v2-01-broadcast-studio-dark.svg"
-                alt={SITE.fullNameEn}
-                width="177"
-                height="88"
-                loading="lazy"
-                decoding="async"
-                class="h-11 w-auto"
-              />
-              <span class="inline-flex items-center gap-1.5 border border-slate-700 bg-dark-surface px-3 py-1 text-xs font-bold text-brand-cyan">
-                {SITE.hqEn}
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="meta-mono inline-flex h-6 min-w-7 items-center justify-center bg-brand-navy px-2 font-bold text-white">
+                02
               </span>
+              <span class="en-kicker">LOG PODCAST STUDIO · ISLAMABAD</span>
             </div>
-
-            <h2 id="what-is-logstudio-heading" class="en-headline-h1 mt-4 text-white">
-              What is Log Studio &amp; Log Digital?
+            <h2 id="podcasts-heading" class="en-headline-h1 mt-2 text-ink">
+              Latest Podcasts &amp; Studio Dialogues
             </h2>
-
-            <p class="mt-3 max-w-3xl text-base leading-[1.68] text-slate-300">
-              {SITE.shortThesisEn}
+            <p class="mt-2 max-w-[66ch] text-sm leading-[1.65] text-ink-muted sm:text-base">
+              Unhurried multi-camera conversations with policymakers, investigative editors, climate researchers, agricultural fellows, and media educators.
             </p>
           </div>
 
-          <div class="lg:col-span-4 lg:flex lg:justify-end">
-            <a
-              href="/en/about"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white focus-visible:outline-brand-cyan"
-            >
-              <span>Explore Our Mission &amp; Leadership</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          <a
+            href={SITE.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-10 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+          >
+            <span>Subscribe on YouTube ↗</span>
+          </a>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-4 border-t border-slate-800 pt-8 md:grid-cols-3">
+        <PodcastShowcase lang="en" client:load />
+      </div>
+    </section>
+
+    <!-- Section 3: YouTube Channels & Original Shows (Full-Width Dark Contrast Broadcast Band) -->
+    <section
+      id="youtube"
+      aria-labelledby="youtube-heading"
+      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-white"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="meta-mono block font-bold tracking-wider text-brand-cyan uppercase">
+              YOUTUBE CHANNELS &amp; ORIGINAL SHOWS · {SITE.nameEn.toUpperCase()}
+            </span>
+            <h2 id="youtube-heading" class="en-headline-h1 mt-2 text-white">
+              Log Studio YouTube Network &amp; Flagship Programs
+            </h2>
+          </div>
+
+          <a
+            href={SITE.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-10 items-center gap-2 bg-brand-cyan px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
+          >
+            <span>Open Official YouTube ↗</span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {
-            showcaseHighlights.map((item) => (
-              <div class="border border-slate-800 bg-dark-surface p-5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-bold tracking-wider text-brand-cyan uppercase">
-                    {item.label}
-                  </span>
-                  <span class="font-mono text-sm font-bold text-brand-cyan">{item.number}</span>
+            YOUTUBE_SHOWS.map((show) => (
+              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+                <div>
+                  <div class="aspect-video w-full overflow-hidden bg-dark">
+                    <img
+                      src={show.thumbnail}
+                      alt={show.titleEn}
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="meta-mono text-lg font-bold text-brand-cyan">
+                        {show.numberEn}
+                      </span>
+                      <span class="meta-mono border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+                        {show.badgeEn}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-3 text-lg font-bold leading-[1.35] text-white">
+                      {show.titleEn}
+                    </h3>
+
+                    <p class="mt-1.5 text-xs font-semibold text-brand-cyan">{show.cadenceEn}</p>
+
+                    <p class="mt-2.5 text-sm leading-[1.65] text-slate-300">{show.summaryEn}</p>
+                  </div>
                 </div>
-                <h3 class="mt-2 text-lg font-bold leading-[1.35] text-white">{item.title}</h3>
-                <p class="mt-2 text-sm leading-[1.65] text-slate-300">{item.summary}</p>
-              </div>
+
+                <div class="border-t border-slate-800 p-4">
+                  <a
+                    href={show.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-10 w-full items-center justify-center border border-slate-700 bg-dark px-4 py-2 text-xs font-bold text-white transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+                  >
+                    Watch &amp; Subscribe ↗
+                  </a>
+                </div>
+              </article>
             ))
           }
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Desks Grid + Most Read Sidebar -->
-    <section aria-label="News Desks and Most Read" class="editorial-container py-4">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <!-- 8 cols: 2x2 Desks Grid -->
-        <div class="lg:col-span-8">
-          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {
-              deskSections.map(({ desk, stories }) => {
-                const lead = stories[0];
-                const secondary = stories.slice(1, 3);
-                const leadStoryAuthor = lead ? getAuthorBySlug(lead.data.authorSlug) : undefined;
-
-                return (
-                  <section aria-labelledby={`desk-heading-${desk.slug}`} class="flex flex-col">
-                    <div class="flex items-baseline justify-between gap-3 border-t-2 border-rule-strong pt-3 pb-4">
-                      <h2 id={`desk-heading-${desk.slug}`} class="en-headline-h2 text-ink">
-                        <a
-                          href={`/en/topics/${desk.slug}`}
-                          class="transition-colors hover:text-brand-blue"
-                        >
-                          {desk.nameEn}
-                        </a>
-                      </h2>
-                      <a
-                        href={`/en/topics/${desk.slug}`}
-                        class="shrink-0 text-xs font-bold text-brand-blue transition-colors hover:text-brand-navy"
-                      >
-                        More stories →
-                      </a>
-                    </div>
-
-                    {lead ? (
-                      <article class="group flex-1">
-                        <a
-                          href={`/en/articles/${getArticleSlug(lead)}`}
-                          class="block overflow-hidden bg-surface"
-                        >
-                          <img
-                            src={lead.data.heroImage}
-                            alt={lead.data.heroCaption || lead.data.title}
-                            width="640"
-                            height="360"
-                            loading="lazy"
-                            decoding="async"
-                            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-                        </a>
-
-                        <div class="mt-3 flex items-center gap-2">
-                          <span class="en-kicker">{lead.data.kicker}</span>
-                        </div>
-
-                        <h3 class="en-headline-h3 mt-1.5 text-ink">
-                          <a
-                            href={`/en/articles/${getArticleSlug(lead)}`}
-                            class="transition-colors hover:text-brand-blue"
-                          >
-                            {lead.data.title}
-                          </a>
-                        </h3>
-
-                        <p class="mt-2 line-clamp-2 text-sm leading-[1.65] text-ink-body">
-                          {lead.data.summary}
-                        </p>
-
-                        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                          {leadStoryAuthor && (
-                            <a
-                              href={`/en/authors/${leadStoryAuthor.slug}`}
-                              class="font-semibold hover:text-brand-blue"
-                            >
-                              {leadStoryAuthor.nameEn}
-                            </a>
-                          )}
-                          <span aria-hidden="true">·</span>
-                          <span>{formatEnglishDate(lead.data.publishedAt)}</span>
-                        </div>
-                      </article>
-                    ) : (
-                      <div class="border border-rule bg-surface p-4 text-sm text-ink-muted">
-                        New verified dispatches from this desk will be published shortly.
-                      </div>
-                    )}
-
-                    {secondary.length > 0 ? (
-                      <ul class="mt-4 divide-y divide-rule border-t border-rule">
-                        {secondary.map((story) => (
-                          <li class="py-3 first:pt-3 last:pb-0">
-                            <h3 class="text-[0.95rem] font-bold leading-[1.4] text-ink">
-                              <a
-                                href={`/en/articles/${getArticleSlug(story)}`}
-                                class="transition-colors hover:text-brand-blue"
-                              >
-                                {story.data.title}
-                              </a>
-                            </h3>
-                            <div class="mt-1 flex items-center gap-2 text-xs text-ink-muted">
-                              <span>{formatEnglishDate(story.data.publishedAt)}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{story.data.readingMinutes} min read</span>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div class="mt-4 border-t border-rule pt-3">
-                        <p class="text-xs leading-[1.65] text-ink-muted">{desk.descriptionEn}</p>
-                      </div>
-                    )}
-                  </section>
-                );
-              })
-            }
-          </div>
-        </div>
-
-        <!-- 4 cols: Most Read + Follow Channels Box -->
-        <aside class="lg:col-span-4">
-          <div class="border border-rule bg-surface p-6">
-            <div class="border-b-2 border-rule-strong pb-3">
-              <h2 class="en-headline-h2 text-ink">Most Read</h2>
-              <p class="mt-1 text-xs text-ink-muted">Top dispatches from our Islamabad newsroom</p>
-            </div>
-
-            <ol class="mt-2 divide-y divide-rule">
-              {
-                mostReadArticles.map((article, index) => {
-                  const desk = getDeskBySlug(article.data.desk);
-                  const slug = getArticleSlug(article);
-
-                  return (
-                    <li class="flex items-start gap-3.5 py-3.5 first:pt-3 last:pb-1">
-                      <span
-                        class="meta-mono w-7 shrink-0 pt-1 text-xl font-bold leading-none text-brand-blue"
-                        aria-hidden="true"
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <div class="min-w-0 flex-1">
-                        <a
-                          href={`/en/articles/${slug}`}
-                          class="block text-[0.95rem] font-bold leading-[1.4] text-ink transition-colors hover:text-brand-blue"
-                        >
-                          {article.data.title}
-                        </a>
-                        <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                          <span>{desk?.nameEn ?? article.data.kicker}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{article.data.readingMinutes} min read</span>
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })
-              }
-            </ol>
-          </div>
-
-          <!-- WhatsApp Channel / YouTube Follow Box -->
-          <div class="mt-6 border border-rule border-t-4 border-t-brand-blue bg-paper p-6">
-            <span class="en-kicker">Direct Channels</span>
-            <h2 class="en-headline-h3 mt-1.5 text-ink">Follow Log Studio</h2>
-            <p class="mt-2 text-sm leading-[1.65] text-ink-muted">
-              Receive verified breaking updates, parliamentary briefs, documentaries, and studio
-              podcasts straight from our official channels.
-            </p>
-
-            <div class="mt-4 flex flex-col gap-2.5">
-              <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
-              >
-                <span>Follow WhatsApp Channel</span>
-              </a>
-              <a
-                href={SITE.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-rule-strong bg-surface px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
-              >
-                <span>Subscribe on YouTube</span>
-              </a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Section 4: Featured Columns & Investigations -->
+    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms) -->
     <section
-      aria-labelledby="featured-columns-heading"
-      class="reveal-section editorial-container mt-12 border-t-2 border-rule-strong pt-8"
+      id="socials"
+      aria-labelledby="socials-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
     >
-      <div class="flex flex-wrap items-baseline justify-between gap-3 pb-6">
-        <div>
-          <span class="en-kicker">Editorial Columns &amp; Newsroom Reporting</span>
-          <h2 id="featured-columns-heading" class="en-headline-h1 mt-1 text-ink">
-            Featured Columns &amp; Investigations
-          </h2>
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
+          <div>
+            <span class="en-kicker block">CONNECTED DIGITAL REACH · 0{SOCIAL_HUB.length} PLATFORMS</span>
+            <h2 id="socials-heading" class="en-headline-h1 mt-2 text-ink">
+              Log Studio Official Social Media Network
+            </h2>
+          </div>
+          <span class="meta-mono text-ink-muted">
+            @LOGSTUDIOPK · VERIFIED CHANNELS
+          </span>
         </div>
-        <a
-          href="/en/topics/opinion"
-          class="text-sm font-bold text-brand-blue transition-colors hover:text-brand-navy"
-        >
-          All Opinion &amp; Analysis →
-        </a>
-      </div>
 
-      <div
-        class:list={[
-          'grid grid-cols-1 gap-6',
-          totalFeaturedCards >= 3
-            ? 'md:grid-cols-2 lg:grid-cols-3'
-            : 'md:grid-cols-2',
-        ]}
-      >
-        {
-          authorFeaturedColumns.map(({ author, article }) => {
-            const slug = getArticleSlug(article);
-            const desk = getDeskBySlug(article.data.desk);
-
-            return (
-              <article class="flex flex-col justify-between border border-rule bg-surface p-5 transition-colors hover:border-brand-blue">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            SOCIAL_HUB.map((item) => (
+              <article class="flex flex-col justify-between border border-rule bg-paper">
                 <div>
-                  <div class="flex items-center gap-3.5 border-b border-rule pb-4">
-                    <a
-                      href={`/en/authors/${author.slug}`}
-                      class="shrink-0 rounded-full focus-visible:outline-offset-2"
-                    >
-                      <img
-                        src={author.portrait}
-                        alt={author.nameEn}
-                        width="64"
-                        height="64"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-16 w-16 rounded-full border border-rule object-cover object-top"
-                      />
-                    </a>
-                    <div class="min-w-0">
-                      <a
-                        href={`/en/authors/${author.slug}`}
-                        class="block text-sm font-bold text-ink transition-colors hover:text-brand-blue"
-                      >
-                        {author.nameEn}
-                      </a>
-                      <p class="mt-0.5 text-xs leading-[1.4] text-ink-muted">{author.roleEn}</p>
+                  <div class={`h-1.5 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
+                  <div class="p-6">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
+                      <h3 class="en-headline-h3 text-ink">{item.platformEn}</h3>
+                      <span class="meta-mono font-bold text-brand-blue">{item.handle}</span>
                     </div>
-                  </div>
 
-                  <div class="mt-4">
-                    <span class="en-kicker">
-                      {article.data.desk === 'opinion'
-                        ? 'Opinion & Analysis'
-                        : `${desk?.nameEn ?? article.data.kicker} · Investigation`}
-                    </span>
-                    <h3 class="en-headline-h3 mt-1.5 text-ink">
-                      <a
-                        href={`/en/articles/${slug}`}
-                        class="transition-colors hover:text-brand-blue"
-                      >
-                        {article.data.title}
-                      </a>
-                    </h3>
-                    <p class="mt-2 line-clamp-2 text-xs leading-[1.65] text-ink-muted">
-                      “{author.quoteEn}”
-                    </p>
+                    <p class="mt-3 text-xs font-bold text-brand-navy">{item.formatEn}</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-ink-body">{item.descriptionEn}</p>
                   </div>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between border-t border-rule pt-3 text-xs text-ink-muted">
-                  <span>{formatEnglishDate(article.data.publishedAt)}</span>
+                <div class="border-t border-rule px-6 py-4">
                   <a
-                    href={`/en/articles/${slug}`}
-                    class="font-bold text-brand-blue hover:text-brand-navy"
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                   >
-                    Read dispatch →
+                    {item.ctaEn} ↗
                   </a>
                 </div>
               </article>
-            );
-          })
-        }
+            ))
+          }
+        </div>
+      </div>
+    </section>
 
-        {
-          leadershipSpotlightAuthors.map((leader) => (
-            <article class="flex flex-col justify-between border border-rule border-t-2 border-t-brand-blue bg-paper p-5 transition-colors hover:border-brand-blue">
-              <div>
-                <div class="flex items-center gap-3.5 border-b border-rule pb-4">
-                  <a
-                    href={`/en/authors/${leader.slug}`}
-                    class="shrink-0 rounded-full focus-visible:outline-offset-2"
-                  >
-                    <img
-                      src={leader.portrait}
-                      alt={leader.nameEn}
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-16 w-16 rounded-full border border-rule object-cover object-top"
-                    />
-                  </a>
-                  <div class="min-w-0">
-                    <a
-                      href={`/en/authors/${leader.slug}`}
-                      class="block text-sm font-bold text-ink transition-colors hover:text-brand-blue"
+    <!-- Section 5: Founding Leadership Scroll Showcase -->
+    <section
+      id="founders"
+      aria-labelledby="founders-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-6">
+          <div>
+            <span class="en-kicker block">
+              FOUNDING LEADERSHIP · 40-YEAR JOURNALISM JOURNEY SINCE 1986
+            </span>
+            <h2 id="founders-heading" class="en-headline-h1 mt-2 text-ink">
+              Managing Director Malik Nadeem Ashiq Awan &amp; Editor-in-Chief Tariq Usmani
+            </h2>
+            <p class="mt-3 max-w-[68ch] text-sm leading-[1.68] text-ink-muted sm:text-base">
+              Explore the institutional governance, four-decade editorial legacy from Weekly Log since 1986, and multimedia vision steering Log Studio from Al-Babar Centre, Islamabad.
+            </p>
+          </div>
+
+          <a
+            href="/en/about"
+            class="inline-flex min-h-10 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+          >
+            Full Charter &amp; About Us →
+          </a>
+        </div>
+
+        <FoundersShowcase lang="en" client:load />
+      </div>
+    </section>
+
+    <!-- Section 6A: University Practical Training Academy -->
+    <section
+      id="academy"
+      aria-labelledby="academy-heading"
+      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="bg-brand-navy px-3 py-1 text-xs font-bold text-white uppercase">
+                  {TRAINING_ACADEMY.badgeEn}
+                </span>
+                <span class="meta-mono text-brand-blue">
+                  UNIVERSITY MEDIA &amp; MASS COMMUNICATION
+                </span>
+              </div>
+
+              <h2 id="academy-heading" class="en-headline-h1 mt-4 text-ink">
+                {TRAINING_ACADEMY.titleEn}
+              </h2>
+
+              <p class="en-prose mt-4">{TRAINING_ACADEMY.summaryEn}</p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                >
+                  Apply for Internships &amp; Training
+                </a>
+                <span class="text-xs font-semibold text-ink-muted">
+                  Location: {SITE.hqEn}
+                </span>
+              </div>
+            </div>
+
+            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+                <h3 class="en-headline-h3 text-ink">Practical Training Tracks</h3>
+                <span class="meta-mono text-ink-muted">05 TRACKS</span>
+              </div>
+
+              <ul class="mt-4 divide-y divide-rule">
+                {
+                  TRAINING_ACADEMY.tracksEn.map((track, idx) => (
+                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
+                      <span class="flex items-center gap-3">
+                        <span class="meta-mono inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 font-bold text-brand-navy">
+                          {academyOrdinals[idx]}
+                        </span>
+                        <span>{track}</span>
+                      </span>
+                      <span class="meta-mono text-[11px] text-ink-muted">PRACTICAL</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6B: Eight Production & AI Media Divisions -->
+    <section
+      id="divisions"
+      aria-labelledby="divisions-heading"
+      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="meta-mono block font-bold tracking-wider text-brand-cyan uppercase">
+              MULTIMEDIA NETWORK · {SITE.fullNameEn.toUpperCase()}
+            </span>
+            <h2 id="divisions-heading" class="en-headline-h1 mt-2 text-white">
+              8 Media, Documentary, AI &amp; Digital Production Divisions
+            </h2>
+          </div>
+          <span class="meta-mono text-slate-400">
+            0{MEDIA_DIVISIONS.length} PRODUCTION DIVISIONS
+          </span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {
+            MEDIA_DIVISIONS.map((division) => (
+              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+                <div>
+                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
+                  <div class="p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="meta-mono text-xl font-bold text-brand-cyan">
+                        {division.numberEn}
+                      </span>
+                      <span class="meta-mono border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200 uppercase">
+                        {division.tagEn}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                      {division.titleEn}
+                    </h3>
+                    <p
+                      dir="rtl"
+                      class="mt-1 text-right text-xs font-medium text-slate-400"
+                      style="font-family: var(--font-urdu); letter-spacing: 0;"
                     >
-                      {leader.nameEn}
-                    </a>
-                    <p class="mt-0.5 text-xs leading-[1.4] text-ink-muted">{leader.roleEn}</p>
+                      {division.titleUr}
+                    </p>
+                    <p class="mt-3 text-sm leading-[1.65] text-slate-300">{division.summaryEn}</p>
                   </div>
                 </div>
 
-                <div class="mt-4">
-                  <span class="en-kicker">Institutional Leadership</span>
-                  <h3 class="en-headline-h3 mt-1.5 text-ink">
-                    <a
-                      href={`/en/authors/${leader.slug}`}
-                      class="transition-colors hover:text-brand-blue"
+                <div class="border-t border-slate-800 px-5 py-3">
+                  <span class="meta-mono text-[11px] text-slate-400">
+                    {division.id.toUpperCase()}
+                  </span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6C: Four Core Editorial Priorities -->
+    <section
+      id="priorities"
+      aria-labelledby="priorities-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
+          <div>
+            <span class="en-kicker block">MANDATE &amp; COVERAGE PRIORITIES</span>
+            <h2 id="priorities-heading" class="en-headline-h1 mt-2 text-ink">
+              Four Core Editorial Priorities
+            </h2>
+          </div>
+          <span class="meta-mono text-ink-muted">
+            0{EDITORIAL_PRIORITIES.length} EDITORIAL PILLARS
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+          {
+            EDITORIAL_PRIORITIES.map((priority, idx) => {
+              const borderClasses = [
+                idx < 2 ? 'border-b border-rule' : '',
+                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
+                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <article class={`p-6 sm:p-8 ${borderClasses}`}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="meta-mono text-2xl font-bold text-brand-blue">
+                        {priority.numberEn}
+                      </span>
+                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
+                        {priority.tagEn}
+                      </span>
+                    </div>
+                    <span
+                      dir="rtl"
+                      class="text-xs font-bold text-ink-muted"
+                      style="font-family: var(--font-urdu); letter-spacing: 0;"
                     >
-                      {leader.credentialEn}
+                      {priority.tagUr}
+                    </span>
+                  </div>
+                  <h3 class="en-headline-h2 mt-4 text-ink">{priority.titleEn}</h3>
+                  <p class="mt-3 max-w-[60ch] text-sm leading-[1.68] text-ink-body sm:text-base">
+                    {priority.summaryEn}
+                  </p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7A: Sibling Portal Banner (Log Digital News) -->
+    <section
+      aria-labelledby="log-digital-banner-heading"
+      class="reveal-section border-t-4 border-brand-cyan bg-dark py-12 text-white"
+    >
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center gap-4">
+              <img
+                src="/brand/gaff-v2/v2-01-broadcast-digital-dark.svg"
+                alt="Log Digital News Portal"
+                width="177"
+                height="88"
+                loading="lazy"
+                decoding="async"
+                class="h-11 w-auto"
+              />
+              <span class="meta-mono border border-slate-700 bg-dark-surface px-3 py-1 font-bold text-brand-cyan uppercase">
+                SIBLING NEWS PORTAL · 24/7 BREAKING NEWS &amp; COLUMNS
+              </span>
+            </div>
+
+            <h2 id="log-digital-banner-heading" class="en-headline-h1 mt-4 text-white">
+              Log Digital: Read 24/7 Verified Breaking News, Parliamentary Dispatches &amp; Columns
+            </h2>
+            <p class="mt-3 max-w-[68ch] text-base leading-[1.68] text-slate-300">
+              For continuous written coverage of Pakistan, economy, diplomacy, society, and senior editorial columns, visit our sibling Urdu &amp; English news portal{' '}
+              <strong class="text-white">Log Digital</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 lg:flex lg:justify-end">
+            <a
+              href={SITE.newsPortalUrlEn}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+            >
+              <span>Read News on Log Digital ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7B: Our Pledge & Islamabad Studio Contact -->
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <!-- Official Pledge Pull-Quote -->
+        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="en-kicker block">OUR PLEDGE</span>
+            <span class="meta-mono text-ink-muted">{SITE.fullNameEn.toUpperCase()}</span>
+          </div>
+          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-[1.65] text-ink sm:text-xl">
+            “{SITE.pledgeEn}”
+          </blockquote>
+        </div>
+
+        <div class="border-t-2 border-rule-strong pt-6">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-7">
+              <span class="en-kicker block">STUDIO HQ &amp; EDITORIAL DESK</span>
+              <h2 id="contact-heading" class="en-headline-h1 mt-2 text-ink">
+                Islamabad Headquarters &amp; Production Inquiries
+              </h2>
+              <p class="mt-4 max-w-[65ch] text-base leading-[1.68] text-ink-body">
+                Reach our Islamabad studio at Al-Babar Centre, F-8 Markaz for podcast guest bookings, investigative leads, documentary collaborations, university internships, or corporate media consultancy.
+              </p>
+
+              <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted uppercase">Headquarters</span>
+                  <p class="mt-2 text-sm font-bold text-ink">{SITE.hqEn}</p>
+                  <p
+                    dir="rtl"
+                    class="mt-1 text-right text-xs font-medium text-ink-muted"
+                    style="font-family: var(--font-urdu); letter-spacing: 0;"
+                  >
+                    {SITE.hqUr}
+                  </p>
+                </div>
+
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted uppercase">Studio &amp; Editorial Email</span>
+                  <div class="mt-2">
+                    <a
+                      href={`mailto:${SITE.editorialEmail}`}
+                      class="meta-mono text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                    >
+                      {SITE.editorialEmail}
                     </a>
-                  </h3>
-                  <p class="mt-2 line-clamp-3 text-xs leading-[1.65] text-ink-muted">
-                    “{leader.quoteEn}”
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                    Press releases, podcast inquiries, and public corrections
                   </p>
                 </div>
               </div>
+            </div>
 
-              <div class="mt-4 flex items-center justify-between border-t border-rule pt-3 text-xs text-ink-muted">
+            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+              <span class="en-kicker block">PRESS &amp; INTERNSHIP DESK</span>
+              <h3 class="en-headline-h3 mt-1.5 border-b border-rule pb-3 text-ink">
+                Internships, Documentary Partnerships &amp; Press
+              </h3>
+              <p class="mt-3 text-sm leading-[1.65] text-ink-body">
+                University mass-communication students, researchers, cultural partners, and corporate teams can send pitches, resumes, or press briefs directly to our Islamabad desk.
+              </p>
+
+              <div class="mt-5 space-y-3">
                 <a
-                  href="/en/about#founders"
-                  class="font-semibold text-ink-muted hover:text-brand-blue"
+                  href={`mailto:${SITE.editorialEmail}?subject=${encodeURIComponent('Studio / Internship Inquiry — Log Studio')}`}
+                  class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                 >
-                  About Leadership
+                  Email Press or Internship Desk
                 </a>
                 <a
-                  href={`/en/authors/${leader.slug}`}
-                  class="font-bold text-brand-blue hover:text-brand-navy"
+                  href="/en/about"
+                  class="inline-flex min-h-11 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
                 >
-                  Leadership profile →
+                  Read Full Charter &amp; About Us →
                 </a>
               </div>
-            </article>
-          ))
-        }
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
   </main>

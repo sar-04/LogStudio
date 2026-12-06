@@ -105,9 +105,11 @@ export const SITE = {
   hqEn: 'Al-Babar Centre, F-8 Markaz, Islamabad',
   cityUr: 'اسلام آباد',
   cityEn: 'Islamabad',
-  taglineUr: 'جدید صحافت، تحقیق اور ڈیجیٹل میڈیا کا ایک انقلابی عہد — اسلام آباد',
+  newsPortalUrl: 'https://logdigital-xi.vercel.app',
+  newsPortalUrlEn: 'https://logdigital-xi.vercel.app/en',
+  taglineUr: 'جدید صحافت، تحقیق، پوڈکاسٹس اور ڈیجیٹل میڈیا پروڈکشن ہاؤس — اسلام آباد',
   taglineEn:
-    'A New Era of Investigative Journalism, Digital Broadcasting & Media — Islamabad',
+    'Media House, Podcasts, Documentaries & AI Cultural Production — Islamabad',
   shortThesisUr:
     'لوگ سٹوڈیو اور لوگ ڈیجیٹل، البابر سنٹر ایف ایٹ مرکز اسلام آباد میں قائم ایک جدید ملٹی میڈیا اور نیوز نیٹ ورک ہے، جو منیجنگ ڈائریکٹر ملک ندیم عاشق اعوان کی انتظامی قیادت اور ہفت روزہ "لوگ" کے ایڈیٹر انچیف طارق عثمانی کے چالیس سالہ صحافتی ویژن کے تحت معیاری، غیر جانبدار اور تحقیقاتی صحافت پیش کرتا ہے۔',
   shortThesisEn:

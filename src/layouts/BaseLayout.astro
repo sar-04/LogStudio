@@ -11,12 +11,10 @@ interface Props {
   alternateUrl?: string;
   customHeader?: boolean;
   currentPath?: string;
-  ogType?: 'website' | 'article';
+  ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
   publishedTime?: string;
   authorName?: string;
-  breakingHeadline?: string;
-  breakingSlug?: string;
 }
 
 const {
@@ -30,8 +28,6 @@ const {
   ogImage,
   publishedTime,
   authorName,
-  breakingHeadline,
-  breakingSlug,
 } = Astro.props;
 
 const isEn = lang === 'en';
@@ -53,48 +49,81 @@ const isSiteHomeTitle =
 
 const fullTitle = isSiteHomeTitle
   ? isEn
-    ? `${SITE.fullNameEn} — ${SITE.taglineEn}`
-    : `${SITE.fullNameUr} (${SITE.nameEn}) — ${SITE.taglineUr}`
+    ? `${SITE.nameEn} — ${SITE.taglineEn}`
+    : `${SITE.nameUr} (${SITE.nameEn}) — ${SITE.taglineUr}`
   : isEn
     ? `${title} | ${SITE.nameEn}`
     : `${title} | ${SITE.nameUr}`;
 
 const resolvedOgImage = ogImage ? new URL(ogImage, siteBase).toString() : undefined;
-const rssHref = isEn ? '/en/rss.xml' : '/rss.xml';
-const rssTitle = isEn
-  ? `${SITE.fullNameEn} RSS`
-  : `${SITE.fullNameUr} (${SITE.nameEn}) RSS`;
+
+const sameAsLinks = [
+  SITE.youtubeUrl,
+  SITE.xUrl,
+  SITE.facebookUrl,
+  SITE.instagramUrl,
+  SITE.tiktokUrl,
+  SITE.newsPortalUrl,
+];
+
+const orgStructuredData = {
+  '@type': ['MediaOrganization', 'Organization'],
+  name: isEn ? SITE.nameEn : `${SITE.nameUr} (${SITE.nameEn})`,
+  url: String(siteBase),
+  email: SITE.editorialEmail,
+  sameAs: sameAsLinks,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.hqEn,
+    addressLocality: 'Islamabad',
+    addressCountry: 'PK',
+  },
+};
+
+const isProfilePage =
+  ogType === 'profile' ||
+  currentPath.startsWith('/authors/') ||
+  currentPath.startsWith('/en/authors/');
 
 const structuredData =
-  ogType === 'article'
+  isProfilePage
     ? {
         '@context': 'https://schema.org',
-        '@type': 'NewsArticle',
-        headline: title,
+        '@type': 'ProfilePage',
+        name: title,
         description: resolvedDescription,
         inLanguage: lang,
-        datePublished: publishedTime,
-        author: authorName ? [{ '@type': 'Person', name: authorName }] : undefined,
-        publisher: {
-          '@type': 'NewsMediaOrganization',
-          name: isEn ? SITE.fullNameEn : `${SITE.fullNameUr} (${SITE.nameEn})`,
-          url: String(siteBase),
-        },
+        url: canonicalUrl,
+        mainEntity: authorName
+          ? {
+              '@type': 'Person',
+              name: authorName,
+              worksFor: {
+                '@type': 'MediaOrganization',
+                name: isEn ? SITE.nameEn : `${SITE.nameUr} (${SITE.nameEn})`,
+                url: String(siteBase),
+              },
+            }
+          : undefined,
+        publisher: orgStructuredData,
       }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'NewsMediaOrganization',
-        name: isEn ? SITE.fullNameEn : `${SITE.fullNameUr} (${SITE.nameEn})`,
-        description: isEn ? SITE.shortThesisEn : SITE.shortThesisUr,
-        inLanguage: lang,
-        url: String(siteBase),
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: SITE.hqEn,
-          addressLocality: 'Islamabad',
-          addressCountry: 'PK',
-        },
-      };
+    : ogType === 'article'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: title,
+          description: resolvedDescription,
+          inLanguage: lang,
+          datePublished: publishedTime,
+          author: authorName ? [{ '@type': 'Person', name: authorName }] : undefined,
+          publisher: orgStructuredData,
+        }
+      : {
+          '@context': 'https://schema.org',
+          ...orgStructuredData,
+          description: isEn ? SITE.shortThesisEn : SITE.shortThesisUr,
+          inLanguage: lang,
+        };
 ---
 
 <!doctype html>
@@ -108,7 +137,6 @@ const structuredData =
     <link rel="alternate" hreflang="ur" href={urAlternateHref} />
     <link rel="alternate" hreflang="en" href={enAlternateHref} />
     <link rel="icon" type="image/svg+xml" href="/brand/concepts/concept-3-bleed-bug.svg" />
-    <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssHref} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,8 +172,6 @@ const structuredData =
           lang={lang}
           alternateUrl={alternateUrl}
           currentPath={currentPath}
-          breakingHeadline={breakingHeadline}
-          breakingSlug={breakingSlug}
         />
       )
     }

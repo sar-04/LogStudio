@@ -1,54 +1,79 @@
 ---
-import { DESKS, SITE, type Lang } from '../../data/site';
-import { getArticleSlug, getArticlesByLang } from '../../utils/articles';
+import { SITE, type Lang } from '../../data/site';
 
 interface Props {
   lang?: Lang;
   alternateUrl?: string;
   currentPath?: string;
-  breakingHeadline?: string;
-  breakingSlug?: string;
 }
 
 const {
   lang = 'ur',
   alternateUrl,
   currentPath = '',
-  breakingHeadline: propBreakingHeadline,
-  breakingSlug: propBreakingSlug,
 } = Astro.props;
 
 const isEn = lang === 'en';
 const prefix = isEn ? '/en' : '';
 const homeUrl = isEn ? '/en' : '/';
 const switchHref = alternateUrl ?? (isEn ? '/' : '/en');
+const newsPortalHref = isEn ? SITE.newsPortalUrlEn : SITE.newsPortalUrl;
 
-let breakingHeadline = propBreakingHeadline;
-let breakingSlug = propBreakingSlug;
-
-if (!breakingHeadline) {
-  try {
-    const articles = await getArticlesByLang(lang);
-    const breakingEntry = articles.find((entry) => entry.data.isBreaking);
-    if (breakingEntry) {
-      breakingHeadline = breakingEntry.data.title;
-      breakingSlug = getArticleSlug(breakingEntry);
-    }
-  } catch {
-    // Gracefully skip breaking bar if collection is unavailable
-  }
-}
-
-const editionDateLabel = isEn
-  ? 'Islamabad · Friday, 27 November 2026'
-  : 'اسلام آباد · جمعہ، 27 نومبر 2026';
+const editionLabel = isEn
+  ? 'Islamabad · Log Studio Media House'
+  : 'اسلام آباد · لوگ سٹوڈیو میڈیا نیٹ ورک';
 
 const isHomeActive = isEn
   ? currentPath === '/en' || currentPath === '/en/'
   : currentPath === '/';
 
-const searchPath = `${prefix}/search`;
 const aboutPath = `${prefix}/about`;
+const contactHref = `${homeUrl}#contact`;
+
+const navLinks = [
+  {
+    href: homeUrl,
+    labelEn: 'Home',
+    labelUr: 'صفحہ اول',
+    isActive: isHomeActive,
+  },
+  {
+    href: `${homeUrl}#podcasts`,
+    labelEn: 'Podcasts',
+    labelUr: 'پوڈکاسٹس',
+    isActive: false,
+  },
+  {
+    href: `${homeUrl}#youtube`,
+    labelEn: 'YouTube',
+    labelUr: 'یوٹیوب',
+    isActive: false,
+  },
+  {
+    href: `${homeUrl}#socials`,
+    labelEn: 'Socials',
+    labelUr: 'سوشل نیٹ ورک',
+    isActive: false,
+  },
+  {
+    href: `${homeUrl}#founders`,
+    labelEn: 'Founders',
+    labelUr: 'بانیان',
+    isActive: false,
+  },
+  {
+    href: `${homeUrl}#academy`,
+    labelEn: 'Academy',
+    labelUr: 'تربیت گاہ',
+    isActive: false,
+  },
+  {
+    href: `${homeUrl}#divisions`,
+    labelEn: 'Divisions',
+    labelUr: 'شعبہ جات',
+    isActive: false,
+  },
+] as const;
 ---
 
 <header class="border-b border-rule bg-paper">
@@ -57,10 +82,10 @@ const aboutPath = `${prefix}/about`;
     <div class="editorial-container flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-medium text-ink">
         <span class="inline-block h-2 w-2 rounded-full bg-brand-blue" aria-hidden="true"></span>
-        <span>{editionDateLabel}</span>
+        <span>{editionLabel}</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
         <!-- Bilingual Edition Switcher -->
         <div
           dir="ltr"
@@ -112,15 +137,6 @@ const aboutPath = `${prefix}/about`;
         </div>
 
         <a
-          href={SITE.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
-        >
-          <span>{isEn ? 'WhatsApp' : 'واٹس ایپ چینل'}</span>
-        </a>
-        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
-        <a
           href={SITE.youtubeUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -130,32 +146,21 @@ const aboutPath = `${prefix}/about`;
         </a>
         <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
         <a
-          href={searchPath}
-          aria-label={isEn ? 'Search articles' : 'خبروں میں تلاش کریں'}
-          aria-current={currentPath.startsWith(searchPath) ? 'page' : undefined}
-          class:list={[
-            'inline-flex min-h-8 items-center gap-1.5 px-1.5 transition-colors',
-            currentPath.startsWith(searchPath)
-              ? 'font-bold text-brand-blue'
-              : 'text-ink hover:text-brand-blue',
-          ]}
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden min-h-8 items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-blue sm:inline-flex"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <span>{isEn ? 'Search' : 'تلاش'}</span>
+          <span>{isEn ? 'WhatsApp' : 'واٹس ایپ'}</span>
+        </a>
+        <span class="hidden text-slate-300 sm:inline" aria-hidden="true">|</span>
+        <a
+          href={newsPortalHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-7 items-center gap-1.5 rounded-sm border border-brand-blue/30 bg-brand-soft px-2.5 py-1 font-bold text-brand-navy transition-colors hover:bg-brand-blue hover:text-white"
+        >
+          <span>{isEn ? 'Log Digital News ↗' : 'لوگ ڈیجیٹل نیوز پورٹل ↗'}</span>
         </a>
       </div>
     </div>
@@ -166,12 +171,12 @@ const aboutPath = `${prefix}/about`;
     <div class="flex items-center gap-4">
       <a
         href={homeUrl}
-        aria-label={isEn ? `${SITE.fullNameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
+        aria-label={isEn ? `${SITE.nameEn} — Home` : `${SITE.nameUr} — صفحہ اول`}
         class="inline-flex shrink-0 items-center gap-3 focus-visible:outline-offset-4"
       >
         <img
           src="/brand/gaff-v2/v2-01-broadcast-studio.svg"
-          alt={isEn ? SITE.fullNameEn : `${SITE.nameUr} (${SITE.nameEn})`}
+          alt={isEn ? SITE.nameEn : `${SITE.nameUr} (${SITE.nameEn})`}
           width="121"
           height="60"
           class="h-12 w-auto sm:h-14"
@@ -181,58 +186,49 @@ const aboutPath = `${prefix}/about`;
       </a>
     </div>
 
-    <!-- Desktop Desk Navigation -->
+    <!-- Desktop Studio Navigation -->
     <nav
-      aria-label={isEn ? 'Primary news desks' : 'خبروں کے مرکزی شعبہ جات'}
-      class="hidden items-center gap-1 lg:flex xl:gap-2"
+      aria-label={isEn ? 'Studio showcase navigation' : 'لوگ سٹوڈیو نیویگیشن'}
+      class="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
     >
-      <a
-        href={homeUrl}
-        aria-current={isHomeActive ? 'page' : undefined}
-        class:list={[
-          'whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors',
-          isHomeActive
-            ? 'border-b-2 border-brand-blue text-brand-blue'
-            : 'text-ink hover:text-brand-blue',
-        ]}
-      >
-        {isEn ? 'Home' : 'صفحہ اول'}
-      </a>
       {
-        DESKS.map((desk) => {
-          const deskHref = `${prefix}/topics/${desk.slug}`;
-          const active = currentPath.startsWith(deskHref);
-          return (
-            <a
-              href={deskHref}
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'whitespace-nowrap px-2.5 py-2 text-sm font-semibold transition-colors',
-                active
-                  ? 'border-b-2 border-brand-blue text-brand-blue'
-                  : 'text-ink hover:text-brand-blue',
-              ]}
-            >
-              {isEn ? desk.nameEn : desk.nameUr}
-            </a>
-          );
-        })
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.isActive ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap px-2 py-2 text-sm font-semibold transition-colors xl:px-2.5',
+              item.isActive
+                ? 'border-b-2 border-brand-blue text-brand-blue'
+                : 'text-ink hover:text-brand-blue',
+            ]}
+          >
+            {isEn ? item.labelEn : item.labelUr}
+          </a>
+        ))
       }
     </nav>
 
-    <!-- Primary CTA + Mobile Toggle -->
-    <div class="flex items-center gap-2 sm:gap-3">
+    <!-- Primary CTA + Secondary About Link + Mobile Toggle -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
       <a
         href={aboutPath}
         aria-current={currentPath.startsWith(aboutPath) ? 'page' : undefined}
         class:list={[
-          'inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm px-3 py-2 text-xs font-bold transition-colors sm:px-4 sm:text-sm',
+          'hidden min-h-10 items-center justify-center whitespace-nowrap rounded-sm border px-3 py-2 text-xs font-bold transition-colors sm:inline-flex xl:text-sm',
           currentPath.startsWith(aboutPath)
-            ? 'bg-brand-navy text-white ring-2 ring-brand-cyan ring-offset-1'
-            : 'bg-brand-blue text-white hover:bg-brand-navy',
+            ? 'border-brand-blue bg-brand-soft text-brand-navy'
+            : 'border-rule bg-surface text-ink hover:border-brand-blue hover:text-brand-blue',
         ]}
       >
-        {isEn ? 'About Log Studio' : 'لوگ سٹوڈیو کیا ہے؟'}
+        {isEn ? 'Charter' : 'تعارف و منشور'}
+      </a>
+
+      <a
+        href={contactHref}
+        class="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-sm bg-brand-blue px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-brand-navy sm:px-4 sm:text-sm"
+      >
+        {isEn ? 'Contact & Academy' : 'رابطہ / انٹرن شپ'}
       </a>
 
       <button
@@ -337,87 +333,68 @@ const aboutPath = `${prefix}/about`;
         </div>
       </div>
 
-      <a
-        href={homeUrl}
-        aria-current={isHomeActive ? 'page' : undefined}
-        class:list={[
-          'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
-          isHomeActive ? 'text-brand-blue' : 'text-ink',
-        ]}
-      >
-        <span>{isEn ? 'Home' : 'صفحہ اول'}</span>
-        <span class="text-xs text-ink-muted" style={isEn ? 'font-family: var(--font-urdu);' : undefined}>
-          {isEn ? 'صفحہ اول' : 'Home'}
-        </span>
-      </a>
       {
-        DESKS.map((desk) => {
-          const deskHref = `${prefix}/topics/${desk.slug}`;
-          const active = currentPath.startsWith(deskHref);
-          return (
-            <a
-              href={deskHref}
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
-                active ? 'text-brand-blue' : 'text-ink',
-              ]}
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.isActive ? 'page' : undefined}
+            class:list={[
+              'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
+              item.isActive ? 'text-brand-blue' : 'text-ink',
+            ]}
+          >
+            <span>{isEn ? item.labelEn : item.labelUr}</span>
+            <span
+              class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
+              style={isEn ? 'font-family: var(--font-urdu);' : undefined}
             >
-              <span>{isEn ? desk.nameEn : desk.nameUr}</span>
-              <span
-                class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
-                style={isEn ? 'font-family: var(--font-urdu);' : undefined}
-              >
-                {isEn ? desk.nameUr : desk.nameEn}
-              </span>
-            </a>
-          );
-        })
+              {isEn ? item.labelUr : item.labelEn}
+            </span>
+          </a>
+        ))
       }
+
       <a
-        href={searchPath}
-        aria-current={currentPath.startsWith(searchPath) ? 'page' : undefined}
+        href={aboutPath}
+        aria-current={currentPath.startsWith(aboutPath) ? 'page' : undefined}
         class:list={[
           'flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold',
-          currentPath.startsWith(searchPath) ? 'text-brand-blue' : 'text-ink',
+          currentPath.startsWith(aboutPath) ? 'text-brand-blue' : 'text-ink',
         ]}
       >
-        <span>{isEn ? 'Search Archives' : 'خبروں میں تلاش کریں'}</span>
+        <span>{isEn ? 'Charter & Story' : 'تعارف اور منشور'}</span>
         <span
           class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
           style={isEn ? 'font-family: var(--font-urdu);' : undefined}
         >
-          {isEn ? 'تلاش' : 'Search'}
+          {isEn ? 'تعارف' : 'Charter'}
         </span>
+      </a>
+
+      <a
+        href={contactHref}
+        class="flex min-h-11 items-center justify-between py-2.5 text-sm font-semibold text-ink"
+      >
+        <span>{isEn ? 'Contact & Academy' : 'رابطہ / انٹرن شپ'}</span>
+        <span
+          class={isEn ? 'text-xs text-ink-muted' : 'latin-sans text-xs text-ink-muted'}
+          style={isEn ? 'font-family: var(--font-urdu);' : undefined}
+        >
+          {isEn ? 'رابطہ' : 'Contact'}
+        </span>
+      </a>
+
+      <a
+        href={newsPortalHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-11 items-center justify-between py-2.5 text-sm font-bold text-brand-blue"
+      >
+        <span>{isEn ? 'Log Digital News ↗' : 'لوگ ڈیجیٹل نیوز پورٹل ↗'}</span>
+        <span class="latin-sans text-xs text-ink-muted">logdigital-xi.vercel.app</span>
       </a>
     </div>
   </nav>
-
-  <!-- Conditional Breaking News Bar -->
-  {
-    breakingHeadline && (
-      <div class="border-t border-brand-navy bg-brand-navy text-white">
-        <div class="editorial-container flex items-center gap-3 py-2.5">
-          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-brand-cyan px-2.5 py-0.5 text-xs font-bold text-ink">
-            <span class="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
-            {isEn ? 'BREAKING' : 'اہم خبر'}
-          </span>
-          {breakingSlug ? (
-            <a
-              href={`${prefix}/articles/${breakingSlug}`}
-              class="min-w-0 truncate text-sm font-semibold text-white underline-offset-4 hover:text-brand-cyan hover:underline"
-            >
-              {breakingHeadline}
-            </a>
-          ) : (
-            <span class="min-w-0 truncate text-sm font-semibold text-white">
-              {breakingHeadline}
-            </span>
-          )}
-        </div>
-      </div>
-    )
-  }
 </header>
 
 <script is:inline>
@@ -432,14 +409,21 @@ const aboutPath = `${prefix}/about`;
     const openLabel = toggle.getAttribute('data-open-label') || 'Open menu';
     const closeLabel = toggle.getAttribute('data-close-label') || 'Close menu';
 
+    const setDrawerState = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+      drawer.classList.toggle('hidden', !open);
+      openIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+    };
+
     toggle.addEventListener('click', () => {
       const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
-      const next = !isExpanded;
-      toggle.setAttribute('aria-expanded', String(next));
-      toggle.setAttribute('aria-label', next ? closeLabel : openLabel);
-      drawer.classList.toggle('hidden', !next);
-      openIcon?.classList.toggle('hidden', next);
-      closeIcon?.classList.toggle('hidden', !next);
+      setDrawerState(!isExpanded);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerState(false));
     });
   })();
 </script>

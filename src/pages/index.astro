@@ -1,82 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AUTHORS, SITE } from '../data/site';
+import { FoundersShowcase } from '../components/about/FoundersShowcase';
+import { PodcastShowcase } from '../components/studio/PodcastShowcase';
 import {
-  formatUrduDate,
-  formatUrduTime,
-  getArticlesByLang,
-  getArticleSlug,
-  getAuthorBySlug,
-  getDeskBySlug,
-  toUrduDigits,
-  type ArticleEntry,
-} from '../utils/articles';
+  EDITORIAL_PRIORITIES,
+  MEDIA_DIVISIONS,
+  SITE,
+  TRAINING_ACADEMY,
+} from '../data/site';
+import { SOCIAL_HUB, STUDIO_STATS, YOUTUBE_SHOWS } from '../data/studio';
 
-const allArticles = await getArticlesByLang('ur');
+const academyOrdinals = ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵'] as const;
 
-// 1. Hero selection: 1 lead + 3 sub-leads
-const leadArticle =
-  allArticles.find((article) => article.data.featuredSlot === 'lead') ?? allArticles[0];
+const accentBarClass = {
+  cyan: 'bg-brand-cyan',
+  blue: 'bg-brand-blue',
+  navy: 'bg-brand-navy',
+} as const;
 
-const explicitSubleads = allArticles.filter(
-  (article) => article.id !== leadArticle?.id && article.data.featuredSlot === 'sublead',
-);
-
-const fallbackSubleads = allArticles.filter(
-  (article) =>
-    article.id !== leadArticle?.id && !explicitSubleads.some((item) => item.id === article.id),
-);
-
-const subleadArticles = [...explicitSubleads, ...fallbackSubleads].slice(0, 3);
-
-// 2. Desks grid: 4 core news desks (Pakistan, Economy, World, Society)
-const homeDeskSlugs = ['pakistan', 'economy', 'world', 'society'] as const;
-const deskSections = homeDeskSlugs
-  .map((slug) => {
-    const desk = getDeskBySlug(slug);
-    if (!desk) return null;
-    const stories = allArticles.filter((article) => article.data.desk === slug);
-    return { desk, stories };
-  })
-  .filter((section): section is NonNullable<typeof section> => section !== null);
-
-// 3. Most Read (مقبول ترین): top 5 stories
-const mostReadArticles = allArticles.slice(0, 5);
-
-// 4. Investigative Reports, Opinion & Columns: symmetrical 3-card strip from real AUTHORS
-const opinionFirst = allArticles.filter((article) => article.data.desk === 'opinion');
-const authorSpotlights = AUTHORS.map((author) => {
-  const opinionMatch = opinionFirst.find((article) => article.data.authorSlug === author.slug);
-  const latestMatch = allArticles.find((article) => article.data.authorSlug === author.slug);
-  const article: ArticleEntry | undefined = opinionMatch ?? latestMatch;
-  return { author, article };
-});
-
-const leadAuthor = leadArticle ? getAuthorBySlug(leadArticle.data.authorSlug) : undefined;
-const leadDesk = leadArticle ? getDeskBySlug(leadArticle.data.desk) : undefined;
-
-const showcaseHighlights = [
-  {
-    number: '۰۱',
-    label: 'مرکزی دفتر و قیادت',
-    title: SITE.hqUr,
-    summary:
-      'منیجنگ ڈائریکٹر ملک ندیم عاشق اعوان اور ہفت روزہ "لوگ" کے ایڈیٹر انچیف طارق عثمانی کی قیادت۔',
-  },
-  {
-    number: '۰۲',
-    label: 'عملی تربیت گاہ',
-    title: 'یونیورسٹی طلبہ کی تربیت',
-    summary:
-      'ملک بھر کی یونیورسٹیوں کے میڈیا و ماس کمیونیکیشن طلبہ کے لیے ڈیجیٹل جرنلزم، سٹوڈیو پروڈکشن اور اے آئی ٹولز کی عملی تربیت۔',
-  },
-  {
-    number: '۰۳',
-    label: 'آٹھ تخلیقی شعبہ جات',
-    title: 'تحقیق، دستاویزی فلمیں و اے آئی',
-    summary:
-      'تحقیقاتی صحافت، دستاویزی فلمیں، اے آئی اصلاحی سیریلز و ثقافتی فلمیں، براڈکاسٹنگ، پوڈکاسٹس اور سوشل میڈیا نیٹ ورک۔',
-  },
+const heroAnchorPills = [
+  { href: '#podcasts', label: 'پوڈکاسٹس' },
+  { href: '#youtube', label: 'یوٹیوب شوز' },
+  { href: '#socials', label: 'سوشل نیٹ ورک' },
+  { href: '#founders', label: 'قیادت و بانیان' },
 ] as const;
 ---
 
@@ -86,568 +32,631 @@ const showcaseHighlights = [
   lang="ur"
   alternateUrl="/en"
   currentPath="/"
+  ogImage="/images/news/news_broadcast_room.jpg"
 >
   <main id="main-content">
-    <!-- Section 1: Above-the-Fold Hero News Grid (BBC Urdu / UrduNews RTL Split) -->
-    {
-      leadArticle && (
-        <section
-          aria-label="صفحہ اول کی اہم خبریں"
-          class="editorial-container border-b border-rule pt-6 pb-8 sm:pt-8 sm:pb-10"
-        >
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <!-- Main Lead Story (8 cols) -->
-            <article class="lg:col-span-8">
+    <!-- Section 1: Flagship Studio Hero (Immediately visible above the fold — no .reveal-section) -->
+    <section
+      id="studio-hero"
+      aria-labelledby="studio-hero-heading"
+      class="scroll-mt-6 border-b border-rule bg-paper pt-8 pb-12 sm:pt-10 sm:pb-14"
+    >
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <!-- Start 7 cols: Brand Identity, Thesis, Primary CTAs & 3-Column Metric Strip -->
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-3 border-t-2 border-rule-strong pt-4">
+              <span class="inline-block h-2 w-2 bg-brand-blue" aria-hidden="true"></span>
+              <span class="urdu-kicker">
+                لوگ سٹوڈیو · البابر سنٹر، ایف ایٹ مرکز، اسلام آباد
+              </span>
+            </div>
+
+            <h1 id="studio-hero-heading" class="urdu-headline-hero mt-4 text-ink">
+              اسلام آباد کا ملٹی میڈیا براڈکاسٹ ہاؤس، پوڈکاسٹ سٹوڈیو، دستاویزی سنیما اور اے آئی پروڈکشن مرکز
+            </h1>
+
+            <p class="mt-4 max-w-[66ch] text-base leading-[1.85] text-ink-body sm:text-[1.0625rem]">
+              {SITE.shortThesisUr}
+            </p>
+
+            <!-- Primary Actions -->
+            <div class="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href={`/articles/${getArticleSlug(leadArticle)}`}
-                class="group block overflow-hidden bg-surface"
+                href="#podcasts"
+                class="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
               >
+                <span>تازہ ترین پوڈکاسٹ دیکھیں</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#youtube"
+                class="inline-flex min-h-11 items-center justify-center gap-2 border border-rule-strong bg-surface px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+              >
+                <span>یوٹیوب و سوشل نیٹ ورک</span>
+              </a>
+              <a
+                href={SITE.newsPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-2 border border-brand-blue/35 bg-brand-soft px-4 py-2.5 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:bg-brand-blue hover:text-white"
+              >
+                <span>لوگ ڈیجیٹل نیوز پورٹل ↗</span>
+              </a>
+            </div>
+
+            <!-- 3-Column Hairline Metric Strip -->
+            <dl class="mt-8 grid grid-cols-1 divide-y divide-rule border-y border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {
+                STUDIO_STATS.map((stat) => (
+                  <div class="py-4 sm:px-5 sm:first:ps-0 sm:last:pe-0">
+                    <dt class="text-xs font-semibold leading-[1.6] text-ink-muted">
+                      {stat.labelUr}
+                    </dt>
+                    <dd
+                      class="mt-1 text-3xl font-bold leading-none text-brand-blue"
+                      dir={/^\d+$/.test(stat.numberUr) ? 'ltr' : undefined}
+                    >
+                      {stat.numberUr}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <!-- End 5 cols: Documentary Broadcast Studio Frame + Quick Anchor Pills -->
+          <div class="lg:col-span-5">
+            <figure class="border border-rule bg-dark">
+              <div class="aspect-video w-full overflow-hidden bg-dark">
                 <img
-                  src={leadArticle.data.heroImage}
-                  alt={leadArticle.data.heroCaption || leadArticle.data.title}
+                  src="/images/news/news_broadcast_room.jpg"
+                  alt="البابر سنٹر، ایف ایٹ مرکز اسلام آباد میں لوگ سٹوڈیو کا مرکزی براڈکاسٹ اور پوڈکاسٹ سٹوڈیو"
                   width="1280"
                   height="720"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
-                  class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  class="h-full w-full object-cover"
                 />
-              </a>
-
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                {leadArticle.data.isBreaking && (
-                  <span class="inline-flex items-center gap-1 rounded-xs bg-brand-navy px-2 py-0.5 text-xs font-bold text-white">
-                    اہم خبر
+              </div>
+              <figcaption class="border-t-2 border-brand-cyan bg-dark px-4 py-3.5 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-brand-cyan">
+                    اسٹوڈیو ہیڈ کوارٹر · {SITE.cityUr}
                   </span>
-                )}
-                <a
-                  href={`/topics/${leadArticle.data.desk}`}
-                  class="urdu-kicker hover:text-brand-navy"
-                >
-                  {leadDesk ? `${leadDesk.nameUr} · ${leadArticle.data.kicker}` : leadArticle.data.kicker}
-                </a>
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span class="text-xs font-medium text-ink-muted">
-                  {toUrduDigits(leadArticle.data.readingMinutes)} منٹ مطالعہ
-                </span>
-              </div>
+                  <span class="meta-mono latin-sans text-slate-300">
+                    4K BROADCAST &amp; PODCAST LAB
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs leading-[1.75] text-slate-200 sm:text-sm">
+                  {SITE.hqUr} — تحقیقاتی صحافت، 4K پوڈکاسٹس، دستاویزی سنیما، اے آئی اصلاحی سیریلز اور یونیورسٹی میڈیا تربیت گاہ۔
+                </p>
+              </figcaption>
+            </figure>
 
-              <h1 class="urdu-headline-hero mt-2.5 text-ink">
-                <a
-                  href={`/articles/${getArticleSlug(leadArticle)}`}
-                  class="transition-colors hover:text-brand-blue"
-                >
-                  {leadArticle.data.title}
-                </a>
-              </h1>
-
-              <p class="mt-3 line-clamp-2 max-w-3xl text-base leading-[1.85] text-ink-body sm:text-[1.0625rem]">
-                {leadArticle.data.summary}
-              </p>
-
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rule pt-3 text-xs text-ink-muted sm:text-sm">
-                {leadAuthor && (
-                  <a
-                    href={`/authors/${leadAuthor.slug}`}
-                    class="font-bold text-ink transition-colors hover:text-brand-blue"
-                  >
-                    {leadAuthor.nameUr}
-                  </a>
-                )}
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span>{formatUrduDate(leadArticle.data.publishedAt)}</span>
-                <span class="text-slate-300" aria-hidden="true">
-                  ·
-                </span>
-                <span class="meta-mono text-ink-muted" dir="ltr">
-                  {formatUrduTime(leadArticle.data.publishedAt)}
-                </span>
-              </div>
-            </article>
-
-            <!-- Stacked Sub-Leads Rail (4 cols) -->
-            <aside
-              aria-label="تازہ ترین اہم خبریں"
-              class="lg:col-span-4 lg:border-s lg:border-rule lg:ps-7"
+            <!-- Quick Section Jump Pills -->
+            <nav
+              aria-label="سٹوڈیو کے اہم حصے"
+              class="mt-4 flex flex-wrap items-center gap-2 border border-rule bg-surface p-3"
             >
-              <div class="flex items-center justify-between border-t-2 border-rule-strong pt-2.5 pb-3">
-                <h2 class="text-base font-bold text-ink">تازہ ترین و نمایاں</h2>
-                <span class="text-xs font-bold text-brand-blue">اسلام آباد ڈیسک</span>
-              </div>
-
-              <div class="divide-y divide-rule">
-                {subleadArticles.map((article) => {
-                  const desk = getDeskBySlug(article.data.desk);
-                  const author = getAuthorBySlug(article.data.authorSlug);
-                  const slug = getArticleSlug(article);
-
-                  return (
-                    <article class="group py-4 first:pt-2 last:pb-0">
-                      <div class="flex items-start gap-3.5">
-                        <a
-                          href={`/articles/${slug}`}
-                          class="w-28 shrink-0 overflow-hidden bg-surface sm:w-32"
-                          tabindex="-1"
-                          aria-hidden="true"
-                        >
-                          <img
-                            src={article.data.heroImage}
-                            alt=""
-                            width="320"
-                            height="180"
-                            loading="eager"
-                            decoding="async"
-                            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </a>
-
-                        <div class="min-w-0 flex-1">
-                          <div class="flex flex-wrap items-center gap-1.5">
-                            {article.data.isBreaking && (
-                              <span class="rounded-xs bg-brand-navy px-1.5 py-0.5 text-[11px] font-bold text-white">
-                                بریکنگ
-                              </span>
-                            )}
-                            <a
-                              href={`/topics/${article.data.desk}`}
-                              class="text-xs font-bold text-brand-blue hover:text-brand-navy"
-                            >
-                              {desk?.nameUr ?? article.data.kicker}
-                            </a>
-                          </div>
-
-                          <h3 class="urdu-headline-h3 mt-1 text-ink">
-                            <a
-                              href={`/articles/${slug}`}
-                              class="transition-colors hover:text-brand-blue"
-                            >
-                              {article.data.title}
-                            </a>
-                          </h3>
-
-                          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                            {author && (
-                              <a href={`/authors/${author.slug}`} class="hover:text-brand-blue">
-                                {author.nameUr}
-                              </a>
-                            )}
-                            <span aria-hidden="true">·</span>
-                            <span class="meta-mono" dir="ltr">
-                              {formatUrduTime(article.data.publishedAt)}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </aside>
+              <span class="text-xs font-bold text-ink-muted">فوری رسائی:</span>
+              {
+                heroAnchorPills.map((pill) => (
+                  <a
+                    href={pill.href}
+                    class="inline-flex min-h-8 items-center border border-rule bg-paper px-3 py-1 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  >
+                    {pill.label}
+                  </a>
+                ))
+              }
+            </nav>
           </div>
-        </section>
-      )
-    }
+        </div>
+      </div>
+    </section>
 
-    <!-- Section 2: Full-Width Dark Contrast Showcase Band (لوگ سٹوڈیو اور لوگ ڈیجیٹل کیا ہے؟) -->
+    <!-- Section 2: Latest Podcasts Interactive Showcase -->
     <section
-      aria-labelledby="what-is-logstudio-heading"
-      class="reveal-section my-10 border-t-4 border-brand-cyan bg-dark py-12 text-white sm:py-14"
+      id="podcasts"
+      aria-labelledby="podcasts-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-14"
     >
       <div class="editorial-container">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-4">
-              <img
-                src="/brand/gaff-v2/v2-01-broadcast-studio-dark.svg"
-                alt={`${SITE.nameUr} (${SITE.nameEn})`}
-                width="177"
-                height="88"
-                loading="lazy"
-                decoding="async"
-                class="h-11 w-auto"
-              />
-              <span class="inline-flex items-center gap-1.5 border border-slate-700 bg-dark-surface px-3 py-1 text-xs font-bold text-brand-cyan">
-                ادارتی تعارف · {SITE.hqUr}
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-navy px-2 text-xs font-bold text-white">
+                ۲
               </span>
+              <span class="urdu-kicker">پوڈکاسٹ نیٹ ورک · اسلام آباد سٹوڈیو</span>
             </div>
-
-            <h2 id="what-is-logstudio-heading" class="urdu-headline-h1 mt-4 text-white">
-              لوگ سٹوڈیو اور لوگ ڈیجیٹل کیا ہے؟ صحافت، تحقیق اور ڈیجیٹل میڈیا کا نیا معیار
+            <h2 id="podcasts-heading" class="urdu-headline-h1 mt-2 text-ink">
+              تازہ ترین پوڈکاسٹس اور بے لاگ مکالمے
             </h2>
-
-            <p class="mt-3 max-w-3xl text-base leading-[1.85] text-slate-300">
-              {SITE.shortThesisUr}
+            <p class="mt-2 max-w-[66ch] text-sm leading-[1.85] text-ink-muted sm:text-base">
+              ملک کی نامور سیاسی شخصیات، پالیسی سازوں، ماہرینِ ماحولیات، زرعی تحقیق کاروں اور دانشوروں کے ساتھ لوگ سٹوڈیو کی تازہ ترین نشستیں۔
             </p>
           </div>
 
-          <div class="lg:col-span-4 lg:flex lg:justify-end">
-            <a
-              href="/about"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white focus-visible:outline-brand-cyan"
-            >
-              <span>ہمارے بارے میں اور قیادت سے ملیں</span>
-              <span aria-hidden="true">←</span>
-            </a>
-          </div>
+          <a
+            href={SITE.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-10 shrink-0 items-center gap-2 border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+          >
+            <span>یوٹیوب پر سبسکرائب کریں ↗</span>
+          </a>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-4 border-t border-slate-800 pt-8 md:grid-cols-3">
+        <PodcastShowcase lang="ur" client:load />
+      </div>
+    </section>
+
+    <!-- Section 3: YouTube Channels & Original Shows (Full-Width Dark Contrast Broadcast Band) -->
+    <section
+      id="youtube"
+      aria-labelledby="youtube-heading"
+      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-white"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="block text-xs font-bold text-brand-cyan sm:text-sm">
+              یوٹیوب چینلز اور اصل پروگرامز · {SITE.nameUr}
+            </span>
+            <h2 id="youtube-heading" class="urdu-headline-h1 mt-2 text-white">
+              لوگ سٹوڈیو یوٹیوب نیٹ ورک اور خصوصی سیریز
+            </h2>
+          </div>
+
+          <a
+            href={SITE.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-10 items-center gap-2 bg-brand-cyan px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-white sm:text-sm"
+          >
+            <span>آفیشل یوٹیوب چینل کھولیں ↗</span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {
-            showcaseHighlights.map((item) => (
-              <div class="border border-slate-800 bg-dark-surface p-5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-brand-cyan">{item.label}</span>
-                  <span class="text-sm font-bold text-brand-cyan">{item.number}</span>
+            YOUTUBE_SHOWS.map((show) => (
+              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+                <div>
+                  <div class="aspect-video w-full overflow-hidden bg-dark">
+                    <img
+                      src={show.thumbnail}
+                      alt={show.titleUr}
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <div class="p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xl font-bold text-brand-cyan">{show.numberUr}</span>
+                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+                        {show.badgeUr}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-3 text-lg font-bold leading-[1.45] text-white">
+                      {show.titleUr}
+                    </h3>
+
+                    <p class="mt-1.5 text-xs font-semibold text-brand-cyan">{show.cadenceUr}</p>
+
+                    <p class="mt-2.5 text-sm leading-[1.8] text-slate-300">{show.summaryUr}</p>
+                  </div>
                 </div>
-                <h3 class="mt-2 text-lg font-bold leading-[1.45] text-white">{item.title}</h3>
-                <p class="mt-2 text-sm leading-[1.8] text-slate-300">{item.summary}</p>
-              </div>
+
+                <div class="border-t border-slate-800 p-4">
+                  <a
+                    href={show.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-10 w-full items-center justify-center border border-slate-700 bg-dark px-4 py-2 text-xs font-bold text-white transition-colors hover:border-brand-cyan hover:text-brand-cyan"
+                  >
+                    دیکھیں اور سبسکرائب کریں ↗
+                  </a>
+                </div>
+              </article>
             ))
           }
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Desks Grid + Most Read (مقبول ترین) Sidebar -->
-    <section aria-label="شعبہ جات کی خبریں اور مقبول ترین" class="editorial-container py-4">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <!-- Left / Start 8 cols: 2-column category grid -->
-        <div class="lg:col-span-8">
-          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {
-              deskSections.map(({ desk, stories }) => {
-                const lead = stories[0];
-                const secondary = stories.slice(1, 3);
-                const leadStoryAuthor = lead ? getAuthorBySlug(lead.data.authorSlug) : undefined;
-
-                return (
-                  <section aria-labelledby={`desk-heading-${desk.slug}`} class="flex flex-col">
-                    <div class="flex items-baseline justify-between gap-3 border-t-2 border-rule-strong pt-3 pb-4">
-                      <h2 id={`desk-heading-${desk.slug}`} class="urdu-headline-h2 text-ink">
-                        <a
-                          href={`/topics/${desk.slug}`}
-                          class="transition-colors hover:text-brand-blue"
-                        >
-                          {desk.nameUr}
-                        </a>
-                      </h2>
-                      <a
-                        href={`/topics/${desk.slug}`}
-                        class="shrink-0 text-xs font-bold text-brand-blue transition-colors hover:text-brand-navy"
-                      >
-                        مزید خبریں ←
-                      </a>
-                    </div>
-
-                    {lead ? (
-                      <article class="group flex-1">
-                        <a
-                          href={`/articles/${getArticleSlug(lead)}`}
-                          class="block overflow-hidden bg-surface"
-                        >
-                          <img
-                            src={lead.data.heroImage}
-                            alt={lead.data.heroCaption || lead.data.title}
-                            width="640"
-                            height="360"
-                            loading="lazy"
-                            decoding="async"
-                            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-                        </a>
-
-                        <div class="mt-3 flex items-center gap-2">
-                          <span class="urdu-kicker">{lead.data.kicker}</span>
-                        </div>
-
-                        <h3 class="urdu-headline-h3 mt-1.5 text-ink">
-                          <a
-                            href={`/articles/${getArticleSlug(lead)}`}
-                            class="transition-colors hover:text-brand-blue"
-                          >
-                            {lead.data.title}
-                          </a>
-                        </h3>
-
-                        <p class="mt-2 line-clamp-2 text-sm leading-[1.8] text-ink-body">
-                          {lead.data.summary}
-                        </p>
-
-                        <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                          {leadStoryAuthor && (
-                            <a
-                              href={`/authors/${leadStoryAuthor.slug}`}
-                              class="font-semibold hover:text-brand-blue"
-                            >
-                              {leadStoryAuthor.nameUr}
-                            </a>
-                          )}
-                          <span aria-hidden="true">·</span>
-                          <span>{formatUrduDate(lead.data.publishedAt)}</span>
-                        </div>
-                      </article>
-                    ) : (
-                      <div class="border border-rule bg-surface p-4 text-sm text-ink-muted">
-                        اس شعبہ میں جلد نئی رپورٹس شائع کی جائیں گی۔
-                      </div>
-                    )}
-
-                    {secondary.length > 0 ? (
-                      <ul class="mt-4 divide-y divide-rule border-t border-rule">
-                        {secondary.map((story) => (
-                          <li class="py-3 first:pt-3 last:pb-0">
-                            <h3 class="text-[0.95rem] font-bold leading-[1.55] text-ink">
-                              <a
-                                href={`/articles/${getArticleSlug(story)}`}
-                                class="transition-colors hover:text-brand-blue"
-                              >
-                                {story.data.title}
-                              </a>
-                            </h3>
-                            <div class="mt-1 flex items-center gap-2 text-xs text-ink-muted">
-                              <span>{formatUrduDate(story.data.publishedAt)}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{toUrduDigits(story.data.readingMinutes)} منٹ مطالعہ</span>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div class="mt-4 border-t border-rule pt-3">
-                        <p class="text-xs leading-[1.75] text-ink-muted">{desk.descriptionUr}</p>
-                      </div>
-                    )}
-                  </section>
-                );
-              })
-            }
-          </div>
-        </div>
-
-        <!-- End 4 cols: Most Read (مقبول ترین) + Channels Follow Box -->
-        <aside class="lg:col-span-4">
-          <div class="border border-rule bg-surface p-6">
-            <div class="border-b-2 border-rule-strong pb-3">
-              <h2 class="urdu-headline-h2 text-ink">مقبول ترین</h2>
-              <p class="mt-1 text-xs text-ink-muted">سب سے زیادہ پڑھی جانے والی خبریں</p>
-            </div>
-
-            <ol class="mt-2 divide-y divide-rule">
-              {
-                mostReadArticles.map((article, index) => {
-                  const desk = getDeskBySlug(article.data.desk);
-                  const slug = getArticleSlug(article);
-
-                  return (
-                    <li class="flex items-start gap-3.5 py-3.5 first:pt-3 last:pb-1">
-                      <span
-                        class="w-7 shrink-0 pt-0.5 text-2xl font-bold leading-none text-brand-blue"
-                        aria-hidden="true"
-                      >
-                        {toUrduDigits(index + 1)}
-                      </span>
-                      <div class="min-w-0 flex-1">
-                        <a
-                          href={`/articles/${slug}`}
-                          class="block text-[0.95rem] font-bold leading-[1.55] text-ink transition-colors hover:text-brand-blue"
-                        >
-                          {article.data.title}
-                        </a>
-                        <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                          <span>{desk?.nameUr ?? article.data.kicker}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{toUrduDigits(article.data.readingMinutes)} منٹ مطالعہ</span>
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })
-              }
-            </ol>
-          </div>
-
-          <!-- WhatsApp Channel / YouTube Follow Box -->
-          <div class="mt-6 border border-rule border-t-4 border-t-brand-blue bg-paper p-6">
-            <span class="urdu-kicker">فوری اپ ڈیٹس</span>
-            <h2 class="urdu-headline-h3 mt-1 text-ink">{SITE.nameUr} سے جڑے رہیں</h2>
-            <p class="mt-2 text-sm leading-[1.8] text-ink-muted">
-              اہم بریکنگ نیوز، تحقیقاتی رپورٹس، دستاویزی فلموں اور پوڈکاسٹس سے باخبر رہنے کے لیے ہمارے سرکاری چینلز فالو کریں۔
-            </p>
-
-            <div class="mt-4 flex flex-col gap-2.5">
-              <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
-              >
-                <span>واٹس ایپ چینل فالو کریں</span>
-              </a>
-              <a
-                href={SITE.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-rule-strong bg-surface px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
-              >
-                <span>یوٹیوب چینل سبسکرائب کریں</span>
-              </a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Section 4: Investigative Reports, Columns & Leadership (تحقیقاتی رپورٹس، کالم اور آراء) -->
+    <!-- Section 4: Connected Social Media Hub (All 6 Official Platforms) -->
     <section
-      aria-labelledby="opinion-strip-heading"
-      class="reveal-section editorial-container mt-12 border-t-2 border-rule-strong pt-8"
+      id="socials"
+      aria-labelledby="socials-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
     >
-      <div class="flex flex-wrap items-baseline justify-between gap-3 pb-6">
-        <div>
-          <span class="urdu-kicker">ادارتی قیادت، کالم اور خصوصی رپورٹس</span>
-          <h2 id="opinion-strip-heading" class="urdu-headline-h1 mt-1 text-ink">
-            تحقیقاتی رپورٹس، کالم اور آراء
-          </h2>
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
+          <div>
+            <span class="urdu-kicker block">مربوط ڈیجیٹل رسائی · ۶ سرکاری پلیٹ فارمز</span>
+            <h2 id="socials-heading" class="urdu-headline-h1 mt-2 text-ink">
+              لوگ سٹوڈیو کا آفیشل سوشل میڈیا نیٹ ورک
+            </h2>
+          </div>
+          <span class="meta-mono latin-sans text-ink-muted">
+            @LOGSTUDIOPK · 0{SOCIAL_HUB.length} PLATFORMS
+          </span>
         </div>
-        <a
-          href="/topics/opinion"
-          class="text-sm font-bold text-brand-blue transition-colors hover:text-brand-navy"
-        >
-          تمام کالم و تجزیے ←
-        </a>
-      </div>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {
-          authorSpotlights.map(({ author, article }) => {
-            if (article) {
-              const slug = getArticleSlug(article);
-              const desk = getDeskBySlug(article.data.desk);
-
-              return (
-                <article class="flex flex-col justify-between border border-rule bg-surface p-5 transition-colors hover:border-brand-blue">
-                  <div>
-                    <div class="flex items-center gap-3.5 border-b border-rule pb-4">
-                      <a
-                        href={`/authors/${author.slug}`}
-                        class="shrink-0 rounded-full focus-visible:outline-offset-2"
-                      >
-                        <img
-                          src={author.portrait}
-                          alt={author.nameUr}
-                          width="64"
-                          height="64"
-                          loading="lazy"
-                          decoding="async"
-                          class="h-16 w-16 rounded-full border border-rule object-cover object-top"
-                        />
-                      </a>
-                      <div class="min-w-0">
-                        <a
-                          href={`/authors/${author.slug}`}
-                          class="block text-sm font-bold text-ink transition-colors hover:text-brand-blue"
-                        >
-                          {author.nameUr}
-                        </a>
-                        <p class="mt-0.5 text-xs leading-[1.5] text-ink-muted">{author.roleUr}</p>
-                      </div>
-                    </div>
-
-                    <div class="mt-4">
-                      <span class="urdu-kicker">
-                        {article.data.desk === 'opinion'
-                          ? 'رائے و تجزیہ'
-                          : `${desk?.nameUr ?? article.data.kicker} · خصوصی رپورٹ`}
-                      </span>
-                      <h3 class="urdu-headline-h3 mt-1.5 text-ink">
-                        <a
-                          href={`/articles/${slug}`}
-                          class="transition-colors hover:text-brand-blue"
-                        >
-                          {article.data.title}
-                        </a>
-                      </h3>
-                      <p class="mt-2 line-clamp-2 text-xs leading-[1.8] text-ink-muted">
-                        {author.quoteUr}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="mt-4 flex items-center justify-between border-t border-rule pt-3 text-xs text-ink-muted">
-                    <span>{formatUrduDate(article.data.publishedAt)}</span>
-                    <a
-                      href={`/articles/${slug}`}
-                      class="font-bold text-brand-blue hover:text-brand-navy"
-                    >
-                      مکمل تحریر ←
-                    </a>
-                  </div>
-                </article>
-              );
-            }
-
-            return (
-              <article class="flex flex-col justify-between border border-rule bg-surface p-5 transition-colors hover:border-brand-blue">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            SOCIAL_HUB.map((item) => (
+              <article class="flex flex-col justify-between border border-rule bg-paper">
                 <div>
-                  <div class="flex items-center gap-3.5 border-b border-rule pb-4">
-                    <a
-                      href={`/authors/${author.slug}`}
-                      class="shrink-0 rounded-full focus-visible:outline-offset-2"
-                    >
-                      <img
-                        src={author.portrait}
-                        alt={author.nameUr}
-                        width="64"
-                        height="64"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-16 w-16 rounded-full border border-rule object-cover object-top"
-                      />
-                    </a>
-                    <div class="min-w-0">
-                      <a
-                        href={`/authors/${author.slug}`}
-                        class="block text-sm font-bold text-ink transition-colors hover:text-brand-blue"
-                      >
-                        {author.nameUr}
-                      </a>
-                      <p class="mt-0.5 text-xs leading-[1.5] text-ink-muted">{author.roleUr}</p>
+                  <div class={`h-1.5 w-full ${accentBarClass[item.accent]}`} aria-hidden="true" />
+                  <div class="p-6">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
+                      <h3 class="urdu-headline-h3 text-ink">{item.platformUr}</h3>
+                      <span class="meta-mono latin-sans font-bold text-brand-blue">
+                        {item.handle}
+                      </span>
                     </div>
-                  </div>
 
-                  <div class="mt-4">
-                    <span class="urdu-kicker">ادارتی و انتظامی قیادت</span>
-                    <h3 class="urdu-headline-h3 mt-1.5 text-ink">
-                      <a
-                        href={`/authors/${author.slug}`}
-                        class="transition-colors hover:text-brand-blue"
-                      >
-                        {SITE.fullNameUr} کا ادارتی عزم اور جدید میڈیا وژن
-                      </a>
-                    </h3>
-                    <p class="mt-2 line-clamp-2 text-xs leading-[1.8] text-ink-muted">
-                      {author.quoteUr}
-                    </p>
+                    <p class="mt-3 text-xs font-bold text-brand-navy">{item.formatUr}</p>
+                    <p class="mt-2 text-sm leading-[1.85] text-ink-body">{item.descriptionUr}</p>
                   </div>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between border-t border-rule pt-3 text-xs text-ink-muted">
-                  <span>{SITE.cityUr}</span>
+                <div class="border-t border-rule px-6 py-4">
                   <a
-                    href={`/authors/${author.slug}`}
-                    class="font-bold text-brand-blue hover:text-brand-navy"
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
                   >
-                    قیادت و پروفائل ←
+                    {item.ctaUr} ↗
                   </a>
                 </div>
               </article>
-            );
-          })
-        }
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Founding Leadership Scroll Showcase -->
+    <section
+      id="founders"
+      aria-labelledby="founders-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-paper py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-t-2 border-rule-strong pt-6">
+          <div>
+            <span class="urdu-kicker block">
+              بانیان و اعلیٰ قیادت · 1986 سے 40 سالہ صحافتی سفر
+            </span>
+            <h2 id="founders-heading" class="urdu-headline-h1 mt-2 text-ink">
+              منیجنگ ڈائریکٹر ملک ندیم عاشق اعوان اور ایڈیٹر انچیف طارق عثمانی
+            </h2>
+            <p class="mt-3 max-w-[68ch] text-sm leading-[1.85] text-ink-muted sm:text-base">
+              ہفت روزہ «لوگ» کی صحافتی میراث، 1986 سے چار دہائیوں پر محیط تجربے اور البابر سنٹر اسلام آباد میں جدید میڈیا ہاؤس کی قیادت کا جائزہ لیں۔
+            </p>
+          </div>
+
+          <a
+            href="/about"
+            class="inline-flex min-h-10 shrink-0 items-center border border-rule-strong bg-surface px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:text-sm"
+          >
+            ادارتی منشور اور مکمل تعارف ←
+          </a>
+        </div>
+
+        <FoundersShowcase lang="ur" client:load />
+      </div>
+    </section>
+
+    <!-- Section 6A: University Practical Training Academy -->
+    <section
+      id="academy"
+      aria-labelledby="academy-heading"
+      class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="bg-brand-navy px-3 py-1 text-xs font-bold text-white">
+                  {TRAINING_ACADEMY.badgeUr}
+                </span>
+                <span class="meta-mono latin-sans text-brand-blue">
+                  UNIVERSITY MEDIA &amp; MASS COMMUNICATION
+                </span>
+              </div>
+
+              <h2 id="academy-heading" class="urdu-headline-h1 mt-4 text-ink">
+                {TRAINING_ACADEMY.titleUr}
+              </h2>
+
+              <p class="urdu-prose mt-4">{TRAINING_ACADEMY.summaryUr}</p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  class="inline-flex min-h-11 items-center bg-brand-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                >
+                  انٹرن شپ اور تربیتی پروگرام کے لیے رابطہ کریں
+                </a>
+                <span class="text-xs font-semibold text-ink-muted">
+                  مقام: {SITE.hqUr}
+                </span>
+              </div>
+            </div>
+
+            <div class="border border-rule bg-paper p-5 sm:p-6 lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-rule pb-3">
+                <h3 class="urdu-headline-h3 text-ink">عملی تربیتی ماڈیولز</h3>
+                <span class="meta-mono latin-sans text-ink-muted">05 TRACKS</span>
+              </div>
+
+              <ul class="mt-4 divide-y divide-rule">
+                {
+                  TRAINING_ACADEMY.tracksUr.map((track, idx) => (
+                    <li class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-ink">
+                      <span class="flex items-center gap-3">
+                        <span class="inline-flex h-6 min-w-7 items-center justify-center bg-brand-soft px-1.5 text-xs font-bold text-brand-navy">
+                          {academyOrdinals[idx]}
+                        </span>
+                        <span>{track}</span>
+                      </span>
+                      <span class="meta-mono latin-sans text-[11px] text-ink-muted">
+                        PRACTICAL
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6B: Eight Production & AI Media Divisions -->
+    <section
+      id="divisions"
+      aria-labelledby="divisions-heading"
+      class="reveal-section scroll-mt-6 border-t-4 border-brand-cyan bg-dark py-14 text-slate-200 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="block text-xs font-bold text-brand-cyan sm:text-sm">
+              ملٹی میڈیا نیٹ ورک · {SITE.fullNameUr}
+            </span>
+            <h2 id="divisions-heading" class="urdu-headline-h1 mt-2 text-white">
+              ۸ میڈیا، دستاویزی، اے آئی اور ڈیجیٹل پروڈکشن شعبہ جات
+            </h2>
+          </div>
+          <span class="meta-mono latin-sans text-slate-400">
+            0{MEDIA_DIVISIONS.length} PRODUCTION DIVISIONS
+          </span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {
+            MEDIA_DIVISIONS.map((division) => (
+              <article class="flex flex-col justify-between border border-slate-800 bg-dark-surface">
+                <div>
+                  <div class="h-1 w-full bg-brand-cyan" aria-hidden="true" />
+                  <div class="p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-2xl font-bold text-brand-cyan">{division.numberUr}</span>
+                      <span class="border border-slate-700 bg-dark px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+                        {division.tagUr}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-4 text-lg font-bold leading-snug text-white">
+                      {division.titleUr}
+                    </h3>
+                    <p class="latin-sans mt-1 text-xs font-medium text-slate-400">
+                      {division.titleEn}
+                    </p>
+                    <p class="mt-3 text-sm leading-[1.85] text-slate-300">{division.summaryUr}</p>
+                  </div>
+                </div>
+
+                <div class="border-t border-slate-800 px-5 py-3">
+                  <span class="meta-mono latin-sans text-[11px] text-slate-400">
+                    {division.id.toUpperCase()}
+                  </span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6C: Four Core Editorial Priorities -->
+    <section
+      id="priorities"
+      aria-labelledby="priorities-heading"
+      class="reveal-section scroll-mt-6 border-b border-rule bg-surface py-12 sm:py-16"
+    >
+      <div class="editorial-container">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-t-2 border-rule-strong pt-5 pb-8">
+          <div>
+            <span class="urdu-kicker block">مقاصد اور بنیادی موضوعات</span>
+            <h2 id="priorities-heading" class="urdu-headline-h1 mt-2 text-ink">
+              چار بنیادی ادارتی ترجیحات
+            </h2>
+          </div>
+          <span class="meta-mono latin-sans text-ink-muted">
+            0{EDITORIAL_PRIORITIES.length} EDITORIAL PILLARS
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 border border-rule bg-paper md:grid-cols-2">
+          {
+            EDITORIAL_PRIORITIES.map((priority, idx) => {
+              const borderClasses = [
+                idx < 2 ? 'border-b border-rule' : '',
+                idx % 2 === 0 ? 'md:border-e md:border-rule' : '',
+                idx === 2 ? 'border-b border-rule md:border-b-0' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <article class={`p-6 sm:p-8 ${borderClasses}`}>
+                  <div class="flex flex-wrap items-baseline justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="text-3xl font-bold text-brand-blue">{priority.numberUr}</span>
+                      <span class="border border-brand-blue/25 bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-brand-navy">
+                        {priority.tagUr}
+                      </span>
+                    </div>
+                    <span class="meta-mono latin-sans text-ink-muted">{priority.tagEn}</span>
+                  </div>
+                  <h3 class="urdu-headline-h2 mt-4 text-ink">{priority.titleUr}</h3>
+                  <p class="mt-3 max-w-[60ch] text-sm leading-[1.85] text-ink-body sm:text-base">
+                    {priority.summaryUr}
+                  </p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7A: Sibling Portal Banner (Log Digital News) -->
+    <section
+      aria-labelledby="log-digital-banner-heading"
+      class="reveal-section border-t-4 border-brand-cyan bg-dark py-12 text-white"
+    >
+      <div class="editorial-container">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center gap-4">
+              <img
+                src="/brand/gaff-v2/v2-01-broadcast-digital-dark.svg"
+                alt="لوگ ڈیجیٹل نیوز پورٹل (Log Digital)"
+                width="177"
+                height="88"
+                loading="lazy"
+                decoding="async"
+                class="h-11 w-auto"
+              />
+              <span class="border border-slate-700 bg-dark-surface px-3 py-1 text-xs font-bold text-brand-cyan">
+                برادر نیوز پورٹل · 24/7 بریکنگ نیوز اور کالم
+              </span>
+            </div>
+
+            <h2 id="log-digital-banner-heading" class="urdu-headline-h1 mt-4 text-white">
+              لوگ ڈیجیٹل (Log Digital): 24/7 مصدقہ اردو نیوز، پارلیمانی ڈسپیچز اور کالم پڑھیں
+            </h2>
+            <p class="mt-3 max-w-[68ch] text-base leading-[1.85] text-slate-300">
+              پاکستان، معیشت، دنیا، معاشرت اور سینئر کالم نگاروں کے تجزیوں کی لمحہ بہ لمحہ تحریری کوریج کے لیے ہمارے برادر ڈیجیٹل اخبار <strong class="text-white">لوگ ڈیجیٹل</strong> پر جائیں۔
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 lg:flex lg:justify-end">
+            <a
+              href={SITE.newsPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center gap-2 bg-brand-cyan px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white"
+            >
+              <span>لوگ ڈیجیٹل پر خبریں پڑھیں ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7B: Our Pledge & Islamabad Studio Contact -->
+    <section id="contact" aria-labelledby="contact-heading" class="reveal-section scroll-mt-6 bg-paper py-12 sm:py-16">
+      <div class="editorial-container">
+        <!-- Official Pledge Pull-Quote -->
+        <div class="mb-10 border-s-4 border-brand-cyan bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="urdu-kicker block">ہمارا عزم</span>
+            <span class="meta-mono latin-sans text-ink-muted">OUR PLEDGE · {SITE.fullNameEn}</span>
+          </div>
+          <blockquote class="mt-3 max-w-[72ch] text-lg font-bold leading-[1.85] text-ink sm:text-xl">
+            «{SITE.pledgeUr}»
+          </blockquote>
+        </div>
+
+        <div class="border-t-2 border-rule-strong pt-6">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-7">
+              <span class="urdu-kicker block">مرکزی سٹوڈیو و نیوز ڈیسک رابطہ</span>
+              <h2 id="contact-heading" class="urdu-headline-h1 mt-2 text-ink">
+                اسلام آباد ہیڈ کوارٹر اور پروڈکشن انکوائریز
+              </h2>
+              <p class="mt-4 max-w-[65ch] text-base leading-[1.85] text-ink-body">
+                پوڈکاسٹ مہمان نوازی، تحقیقاتی اطلاعات، دستاویزی تعاون، یونیورسٹی انٹرن شپس اور کارپوریٹ میڈیا کنسلٹنسی کے لیے البابر سنٹر ایف ایٹ مرکز میں قائم ہمارے سٹوڈیو سے رابطہ کریں۔
+              </p>
+
+              <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted">مرکزی ہیڈ کوارٹر</span>
+                  <p class="mt-2 text-sm font-bold text-ink">{SITE.hqUr}</p>
+                  <p class="latin-sans mt-1 text-xs font-medium text-ink-muted">{SITE.hqEn}</p>
+                </div>
+
+                <div class="border border-rule bg-surface p-5">
+                  <span class="text-xs font-bold text-ink-muted">ادارتی و سٹوڈیو ای میل</span>
+                  <div class="mt-2">
+                    <a
+                      href={`mailto:${SITE.editorialEmail}`}
+                      class="meta-mono latin-sans text-base font-bold text-brand-blue underline-offset-4 hover:text-brand-navy hover:underline"
+                    >
+                      {SITE.editorialEmail}
+                    </a>
+                  </div>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                    پریس ریلیز، پوڈکاسٹ بکنگ اور تصحیحِ اغلاط کے لیے
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="border border-rule border-t-4 border-t-brand-blue bg-surface p-6 lg:col-span-5">
+              <span class="urdu-kicker block">پریس اور انٹرن شپ ڈیسک</span>
+              <h3 class="urdu-headline-h3 mt-1.5 border-b border-rule pb-3 text-ink">
+                انٹرن شپس، دستاویزی تعاون اور میڈیا رابطہ
+              </h3>
+              <p class="mt-3 text-sm leading-[1.85] text-ink-body">
+                یونیورسٹی طلبہ، محققین، ثقافتی شراکت دار اور کارپوریٹ ادارے اپنی تجاویز، سی وی یا پریس ریلیز براہِ راست ہمارے مرکزی ڈیسک کو ارسال کر سکتے ہیں۔
+              </p>
+
+              <div class="mt-5 space-y-3">
+                <a
+                  href={`mailto:${SITE.editorialEmail}?subject=${encodeURIComponent('Studio / Internship Inquiry — Log Studio')}`}
+                  class="inline-flex min-h-11 w-full items-center justify-center bg-brand-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-navy"
+                >
+                  پریس یا انٹرن شپ ای میل ارسال کریں
+                </a>
+                <a
+                  href="/about"
+                  class="inline-flex min-h-11 w-full items-center justify-center border border-rule-strong bg-paper px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+                >
+                  مکمل تعارف اور ادارتی منشور پڑھیں ←
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
   </main>
